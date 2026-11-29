@@ -32,6 +32,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -272,6 +274,16 @@ public class CsvDrinkImportService {
 
         drink.setAllergensKnown(allergenParse.known);
         drink.setAllergens(new HashSet<>(allergenParse.allergens));
+
+        Set<String> importedTags = parseList(get(record, headerAliases, "tags"));
+        if (!importedTags.isEmpty()) {
+            drink.setTags(importedTags);
+        }
+        Set<String> importedMilk = parseList(get(record, headerAliases, "milk_types"));
+        if (!importedMilk.isEmpty()) {
+            drink.setMilkTypes(importedMilk);
+        }
+
         drink = drinkRepository.save(drink);
 
         DrinkSize size = drinkSizeRepository.findByDrinkAndSizeNameIgnoreCase(drink, sizeName).orElse(null);
@@ -531,6 +543,21 @@ public class CsvDrinkImportService {
                 cache.put(name, allergen);
             }
             result.allergens.add(allergen);
+        }
+        return result;
+    }
+
+    static Set<String> parseList(String raw) {
+        Set<String> result = new LinkedHashSet<>();
+        String cleaned = cleanString(raw);
+        if (cleaned == null || "none".equalsIgnoreCase(cleaned)) {
+            return result;
+        }
+        for (String part : cleaned.split(";")) {
+            String value = cleanString(part);
+            if (value != null) {
+                result.add(value);
+            }
         }
         return result;
     }
