@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   View,
   Text,
@@ -6,57 +6,29 @@ import {
   Pressable,
   ScrollView,
   Image,
+  ActivityIndicator,
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { useTheme, type Theme } from "../theme/ThemeProvider";
 import { useNavigation } from "@react-navigation/native";
 
+import { useAuth } from "../auth/AuthContext";
+import { useFavorites } from "../favorites/FavoritesContext";
+
 const ProfilePage = () => {
   const navigation = useNavigation();
 
-  // Temporary mock authentication state
   const { theme } = useTheme();
-  const [isSignedIn, setIsSignedIn] = useState(false);
-
-  const mockUsername = "Alex Smith";
-
   const styles = createStyles(theme);
 
-  const mockFavorites = [
-    {
-      id: "1",
-      name: "Iced Latte",
-      location: "Matador Bookstore Cafe",
-    },
-    {
-      id: "2",
-      name: "Matcha Latte",
-      location: "Campus Cafe",
-    },
-    {
-      id: "3",
-      name: "Strawberry Smoothie",
-      location: "Juice Bar",
-    },
-    {
-      id: "4",
-      name: "Cold Brew",
-      location: "Local Coffee Shop",
-    },
-  ];
+  const { status, user } = useAuth();
+  const { drinks: favoriteDrinks, cafes: favoriteCafes } = useFavorites();
+  const isSignedIn = status === "signedIn" && !!user;
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {/* Settings button */}
       <View style={styles.header}>
-        <Pressable
-          accessibilityLabel="Toggle mode"
-          onPress={() => setIsSignedIn((current) => !current)}
-          style={styles.toggleButton}
-        >
-          <Text style={styles.toggleText}>Toggle Mode</Text>
-        </Pressable>
-
         <Pressable
           accessibilityLabel="Settings"
           onPress={() => navigation.navigate("Settings" as never)}
@@ -69,14 +41,16 @@ const ProfilePage = () => {
 
       {/* Profile picture and name */}
       <View style={styles.profileHeader}>
-        {isSignedIn ? (
+        {status === "loading" ? (
+          <ActivityIndicator color={theme.icon} />
+        ) : isSignedIn ? (
           <>
             <Image
               source={require("../../assets/images/profile-picture.png")}
               style={styles.avatar}
             />
 
-            <Text style={styles.name}>{mockUsername}</Text>
+            <Text style={styles.name}>{user?.name}</Text>
           </>
         ) : (
           /* Guest-only sign-in prompt */
@@ -109,13 +83,25 @@ const ProfilePage = () => {
           {/* Favorites */}
           <Text style={styles.sectionTitle}>My Favorites</Text>
 
-          {mockFavorites.map((drink) => (
-            <View key={drink.id} style={styles.favoriteItem}>
+          {!favoriteDrinks.length && !favoriteCafes.length && (
+            <Text style={styles.location}>No favorites saved yet.</Text>
+          )}
+          {favoriteDrinks.map(({ drink }) => (
+            <View key={`drink-${drink.id}`} style={styles.favoriteItem}>
               <Feather name="heart" size={20} color={theme.icon} />
 
               <View style={styles.favoriteInfo}>
                 <Text style={styles.drinkName}>{drink.name}</Text>
-                <Text style={styles.location}>{drink.location}</Text>
+                <Text style={styles.location}>{drink.location?.name || "Café unavailable"}</Text>
+              </View>
+            </View>
+          ))}
+          {favoriteCafes.map(({ location }) => (
+            <View key={`cafe-${location.id}`} style={styles.favoriteItem}>
+              <Feather name="heart" size={20} color={theme.icon} />
+              <View style={styles.favoriteInfo}>
+                <Text style={styles.drinkName}>{location.name}</Text>
+                <Text style={styles.location}>{location.address || "Address unavailable"}</Text>
               </View>
             </View>
           ))}
@@ -139,7 +125,7 @@ const createStyles = (theme: Theme) =>
     },
     header: {
       flexDirection: "row",
-      justifyContent: "space-between",
+      justifyContent: "flex-end",
       alignItems: "center",
       marginBottom: 28,
     },
@@ -240,19 +226,6 @@ const createStyles = (theme: Theme) =>
     },
     location: {
       color: theme.subtext,
-    },
-    toggleButton: {
-      alignSelf: "flex-start",
-      paddingVertical: 10,
-      paddingHorizontal: 16,
-      backgroundColor: theme.button,
-      borderRadius: 8,
-      marginBottom: 25,
-    },
-    toggleText: {
-      color: theme.buttonText,
-      fontWeight: "600",
-      fontSize: 14,
     },
   });
 

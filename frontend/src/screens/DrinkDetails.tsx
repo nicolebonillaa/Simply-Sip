@@ -6,6 +6,7 @@ import {
     ActivityIndicator, Alert, Linking, Platform, Pressable,
     ScrollView, StyleSheet, Text, TextInput, View
 } from "react-native";
+import CafeDrinkImage from "../components/CafeDrinkImage";
 
 import { Theme, useTheme } from "../theme/ThemeProvider";
 import { useRoute, useNavigation, type RouteProp } from "@react-navigation/native";
@@ -14,8 +15,26 @@ import { Ionicons } from "@expo/vector-icons";
 import { isAxiosError } from "axios";
 import { CSUN, distanceInMiles } from "../data/mapData";
 import { getDrinkById } from "../services/drinks";
+import { useAuth } from "../auth/AuthContext";
+import { useFavorites } from "../favorites/FavoritesContext";
 import type { Drink } from "../types";
+import { openDirections } from "../utils/directions";
 
+const formatNutrition = (value: number | null | undefined, unit: string) =>
+{
+    if (value == null || !Number.isFinite(value) ||value < 0)
+    {
+        return "Not provided";
+    }
+    return `${value} ${unit}`;
+};
+
+const formatSizeLabel = (sizeName: string, ounces?: number | null) => {
+    if (ounces == null) return sizeName;
+    // Skip the oz suffix if the name already includes it, e.g. "16 oz"
+    const alreadyHasOz = new RegExp(`\\b${ounces}\\s*oz\\b`, "i").test(sizeName);
+    return alreadyHasOz ? sizeName : `${sizeName} · ${ounces} oz`;
+};
 type DrinkDetailsRoute = RouteProp<{ DrinkDetails: { drinkId: number } }, "DrinkDetails">;
 type DraftReview = { rating: number; comment: string };
 type Review = DraftReview & { id: string; name: string; date: string; order: number };
@@ -44,7 +63,8 @@ const SAMPLE_REVIEWS: Review[] = [
 export default function DrinkDetails() {
     const { theme } = useTheme();
     const styles = useMemo(() => makeStyles(theme), [theme]);
-    const [isLiked, setIsLiked] = useState(false);
+    const { status, token } = useAuth();
+    const { drinks: favoriteDrinks, loading: favoritesLoading, error: favoritesError, pendingDrinkIds, toggleDrink } = useFavorites();
     const [rating, setRating] = useState(0);
     const [selectedMilk, setSelectedMilk] = useState<string | null>(null);
     const [selectedSizeId, setSelectedSizeId] = useState<number | null>(null);
@@ -61,6 +81,22 @@ export default function DrinkDetails() {
     const route = useRoute<DrinkDetailsRoute>();
     const navigation = useNavigation<any>();
     const drinkId = route.params?.drinkId;
+    const isLiked = favoriteDrinks.some(item => item.drink?.id === drinkId);
+    const savingFavorite = pendingDrinkIds.includes(drinkId);
+
+    async function onFavoritePress() {
+        if (status !== "signedIn" || !token) {
+            Alert.alert("Log in to save drinks", "Sign in from Profile to keep your favorites.");
+            return;
+        }
+        if (favoritesLoading) return;
+        if (favoritesError) {
+            Alert.alert("Favorites unavailable", "Open Favorites and try loading them again.");
+            return;
+        }
+        try { await toggleDrink(drinkId); }
+        catch { Alert.alert("Unable to update favorite", "Please try again."); }
+    }
 
     useEffect(() => {
         let active = true;
@@ -77,7 +113,6 @@ export default function DrinkDetails() {
             setDraftReview(null);
             setReviewSort("recent");
             setVisibleReviews(2);
-            setIsLiked(false);
 
             if (typeof drinkId !== "number" || !Number.isInteger(drinkId) || drinkId <= 0) {
                 setError("not-found");
@@ -150,24 +185,6 @@ export default function DrinkDetails() {
                     : second.order - first.order
     );
 
-    async function openDirections() {
-        if (!location || !hasCoordinates) return;
-
-        const destination = `${location.latitude},${location.longitude}`;
-        const url = Platform.OS === "ios"
-            ? `http://maps.apple.com/?daddr=${destination}`
-            : `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
-
-        try {
-            await Linking.openURL(url);
-        } catch {
-            Alert.alert(
-                "Directions unavailable",
-                "Please try again later."
-            );
-        }
-    }
-
     function addReview() {
         if (!rating) {
             Alert.alert(
@@ -228,9 +245,10 @@ export default function DrinkDetails() {
                     </View>
                 ) : (
                     <View style={styles.card}>
-                        <View
+                        <CafeDrinkImage
+                            uri={pressedDrink.imageUrl}
                             style={styles.imagePlaceholder}
-                            accessibilityLabel="Drink photo unavailable"
+                            label={`${pressedDrink.name} photo`}
                         />
 
                         <View style={styles.titleRow}>
@@ -238,19 +256,14 @@ export default function DrinkDetails() {
                                 {pressedDrink.name}
                             </Text>
                             <Pressable
-                                onPress={() => {
-                                    setIsLiked(!isLiked);
-                                    Alert.alert(
-                                        "Preview only",
-                                        "Favorites are not saved to your account yet."
-                                    );
-                                }}
+                                onPress={() => { void onFavoritePress(); }}
+                                disabled={savingFavorite || (status === "signedIn" && favoritesLoading)}
                                 style={styles.likeButton}
                                 accessibilityRole="button"
                                 accessibilityLabel={
                                     isLiked
-                                        ? "Remove temporary favorite"
-                                        : "Add temporary favorite"
+                                        ? "Remove drink from favorites"
+                                        : "Save drink to favorites"
                                 }
                             >
                                 <Ionicons
@@ -321,10 +334,7 @@ export default function DrinkDetails() {
                                                     styles.optionTextActive,
                                             ]}
                                         >
-                                            {size.sizeName}
-                                            {size.ounces != null
-                                                ? ` · ${size.ounces} oz`
-                                                : ""}
+                                         {formatSizeLabel(size.sizeName, size.ounces)}  
                                         </Text>
                                     </Pressable>
                                 ))}
@@ -386,13 +396,11 @@ export default function DrinkDetails() {
                                 <Text
                                     style={[
                                         styles.nutritionText,
-                                        nutrition?.calories == null &&
+                                        (nutrition?.calories == null || !Number.isFinite(nutrition.calories) || nutrition.calories < 0) &&
                                             styles.nutritionMissingText
                                     ]}
                                 >
-                                    {nutrition?.calories != null
-                                        ? `${nutrition.calories} cal`
-                                        : "Not provided"}
+                                    {formatNutrition(nutrition?.calories, "cal")}
                                 </Text>
                             </View>
 
@@ -403,13 +411,11 @@ export default function DrinkDetails() {
                                 <Text
                                     style={[
                                         styles.nutritionText,
-                                        nutrition?.sugar == null &&
+                                        (nutrition?.sugar == null || !Number.isFinite(nutrition.sugar) || nutrition.sugar < 0) &&
                                             styles.nutritionMissingText
                                     ]}
                                 >
-                                    {nutrition?.sugar != null
-                                        ? `${nutrition.sugar} g`
-                                        : "Not provided"}
+                                    {formatNutrition(nutrition?.sugar, "g")}
                                 </Text>
                             </View>
 
@@ -425,13 +431,11 @@ export default function DrinkDetails() {
                                 <Text
                                     style={[
                                         styles.nutritionText,
-                                        nutrition?.caffeine == null &&
+                                        (nutrition?.caffeine == null || !Number.isFinite(nutrition.caffeine) || nutrition.caffeine < 0) &&
                                             styles.nutritionMissingText
                                     ]}
                                 >
-                                    {nutrition?.caffeine != null
-                                        ? `${nutrition.caffeine} mg`
-                                        : "Not provided"}
+                                    {formatNutrition(nutrition?.caffeine, "mg")}
                                 </Text>
                             </View>
                         </View>
@@ -754,7 +758,7 @@ export default function DrinkDetails() {
                             <Pressable
                                 style={styles.getDirButton}
                                 disabled={!hasCoordinates}
-                                onPress={() => { void openDirections(); }}
+                                onPress={() => { void openDirections(location); }}
                             >
                                 <Text style={styles.getDirButtonText}>
                                     Get Directions
