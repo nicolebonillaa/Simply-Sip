@@ -302,19 +302,17 @@ public class PersonalizedRecommendationService implements RecommendationService 
         }
 
         NutritionSnapshot nutrition = representativeNutrition(drink);
+        // When a limit is set, missing nutrition does not match (same as DrinkRepository filters).
         if (profile.getMaxCalories() != null
-                && nutrition.calories() != null
-                && nutrition.calories() > profile.getMaxCalories()) {
+                && (nutrition.calories() == null || nutrition.calories() > profile.getMaxCalories())) {
             return false;
         }
         if (profile.getMaxSugarG() != null
-                && nutrition.sugarG() != null
-                && nutrition.sugarG() > profile.getMaxSugarG()) {
+                && (nutrition.sugarG() == null || nutrition.sugarG() > profile.getMaxSugarG())) {
             return false;
         }
         if (profile.getMaxCaffeineMg() != null
-                && nutrition.caffeineMg() != null
-                && nutrition.caffeineMg() > profile.getMaxCaffeineMg()) {
+                && (nutrition.caffeineMg() == null || nutrition.caffeineMg() > profile.getMaxCaffeineMg())) {
             return false;
         }
         return true;

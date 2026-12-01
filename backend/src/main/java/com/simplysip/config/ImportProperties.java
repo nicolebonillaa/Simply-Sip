@@ -56,6 +56,15 @@ public class ImportProperties {
         map.put("It's Boba Time", "It's Boba Time");
         map.put("Its Boba Time", "It's Boba Time");
         map.put("Boba Time", "It's Boba Time");
+        map.put("shake smart", "Shake Smart");
+        map.put("Shake Smart", "Shake Smart");
+        map.put("Dunkin'", "Dunkin'");
+        map.put("Dunkin", "Dunkin'");
+        map.put("Dunkin Donuts", "Dunkin'");
+        map.put("The Coffee Bean & Tea Leaf", "The Coffee Bean & Tea Leaf");
+        map.put("Jamba", "Jamba");
+        map.put("Jamba Juice", "Jamba");
+        map.put("Matador Mercado", "Matador Mercado");
         return map;
     }
 }

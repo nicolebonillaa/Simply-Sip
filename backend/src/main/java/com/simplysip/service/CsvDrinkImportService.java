@@ -12,6 +12,7 @@ import com.simplysip.repository.AllergenRepository;
 import com.simplysip.repository.DrinkRepository;
 import com.simplysip.repository.DrinkSizeRepository;
 import com.simplysip.repository.LocationRepository;
+import com.simplysip.util.CsvEncodingDetector;
 import com.simplysip.util.ImageUrlNormalizer;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
@@ -23,10 +24,9 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.InputStreamReader;
-import java.io.Reader;
+import java.io.StringReader;
 import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -37,12 +37,20 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class CsvDrinkImportService {
 
     private static final Logger log = LoggerFactory.getLogger(CsvDrinkImportService.class);
+
+    private static final List<String> ROW_FIELDS = List.of(
+            "cafe", "category", "drink", "size", "ounces", "price_usd",
+            "calories", "total_fat_g", "cholesterol_mg", "sodium_mg", "carbs_g",
+            "sugars_g", "protein_g", "caffeine_mg", "allergens", "description",
+            "url", "image_url", "drink_image_url");
 
     private final ImportProperties importProperties;
     private final LocationRepository locationRepository;
@@ -93,8 +101,10 @@ public class CsvDrinkImportService {
             logFileReport(fileReport);
         }
 
+        logCafeQualityReports(summary);
+
         log.info(
-                "CSV import TOTAL: files={}, rowsRead={}, drinksCreated={}, drinksUpdated={}, sizesCreated={}, sizesUpdated={}, locationsCreated={}, skipped={}, imagesSet={}, imagesUpdated={}, imagesMissing={}, invalidUrls={}, qualityFlags={}",
+                "CSV import TOTAL: files={}, rowsRead={}, drinksCreated={}, drinksUpdated={}, sizesCreated={}, sizesUpdated={}, locationsCreated={}, skipped={}, duplicates={}, imagesSet={}, imagesUpdated={}, imagesMissing={}, invalidUrls={}, qualityFlags={}",
                 summary.fileReports.size(),
                 summary.rowsRead,
                 summary.drinksCreated,
@@ -103,6 +113,7 @@ public class CsvDrinkImportService {
                 summary.sizesUpdated,
                 summary.locationsCreated,
                 summary.skipped,
+                summary.duplicatesSkipped,
                 summary.imagesSet,
                 summary.imagesUpdated,
                 summary.imagesMissing,
@@ -120,22 +131,39 @@ public class CsvDrinkImportService {
             Map<String, String> firstImageByDrinkKey,
             ImportSummary summary,
             FileReport fileReport) throws Exception {
-        try (Reader reader = new InputStreamReader(resource.getInputStream(), StandardCharsets.UTF_8);
+        byte[] bytes = resource.getInputStream().readAllBytes();
+        CsvEncodingDetector.DecodeResult decoded = CsvEncodingDetector.decode(bytes);
+        fileReport.charset = decoded.charset().name();
+        if (decoded.usedFallback()) {
+            log.info(
+                    "CSV [{}] is not valid UTF-8; decoded as {}",
+                    fileReport.filename,
+                    decoded.charset().displayName());
+        }
+
+        try (StringReader reader = new StringReader(decoded.text());
              CSVParser parser = CSVFormat.DEFAULT.builder()
                      .setHeader()
                      .setSkipHeaderRecord(true)
                      .setIgnoreEmptyLines(true)
                      .setTrim(true)
+                     .setAllowMissingColumnNames(true)
+                     .setAllowDuplicateHeaderNames(true)
                      .build()
                      .parse(reader)) {
             Map<String, String> headerAliases = trimHeaderMap(parser.getHeaderMap());
+            List<RawRow> rows = new ArrayList<>();
             for (CSVRecord record : parser) {
                 summary.rowsRead++;
                 fileReport.rowsRead++;
+                rows.add(RawRow.from(record, headerAliases));
+            }
+
+            List<PreparedRow> prepared = prepareRows(rows, summary, fileReport);
+            for (PreparedRow row : prepared) {
                 try {
-                    importRow(
-                            record,
-                            headerAliases,
+                    importPreparedRow(
+                            row,
                             locationsByCafe,
                             allergenCache,
                             firstImageByDrinkKey,
@@ -144,7 +172,7 @@ public class CsvDrinkImportService {
                 } catch (Exception ex) {
                     summary.skipped++;
                     fileReport.rowsSkipped++;
-                    String reason = "row " + record.getRecordNumber() + ": " + ex.getMessage();
+                    String reason = "row " + row.row.recordNumber + ": " + ex.getMessage();
                     summary.skippedReasons.merge(reason, 1, Integer::sum);
                     fileReport.skipReasons.merge(reason, 1, Integer::sum);
                     log.warn("Skipping CSV row in {}: {}", fileReport.filename, reason);
@@ -153,16 +181,69 @@ public class CsvDrinkImportService {
         }
     }
 
-    private void importRow(
-            CSVRecord record,
-            Map<String, String> headerAliases,
+    /**
+     * Deduplicate identical rows, assign variant labels for multi-row size groups,
+     * and drop collisions on (cafe, drink, size, variant).
+     */
+    List<PreparedRow> prepareRows(List<RawRow> rows, ImportSummary summary, FileReport fileReport) {
+        List<RawRow> unique = new ArrayList<>();
+        Set<String> seenFingerprints = new HashSet<>();
+        for (RawRow row : rows) {
+            String fingerprint = row.fingerprint();
+            if (!seenFingerprints.add(fingerprint)) {
+                summary.duplicatesSkipped++;
+                fileReport.duplicatesSkipped++;
+                String reason = "row " + row.recordNumber + ": exact duplicate of an earlier row";
+                summary.skippedReasons.merge(reason, 1, Integer::sum);
+                fileReport.skipReasons.merge(reason, 1, Integer::sum);
+                log.info("Skipping duplicate CSV row in {}: {}", fileReport.filename, reason);
+                continue;
+            }
+            unique.add(row);
+        }
+
+        Map<String, Long> groupCounts = unique.stream()
+                .collect(Collectors.groupingBy(RawRow::sizeGroupKey, Collectors.counting()));
+
+        List<PreparedRow> prepared = new ArrayList<>();
+        Set<String> seenKeys = new HashSet<>();
+        for (RawRow row : unique) {
+            boolean multiVariant = groupCounts.getOrDefault(row.sizeGroupKey(), 0L) > 1L;
+            String variantLabel = null;
+            if (multiVariant) {
+                variantLabel = cleanString(row.description);
+                if (variantLabel == null) {
+                    variantLabel = "Variant " + row.recordNumber;
+                }
+            }
+            String uniqueKey = row.sizeGroupKey() + "|" + (variantLabel == null
+                    ? ""
+                    : variantLabel.toLowerCase(Locale.ROOT));
+            if (!seenKeys.add(uniqueKey)) {
+                summary.duplicatesSkipped++;
+                fileReport.duplicatesSkipped++;
+                String reason = "row " + row.recordNumber
+                        + ": duplicate cafe/drink/size/variant — keeping first";
+                summary.skippedReasons.merge(reason, 1, Integer::sum);
+                fileReport.skipReasons.merge(reason, 1, Integer::sum);
+                log.info("Skipping colliding CSV row in {}: {}", fileReport.filename, reason);
+                continue;
+            }
+            prepared.add(new PreparedRow(row, variantLabel));
+        }
+        return prepared;
+    }
+
+    private void importPreparedRow(
+            PreparedRow prepared,
             Map<String, Location> locationsByCafe,
             Map<String, Allergen> allergenCache,
             Map<String, String> firstImageByDrinkKey,
             ImportSummary summary,
             FileReport fileReport) {
-        String cafeRaw = cleanString(get(record, headerAliases, "cafe"));
-        String drinkRaw = cleanString(get(record, headerAliases, "drink"));
+        RawRow record = prepared.row;
+        String cafeRaw = cleanString(record.cafe);
+        String drinkRaw = cleanString(record.drink);
         if (drinkRaw == null) {
             throw new IllegalArgumentException("missing drink name");
         }
@@ -175,23 +256,30 @@ public class CsvDrinkImportService {
             throw new IllegalArgumentException(
                     "no location entry for cafe '" + cafe + "' (raw='" + cafeRaw + "') — add it to locations.json");
         }
+        if (location.getLatitude() == null || location.getLongitude() == null) {
+            log.warn(
+                    "Importing drinks for '{}' without coordinates — will not appear in nearby results",
+                    cafe);
+            fileReport.missingCoordinates = true;
+        }
 
         String drinkName = titleCaseIfAllLower(drinkRaw);
-        String category = cleanString(get(record, headerAliases, "category"));
-        String description = cleanString(get(record, headerAliases, "description"));
-        String sourceUrl = cleanString(get(record, headerAliases, "url"));
-        String sizeRaw = cleanString(get(record, headerAliases, "size"));
-        Double ounces = parseDouble(get(record, headerAliases, "ounces"));
-        BigDecimal price = parseDecimal(get(record, headerAliases, "price_usd"));
+        String category = titleCaseIfAllLower(cleanString(record.category));
+        String description = cleanString(record.description);
+        String sourceUrl = cleanString(record.url);
+        String sizeRaw = cleanString(record.size);
+        String sizeName = sizeRaw == null ? "Standard" : sizeRaw;
+        Double ounces = parseDouble(record.ounces);
+        BigDecimal price = parseDecimal(record.priceUsd);
 
-        Integer calories = parseInteger(get(record, headerAliases, "calories"));
-        Double totalFatG = parseDouble(get(record, headerAliases, "total_fat_g"));
-        Double cholesterolMg = parseDouble(get(record, headerAliases, "cholesterol_mg"));
-        Double sodiumMg = parseDouble(get(record, headerAliases, "sodium_mg"));
-        Double carbsG = parseDouble(get(record, headerAliases, "carbs_g"));
-        Double sugarsG = parseDouble(get(record, headerAliases, "sugars_g"));
-        Double proteinG = parseDouble(get(record, headerAliases, "protein_g"));
-        Double caffeineMg = parseDouble(get(record, headerAliases, "caffeine_mg"));
+        Integer calories = parseInteger(record.calories);
+        Double totalFatG = parseDouble(record.totalFatG);
+        Double cholesterolMg = parseDouble(record.cholesterolMg);
+        Double sodiumMg = parseDouble(record.sodiumMg);
+        Double carbsG = parseDouble(record.carbsG);
+        Double sugarsG = parseDouble(record.sugarsG);
+        Double proteinG = parseDouble(record.proteinG);
+        Double caffeineMg = parseDouble(record.caffeineMg);
 
         flagImpossibleValues(
                 drinkName,
@@ -209,27 +297,22 @@ public class CsvDrinkImportService {
                 summary,
                 fileReport);
 
-        String rawImage = firstNonBlank(
-                get(record, headerAliases, "image_url"),
-                get(record, headerAliases, "drink_image_url"));
+        String rawImage = firstNonBlank(record.imageUrl, record.drinkImageUrl);
         String normalizedImage = resolveImageUrl(rawImage, summary, fileReport);
 
         boolean nutritionEmpty = calories == null && totalFatG == null && cholesterolMg == null
                 && sodiumMg == null && carbsG == null && sugarsG == null && proteinG == null && caffeineMg == null;
 
-        String sizeName = sizeRaw;
-        if (sizeName == null || nutritionEmpty) {
-            if (sizeName == null) {
-                sizeName = "Standard";
-            }
-            log.warn(
-                    "Drink '{}' at '{}' has missing size and/or nutrition; using size '{}' with null nutrition as needed",
-                    drinkName,
-                    cafe,
-                    sizeName);
+        if (nutritionEmpty) {
+            String note = "no nutrition for '" + drinkName + "' / size '" + sizeName + "'";
+            fileReport.drinksMissingNutrition.add(drinkName);
+            summary.cafeReports
+                    .computeIfAbsent(cafe, CafeReport::new)
+                    .missingNutrition++;
+            log.warn("Drink '{}' at '{}' {}", drinkName, cafe, note);
         }
 
-        AllergenParse allergenParse = parseAllergens(get(record, headerAliases, "allergens"), allergenCache);
+        AllergenParse allergenParse = parseAllergens(record.allergens, allergenCache);
 
         Drink drink = drinkRepository.findByLocationAndNameIgnoreCase(location, drinkName).orElse(null);
         boolean createdDrink = drink == null;
@@ -266,19 +349,20 @@ public class CsvDrinkImportService {
         if (normalizedImage == null && isBlank(drink.getImageUrl())) {
             fileReport.drinksMissingImage.add(drinkName);
         }
-        if (nutritionEmpty) {
-            fileReport.drinksMissingNutrition.add(drinkName);
-        }
 
         drink.setAllergensKnown(allergenParse.known);
         drink.setAllergens(new HashSet<>(allergenParse.allergens));
         drink = drinkRepository.save(drink);
 
-        DrinkSize size = drinkSizeRepository.findByDrinkAndSizeNameIgnoreCase(drink, sizeName).orElse(null);
+        String variantLabel = prepared.variantLabel;
+        DrinkSize size = drinkSizeRepository
+                .findByDrinkAndSizeNameAndVariantLabel(drink, sizeName, variantLabel)
+                .orElse(null);
         if (size == null) {
             size = new DrinkSize();
             size.setDrink(drink);
             size.setSizeName(sizeName);
+            size.setVariantLabel(variantLabel);
             summary.sizesCreated++;
             fileReport.sizesCreated++;
         } else {
@@ -335,7 +419,12 @@ public class CsvDrinkImportService {
             flags.add("negative nutrition/price/ounces");
         }
         if (calories != null && totalFatG != null && totalFatG * 9 > calories + 0.5) {
-            flags.add(String.format(Locale.US, "fat_g*9 (%.1f) > calories (%d)", totalFatG * 9, calories));
+            String fatFlag = String.format(Locale.US, "fat_g*9 (%.1f) > calories (%d)", totalFatG * 9, calories);
+            if ("Qwench".equalsIgnoreCase(cafe)) {
+                fatFlag += " (Qwench fat values look like calories from fat — flagged, not changed)";
+            }
+            flags.add(fatFlag);
+            summary.cafeReports.computeIfAbsent(cafe, CafeReport::new).fatExceedsCalories++;
         }
         if (flags.isEmpty()) {
             return;
@@ -343,6 +432,7 @@ public class CsvDrinkImportService {
         String message = "Impossible values for '" + drinkName + "' at '" + cafe + "': " + String.join("; ", flags);
         summary.qualityFlags++;
         fileReport.qualityFlags.add(message);
+        summary.cafeReports.computeIfAbsent(cafe, CafeReport::new).qualityFlags++;
         log.warn(message);
     }
 
@@ -428,16 +518,12 @@ public class CsvDrinkImportService {
                 location.setCity(seed.city);
                 location.setState(seed.state);
                 location.setZip(seed.zip);
-                if (seed.latitude != null) {
-                    location.setLatitude(seed.latitude);
-                }
-                if (seed.longitude != null) {
-                    location.setLongitude(seed.longitude);
-                }
+                location.setLatitude(seed.latitude);
+                location.setLongitude(seed.longitude);
                 location.setImageUrl(cleanString(seed.imageUrl));
                 if (location.getLatitude() == null || location.getLongitude() == null) {
                     log.warn(
-                            "Location '{}' has null coordinates — will not appear in nearby results",
+                            "Location '{}' has null coordinates (TODO: geocode) — will not appear in nearby results",
                             cafe);
                 }
                 location = locationRepository.save(location);
@@ -475,14 +561,16 @@ public class CsvDrinkImportService {
 
     private static void logFileReport(FileReport report) {
         log.info(
-                "CSV file report [{}]: rowsRead={}, drinksCreated={}, drinksUpdated={}, sizesCreated={}, sizesUpdated={}, rowsSkipped={}, imagesSet={}, imagesUpdated={}, imagesMissing={}, invalidUrls={}, missingImageDrinks={}, missingNutritionDrinks={}, qualityFlags={}, fileError={}",
+                "CSV file report [{}]: charset={}, rowsRead={}, drinksCreated={}, drinksUpdated={}, sizesCreated={}, sizesUpdated={}, rowsSkipped={}, duplicates={}, imagesSet={}, imagesUpdated={}, imagesMissing={}, invalidUrls={}, missingImageDrinks={}, missingNutritionDrinks={}, qualityFlags={}, missingCoordinates={}, fileError={}",
                 report.filename,
+                report.charset,
                 report.rowsRead,
                 report.drinksCreated,
                 report.drinksUpdated,
                 report.sizesCreated,
                 report.sizesUpdated,
                 report.rowsSkipped,
+                report.duplicatesSkipped,
                 report.imagesSet,
                 report.imagesUpdated,
                 report.imagesMissing,
@@ -490,6 +578,7 @@ public class CsvDrinkImportService {
                 report.drinksMissingImage.size(),
                 report.drinksMissingNutrition.size(),
                 report.qualityFlags.size(),
+                report.missingCoordinates,
                 report.fileError);
         report.skipReasons.forEach((reason, count) ->
                 log.info("  [{}] skip ({}x): {}", report.filename, count, reason));
@@ -499,6 +588,27 @@ public class CsvDrinkImportService {
         }
         if (!report.drinksMissingNutrition.isEmpty()) {
             log.info("  [{}] drinks with no nutrition: {}", report.filename, report.drinksMissingNutrition);
+        }
+    }
+
+    private static void logCafeQualityReports(ImportSummary summary) {
+        if (summary.cafeReports.isEmpty()) {
+            return;
+        }
+        log.info("Per-cafe data-check report:");
+        summary.cafeReports.values().stream()
+                .sorted(Comparator.comparing(r -> r.cafe, String.CASE_INSENSITIVE_ORDER))
+                .forEach(report -> log.info(
+                        "  cafe='{}': qualityFlags={}, fatExceedsCalories={}, missingNutritionRows={}",
+                        report.cafe,
+                        report.qualityFlags,
+                        report.fatExceedsCalories,
+                        report.missingNutrition));
+        CafeReport qwench = summary.cafeReports.get("Qwench");
+        if (qwench != null && qwench.fatExceedsCalories > 0) {
+            log.info(
+                    "  note: Qwench fat_g values look like calories-from-fat (flagged only, not changed); count={}",
+                    qwench.fatExceedsCalories);
         }
     }
 
@@ -577,6 +687,7 @@ public class CsvDrinkImportService {
 
     /**
      * Title-case only when the entire name is lowercase. Leave mixed-case brand/acronym names alone.
+     * Preserves symbols such as ® and ™.
      */
     static String titleCaseIfAllLower(String name) {
         if (name == null) {
@@ -624,8 +735,13 @@ public class CsvDrinkImportService {
         if (!record.isMapped(actual)) {
             return null;
         }
-        String value = record.get(actual);
-        return value == null ? null : value.trim();
+        try {
+            String value = record.get(actual);
+            return value == null ? null : value.trim();
+        } catch (IllegalArgumentException ex) {
+            // Short rows (trailing empty columns omitted) — treat as blank.
+            return null;
+        }
     }
 
     private static String firstNonBlank(String first, String second) {
@@ -648,6 +764,7 @@ public class CsvDrinkImportService {
         public int sizesUpdated;
         public int locationsCreated;
         public int skipped;
+        public int duplicatesSkipped;
         public int imagesSet;
         public int imagesUpdated;
         public int imagesMissing;
@@ -655,20 +772,24 @@ public class CsvDrinkImportService {
         public int qualityFlags;
         public final Map<String, Integer> skippedReasons = new LinkedHashMap<>();
         public final List<FileReport> fileReports = new ArrayList<>();
+        public final Map<String, CafeReport> cafeReports = new LinkedHashMap<>();
     }
 
     public static class FileReport {
         public final String filename;
+        public String charset = Charset.defaultCharset().name();
         public int rowsRead;
         public int drinksCreated;
         public int drinksUpdated;
         public int sizesCreated;
         public int sizesUpdated;
         public int rowsSkipped;
+        public int duplicatesSkipped;
         public int imagesSet;
         public int imagesUpdated;
         public int imagesMissing;
         public int invalidUrls;
+        public boolean missingCoordinates;
         public String fileError;
         public final Map<String, Integer> skipReasons = new LinkedHashMap<>();
         public final Set<String> drinksMissingImage = new LinkedHashSet<>();
@@ -677,6 +798,17 @@ public class CsvDrinkImportService {
 
         public FileReport(String filename) {
             this.filename = filename;
+        }
+    }
+
+    public static class CafeReport {
+        public final String cafe;
+        public int qualityFlags;
+        public int fatExceedsCalories;
+        public int missingNutrition;
+
+        public CafeReport(String cafe) {
+            this.cafe = cafe;
         }
     }
 
@@ -695,5 +827,143 @@ public class CsvDrinkImportService {
         public Double latitude;
         public Double longitude;
         public String imageUrl;
+    }
+
+    static final class RawRow {
+        final long recordNumber;
+        final String cafe;
+        final String category;
+        final String drink;
+        final String size;
+        final String ounces;
+        final String priceUsd;
+        final String calories;
+        final String totalFatG;
+        final String cholesterolMg;
+        final String sodiumMg;
+        final String carbsG;
+        final String sugarsG;
+        final String proteinG;
+        final String caffeineMg;
+        final String allergens;
+        final String description;
+        final String url;
+        final String imageUrl;
+        final String drinkImageUrl;
+
+        RawRow(
+                long recordNumber,
+                String cafe,
+                String category,
+                String drink,
+                String size,
+                String ounces,
+                String priceUsd,
+                String calories,
+                String totalFatG,
+                String cholesterolMg,
+                String sodiumMg,
+                String carbsG,
+                String sugarsG,
+                String proteinG,
+                String caffeineMg,
+                String allergens,
+                String description,
+                String url,
+                String imageUrl,
+                String drinkImageUrl) {
+            this.recordNumber = recordNumber;
+            this.cafe = cafe;
+            this.category = category;
+            this.drink = drink;
+            this.size = size;
+            this.ounces = ounces;
+            this.priceUsd = priceUsd;
+            this.calories = calories;
+            this.totalFatG = totalFatG;
+            this.cholesterolMg = cholesterolMg;
+            this.sodiumMg = sodiumMg;
+            this.carbsG = carbsG;
+            this.sugarsG = sugarsG;
+            this.proteinG = proteinG;
+            this.caffeineMg = caffeineMg;
+            this.allergens = allergens;
+            this.description = description;
+            this.url = url;
+            this.imageUrl = imageUrl;
+            this.drinkImageUrl = drinkImageUrl;
+        }
+
+        static RawRow from(CSVRecord record, Map<String, String> headerAliases) {
+            return new RawRow(
+                    record.getRecordNumber(),
+                    get(record, headerAliases, "cafe"),
+                    get(record, headerAliases, "category"),
+                    get(record, headerAliases, "drink"),
+                    get(record, headerAliases, "size"),
+                    get(record, headerAliases, "ounces"),
+                    get(record, headerAliases, "price_usd"),
+                    get(record, headerAliases, "calories"),
+                    get(record, headerAliases, "total_fat_g"),
+                    get(record, headerAliases, "cholesterol_mg"),
+                    get(record, headerAliases, "sodium_mg"),
+                    get(record, headerAliases, "carbs_g"),
+                    get(record, headerAliases, "sugars_g"),
+                    get(record, headerAliases, "protein_g"),
+                    get(record, headerAliases, "caffeine_mg"),
+                    get(record, headerAliases, "allergens"),
+                    get(record, headerAliases, "description"),
+                    get(record, headerAliases, "url"),
+                    get(record, headerAliases, "image_url"),
+                    get(record, headerAliases, "drink_image_url"));
+        }
+
+        String sizeGroupKey() {
+            String cafeKey = cafe == null ? "" : cafe.trim().toLowerCase(Locale.ROOT);
+            String drinkKey = drink == null ? "" : drink.trim().toLowerCase(Locale.ROOT);
+            String sizeKey = cleanString(size) == null ? "standard" : size.trim().toLowerCase(Locale.ROOT);
+            return cafeKey + "|" + drinkKey + "|" + sizeKey;
+        }
+
+        String fingerprint() {
+            return ROW_FIELDS.stream()
+                    .map(field -> Objects.toString(fieldValue(field), ""))
+                    .collect(Collectors.joining("\u0001"));
+        }
+
+        private String fieldValue(String field) {
+            return switch (field) {
+                case "cafe" -> cafe;
+                case "category" -> category;
+                case "drink" -> drink;
+                case "size" -> size;
+                case "ounces" -> ounces;
+                case "price_usd" -> priceUsd;
+                case "calories" -> calories;
+                case "total_fat_g" -> totalFatG;
+                case "cholesterol_mg" -> cholesterolMg;
+                case "sodium_mg" -> sodiumMg;
+                case "carbs_g" -> carbsG;
+                case "sugars_g" -> sugarsG;
+                case "protein_g" -> proteinG;
+                case "caffeine_mg" -> caffeineMg;
+                case "allergens" -> allergens;
+                case "description" -> description;
+                case "url" -> url;
+                case "image_url" -> imageUrl;
+                case "drink_image_url" -> drinkImageUrl;
+                default -> null;
+            };
+        }
+    }
+
+    static final class PreparedRow {
+        final RawRow row;
+        final String variantLabel;
+
+        PreparedRow(RawRow row, String variantLabel) {
+            this.row = row;
+            this.variantLabel = variantLabel;
+        }
     }
 }
