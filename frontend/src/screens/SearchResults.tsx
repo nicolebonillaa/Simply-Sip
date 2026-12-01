@@ -110,6 +110,17 @@ function SearchResultsContent({
     };
   }, [request, retry]);
 
+  useEffect(() => {
+    const next = query.trim();
+    if (next === request.query.trim()) return;
+
+    const timer = setTimeout(() => {
+      setRequest((current) => ({ ...current, query: next }));
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [query, request.query]);
+
   const results = useMemo(() => {
     const nearbyDrinks = drinks.filter((drink) => {
       const location = drink.location;
@@ -130,12 +141,13 @@ function SearchResultsContent({
 
     for (const drink of results) {
       if (drink.location) {
-        const { id, name, latitude, longitude } =
+        const { id, name, address, latitude, longitude } =
           drink.location;
 
         locations.set(id, {
           id,
           name,
+          address,
           latitude,
           longitude,
         });
@@ -289,37 +301,54 @@ function SearchResultsContent({
         keyExtractor={(item) => String(item.id)}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          loading ? (
-            <ActivityIndicator
-              color={theme.icon}
-              accessibilityLabel="Loading search results"
-            />
-          ) : error ? (
-            <View>
-              <Text
-                style={styles.empty}
-                accessibilityRole="alert"
-              >
-                {error}
-              </Text>
-
-              <Pressable
-                onPress={() =>
-                  setRetry((value) => value + 1)
-                }
-                accessibilityRole="button"
-              >
-                <Text style={styles.empty}>
-                  Try again
+          <View style={styles.stateArea}>
+            {loading ? (
+              <>
+                <ActivityIndicator
+                  color={theme.icon}
+                  size="large"
+                  accessibilityLabel="Loading search results"
+                />
+                <Text style={styles.stateTitle}>Searching for drinks</Text>
+                <Text style={styles.stateMessage}>
+                  Checking drinks near CSUN…
                 </Text>
-              </Pressable>
-            </View>
-          ) : (
-            <Text style={styles.empty}>
-              No drinks match your search. Try changing
-              your search or filters.
-            </Text>
-          )
+              </>
+            ) : error ? (
+              <>
+                <View style={styles.stateIcon}>
+                  <Ionicons
+                    name="cloud-offline-outline"
+                    size={38}
+                    color={theme.icon}
+                  />
+                </View>
+                <Text style={styles.stateTitle} accessibilityRole="alert">
+                  Unable to load search results
+                </Text>
+                <Text style={styles.stateMessage}>
+                  Check your internet connection and try again.
+                </Text>
+                <Pressable
+                  style={styles.retryButton}
+                  onPress={() => setRetry((value) => value + 1)}
+                  accessibilityRole="button"
+                >
+                  <Text style={styles.retryText}>Try again</Text>
+                </Pressable>
+              </>
+            ) : (
+              <>
+                <View style={styles.stateIcon}>
+                  <Ionicons name="search-outline" size={38} color={theme.icon} />
+                </View>
+                <Text style={styles.stateTitle}>No drinks found</Text>
+                <Text style={styles.stateMessage}>
+                  Try a different search or remove a filter.
+                </Text>
+              </>
+            )}
+          </View>
         }
         contentContainerStyle={styles.listContent}
         keyboardShouldPersistTaps="handled"
@@ -420,25 +449,27 @@ function SearchResultsContent({
         }}
       />
 
-      {filterVisible && (
-        <FilterModal
-          visible={filterVisible}
-          initialFilters={filters}
-          onClose={() => setFilterVisible(false)}
-          onApply={(selectedFilters) => {
-            const nextFilters =
-              supportedFilters(selectedFilters);
+      {
+        filterVisible && (
+          <FilterModal
+            visible={filterVisible}
+            initialFilters={filters}
+            onClose={() => setFilterVisible(false)}
+            onApply={(selectedFilters) => {
+              const nextFilters =
+                supportedFilters(selectedFilters);
 
-            setFilters(nextFilters);
-            setRequest({
-              query: query.trim(),
-              filters: nextFilters,
-            });
-            setFilterVisible(false);
-          }}
-        />
-      )}
-    </SafeAreaView>
+              setFilters(nextFilters);
+              setRequest({
+                query: query.trim(),
+                filters: nextFilters,
+              });
+              setFilterVisible(false);
+            }}
+          />
+        )
+      }
+    </SafeAreaView >
   );
 }
 
@@ -603,9 +634,48 @@ const makeStyles = (t: Theme) =>
       fontSize: 13,
       color: t.subtext,
     },
-    empty: {
+    stateArea: {
+      minHeight: 340,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 24,
+      paddingVertical: 36,
+    },
+    stateIcon: {
+      width: 82,
+      height: 82,
+      borderRadius: 27,
+      backgroundColor: t.chip,
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: 20,
+    },
+    stateTitle: {
+      color: t.text,
+      fontSize: 22,
+      fontWeight: "700",
       textAlign: "center",
+      marginTop: 16,
+      marginBottom: 10,
+    },
+    stateMessage: {
       color: t.subtext,
-      marginTop: 24,
+      fontSize: 15,
+      lineHeight: 22,
+      textAlign: "center",
+      marginBottom: 22,
+    },
+    retryButton: {
+      minHeight: 46,
+      paddingHorizontal: 26,
+      borderRadius: 14,
+      backgroundColor: t.button,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    retryText: {
+      color: t.buttonText,
+      fontSize: 16,
+      fontWeight: "700",
     },
   });

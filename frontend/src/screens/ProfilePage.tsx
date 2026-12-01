@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import {
   View,
   Text,
@@ -10,9 +10,10 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { useTheme, type Theme } from "../theme/ThemeProvider";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 
 import { useAuth } from "../auth/AuthContext";
+import { getAccount } from "../services/account";
 import { useFavorites } from "../favorites/FavoritesContext";
 
 const ProfilePage = () => {
@@ -21,7 +22,31 @@ const ProfilePage = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
-  const { status, user } = useAuth();
+  const { status, user, token } = useAuth();
+  const [photoUri, setPhotoUri] = useState<string | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (status !== "signedIn" || !token) {
+        setPhotoUri(null);
+        return;
+      }
+
+      let active = true;
+
+      getAccount(token)
+        .then((account) => {
+          if (active) setPhotoUri(account.photoUri);
+        })
+        .catch(() => {
+          if (active) setPhotoUri(null);
+        });
+
+      return () => {
+        active = false;
+      };
+    }, [status, token]),
+  );
   const { drinks: favoriteDrinks, cafes: favoriteCafes } = useFavorites();
   const isSignedIn = status === "signedIn" && !!user;
 
@@ -46,7 +71,11 @@ const ProfilePage = () => {
         ) : isSignedIn ? (
           <>
             <Image
-              source={require("../../assets/images/profile-picture.png")}
+              source={
+                photoUri
+                  ? { uri: photoUri }
+                  : require("../../assets/images/profile-picture.png")
+              }
               style={styles.avatar}
             />
 

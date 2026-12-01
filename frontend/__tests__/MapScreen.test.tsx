@@ -10,27 +10,29 @@ jest.mock("react-native-maps", () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const React = require("react");
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { View } = require("react-native");
+  const { Pressable, View } = require("react-native");
   const MapView = React.forwardRef(({ children }: { children?: React.ReactNode }, ref: React.Ref<unknown>) => (
     <View ref={ref} testID="map">{children}</View>
   ));
   MapView.displayName = "MockMapView";
-  function Marker({ children }: { children?: React.ReactNode }) {
-    return <View>{children}</View>;
-  }
-  function Callout({ children }: { children?: React.ReactNode }) {
-    return <View>{children}</View>;
+  function Marker({
+    identifier,
+    onPress,
+  }: {
+    identifier?: string;
+    onPress?: () => void;
+  }) {
+    return <Pressable testID={`marker-${identifier}`} onPress={onPress} />;
   }
   return {
     __esModule: true,
     default: MapView,
     Marker,
-    Callout,
   };
 });
 
 jest.mock("@react-navigation/native", () => ({
-  useNavigation: () => ({ goBack: jest.fn() }),
+  useNavigation: () => ({ goBack: jest.fn(), navigate: jest.fn() }),
   useRoute: () => ({ params: {} }),
 }));
 
@@ -59,11 +61,11 @@ test("keeps the map usable after location denial and shows only nearby backend c
 
   await waitFor(() => {
     expect(screen.getByText("Location denied. Map centered on CSUN.")).toBeTruthy();
-    expect(screen.getByText("Campus Cafe")).toBeTruthy();
+    expect(screen.getByTestId("marker-1")).toBeTruthy();
   });
 
   expect(screen.getByTestId("map")).toBeTruthy();
-  expect(screen.queryByText("Faraway Cafe")).toBeNull();
+  expect(screen.queryByTestId("marker-2")).toBeNull();
 });
 
 test("keeps cafés at the two-mile boundary and excludes those beyond it", () => {
@@ -85,7 +87,7 @@ test("shows the campus map if location permission is granted but position is una
 
   await waitFor(() => {
     expect(screen.getByText("Could not find your position. Map centered on CSUN.")).toBeTruthy();
-    expect(screen.getByText("Campus Cafe")).toBeTruthy();
+    expect(screen.getByTestId("marker-1")).toBeTruthy();
   });
   expect(screen.getByTestId("map")).toBeTruthy();
 });
@@ -100,6 +102,40 @@ test("shows an API error and recovers when locations are retried", async () => {
   await act(async () => {
     fireEvent.press(screen.getByText("Retry locations"));
   });
-  await waitFor(() => expect(screen.getByText("Campus Cafe")).toBeTruthy());
+  await waitFor(() => expect(screen.getByTestId("marker-1")).toBeTruthy());
   expect(screen.queryByText("Could not load café locations.")).toBeNull();
+});
+
+test("opens a café card with distance and actions when a pin is tapped", async () => {
+  const screen = await render(<MapScreen />);
+
+  await waitFor(() => expect(screen.getByTestId("marker-1")).toBeTruthy());
+  expect(screen.queryByText("View café")).toBeNull();
+
+  await act(async () => {
+    fireEvent.press(screen.getByTestId("marker-1"));
+  });
+
+  expect(screen.getByText("Campus Cafe")).toBeTruthy();
+  expect(screen.getByText("0.0 mi from CSUN")).toBeTruthy();
+  expect(screen.getByText("View café")).toBeTruthy();
+  expect(screen.getByText("Directions")).toBeTruthy();
+});
+
+test("stays on the cafés and explains when the user is far from campus", async () => {
+  jest.mocked(Location.requestForegroundPermissionsAsync).mockResolvedValueOnce({
+    status: "granted",
+    canAskAgain: true,
+  } as any);
+  jest.mocked(Location.getCurrentPositionAsync).mockResolvedValueOnce({
+    coords: { latitude: CSUN.latitude + 0.2, longitude: CSUN.longitude },
+  } as any);
+
+  const screen = await render(<MapScreen />);
+
+  await waitFor(() => {
+    expect(screen.getByText("You're about 14 mi away. Showing cafés near CSUN.")).toBeTruthy();
+    expect(screen.getByTestId("marker-1")).toBeTruthy();
+  });
+  expect(screen.getByText("Use my location anyway")).toBeTruthy();
 });

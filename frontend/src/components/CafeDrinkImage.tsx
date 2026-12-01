@@ -29,7 +29,7 @@ export default function CafeDrinkImage({ uri, style, label, fallback, iconSize=2
       ) : fallback ? (
         fallback
       ) : (
-        <View style={[styles.defaultPlaceholder, {backgroundColor: theme.card}]}>
+        <View style={[styles.defaultPlaceholder, {backgroundColor: theme.band}]}>
           <Ionicons name="cafe-outline" size={iconSize} color={theme.subtext} />
           </View>
       )}  
@@ -43,7 +43,11 @@ const styles = StyleSheet.create({
   image: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
   defaultPlaceholder:
   {
-    flex: 1,
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     justifyContent: "center",
     alignItems: "center",
   },
