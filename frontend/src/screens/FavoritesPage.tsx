@@ -57,13 +57,17 @@ export default function FavoritesPage() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          isGuest && styles.guestContent,
+          (isGuest || !drinks.length && !cafes.length) && styles.guestContent,
         ]}
       >
         <Text style={styles.title}>Favorites</Text>
 
         {status === "loading" || (status === "signedIn" && loading && !drinks.length && !cafes.length) ? (
-          <ActivityIndicator color={theme.icon} accessibilityLabel="Loading favorites" />
+          <View style={styles.stateArea}>
+            <ActivityIndicator size="large" color={theme.icon} accessibilityLabel="Loading favorites" />
+            <Text style={styles.stateTitle}>Getting your favorites</Text>
+            <Text style={styles.stateMessage}>Your saved drinks and cafés are on their way…</Text>
+          </View>
         ) : isGuest ? (
           <View style={styles.guestArea}>
             <Ionicons name="heart-outline" size={48} color={theme.icon} />
@@ -92,16 +96,43 @@ export default function FavoritesPage() {
         ) : (
           <>
             {error && (
-              <View style={styles.messageArea}>
-                <Text style={styles.message} accessibilityRole="alert">{error}</Text>
-                <Pressable onPress={() => { void refresh(); }} accessibilityRole="button">
-                  <Text style={styles.action}>Try again</Text>
+              <View style={styles.stateArea}>
+                <View style={styles.stateIcon}>
+                  <Ionicons name="cloud-offline-outline" size={38} color={theme.icon} />
+                </View>
+                <Text style={styles.stateTitle} accessibilityRole="alert">Couldn’t load favorites</Text>
+                <Text style={styles.stateMessage}>
+                  Please try loading your saved drinks and cafés again.
+                </Text>
+                <Pressable
+                  style={styles.retryButton}
+                  onPress={() => { void refresh(); }}
+                  accessibilityRole="button"
+                  accessibilityLabel="Try loading favorites again"
+                >
+                  <Text style={styles.retryText}>Try again</Text>
                 </Pressable>
               </View>
             )}
 
             {!loading && !error && !drinks.length && !cafes.length && (
-              <Text style={styles.message}>No favorites yet. Save a drink or café to see it here.</Text>
+              <View style={styles.stateArea}>
+                <View style={styles.stateIcon}>
+                  <Ionicons name="heart-outline" size={38} color={theme.icon} />
+                </View>
+                <Text style={styles.stateTitle}>Your favorites start here</Text>
+                <Text style={styles.stateMessage}>
+                  Tap the heart on a drink or café to save it for later.
+                </Text>
+                <Pressable
+                  style={styles.retryButton}
+                  onPress={() => navigation.navigate("Home")}
+                  accessibilityRole="button"
+                  accessibilityLabel="Explore drinks"
+                >
+                  <Text style={styles.retryText}>Explore drinks</Text>
+                </Pressable>
+              </View>
             )}
 
             {groups.map(([category, items]) => (
@@ -204,6 +235,49 @@ const createStyles = (theme: Theme) => StyleSheet.create({
   message: { color: theme.subtext, fontSize: 16, lineHeight: 23 },
   action: { color: theme.icon, fontSize: 16, fontWeight: "700", paddingVertical: 8 },
 
+  stateArea: {
+    flex: 1,
+    minHeight: 350,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 20,
+    paddingBottom: 40,
+  },
+  stateIcon: {
+    width: 82,
+    height: 82,
+    borderRadius: 27,
+    backgroundColor: theme.chip,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 18,
+  },
+  stateTitle: {
+    color: theme.text,
+    fontSize: 22,
+    fontWeight: "700",
+    textAlign: "center",
+    marginTop: 16,
+    marginBottom: 10,
+  },
+  stateMessage: {
+    color: theme.subtext,
+    fontSize: 15,
+    lineHeight: 22,
+    textAlign: "center",
+    marginBottom: 22,
+  },
+  retryButton: {
+    backgroundColor: theme.button,
+    paddingHorizontal: 26,
+    paddingVertical: 13,
+    borderRadius: 14,
+  },
+  retryText: {
+    color: theme.buttonText,
+    fontSize: 16,
+    fontWeight: "700",
+  },
   guestContent: { flexGrow: 1 },
   guestArea: {
     flex: 1,

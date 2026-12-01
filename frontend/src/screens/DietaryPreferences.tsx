@@ -131,19 +131,42 @@ export default function DietaryPreferences() {
 
   const renderContent = () => {
     if (loading) {
-      return <ActivityIndicator style={styles.loading} color={theme.icon} />;
+      return (
+        <View style={styles.stateArea}>
+          <ActivityIndicator
+            size="large"
+            color={theme.icon}
+            accessibilityLabel="Loading dietary preferences"
+          />
+          <Text style={styles.stateTitle}>Loading your preferences</Text>
+          <Text style={styles.stateMessage}>
+            Finding your dietary needs and allergens…
+          </Text>
+        </View>
+      );
     }
 
     if (loadError) {
       return (
-        <Pressable
-          onPress={() => setRetry((value) => value + 1)}
-          accessibilityRole="button"
-        >
-          <Text style={styles.message}>
-            Unable to load your preferences. Tap to retry.
+        <View style={styles.stateArea}>
+          <View style={styles.stateIcon}>
+            <Feather name="wifi-off" size={38} color={theme.icon} />
+          </View>
+          <Text style={styles.stateTitle} accessibilityRole="alert">
+            Couldn’t load preferences
           </Text>
-        </Pressable>
+          <Text style={styles.stateMessage}>
+            We couldn’t load your saved dietary needs and allergens. Please try again.
+          </Text>
+          <Pressable
+            style={styles.retryButton}
+            onPress={() => setRetry((value) => value + 1)}
+            accessibilityRole="button"
+            accessibilityLabel="Try loading dietary preferences again"
+          >
+            <Text style={styles.retryText}>Try again</Text>
+          </Pressable>
+        </View>
       );
     }
 
@@ -172,7 +195,12 @@ export default function DietaryPreferences() {
             ),
           )
         ) : (
-          <Text style={styles.message}>No allergen options available.</Text>
+          <View style={styles.allergenNotice}>
+            <Feather name="info" size={19} color={theme.icon} />
+            <Text style={styles.allergenNoticeText}>
+              No allergen options available right now.
+            </Text>
+          </View>
         )}
       </>
     );
@@ -180,7 +208,12 @@ export default function DietaryPreferences() {
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.content,
+          (loading || loadError) && styles.stateContent,
+        ]}
+      >
         <View style={styles.header}>
           <Pressable
             onPress={() => navigation.goBack()}
@@ -262,8 +295,61 @@ const createStyles = (theme: Theme) =>
       borderColor: theme.icon,
       backgroundColor: theme.icon,
     },
-    loading: { marginTop: 48 },
-    message: { fontSize: 16, color: theme.text, paddingVertical: 20 },
+    stateContent: { flexGrow: 1 },
+    stateArea: {
+      flex: 1,
+      minHeight: 360,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 14,
+      paddingBottom: 80,
+    },
+    stateIcon: {
+      width: 82,
+      height: 82,
+      borderRadius: 27,
+      backgroundColor: theme.chip,
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: 18,
+    },
+    stateTitle: {
+      color: theme.text,
+      fontSize: 22,
+      fontWeight: "700",
+      textAlign: "center",
+      marginTop: 16,
+      marginBottom: 10,
+    },
+    stateMessage: {
+      color: theme.subtext,
+      fontSize: 15,
+      lineHeight: 22,
+      textAlign: "center",
+      marginBottom: 22,
+    },
+    retryButton: {
+      backgroundColor: theme.button,
+      paddingHorizontal: 26,
+      paddingVertical: 13,
+      borderRadius: 14,
+    },
+    retryText: { color: theme.buttonText, fontSize: 16, fontWeight: "700" },
+    allergenNotice: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+      padding: 14,
+      marginTop: 12,
+      borderRadius: 12,
+      backgroundColor: theme.chip,
+    },
+    allergenNoticeText: {
+      flex: 1,
+      color: theme.subtext,
+      fontSize: 14,
+      lineHeight: 20,
+    },
     footer: {
       position: "absolute",
       left: 24,

@@ -25,10 +25,13 @@ import {
 import { useTheme } from "../theme/ThemeProvider";
 import type { Theme } from "../theme/ThemeProvider";
 import CafeDrinkImage from "../components/CafeDrinkImage";
+import { useAuth } from "../auth/AuthContext";
 
 export default function HomePage() {
   const navigation = useNavigation<any>();
   const { theme } = useTheme();
+  const { status, user } = useAuth();
+  const firstName = user?.name?.trim().split(/\s+/)[0];
   const styles = useMemo(() => makeStyles(theme), [theme]);
 
   const [search, setSearch] = useState("");
@@ -98,7 +101,11 @@ export default function HomePage() {
           />
 
           <Text style={styles.welcomeTitle}>
-            Welcome, Guest!
+            {status === "loading"
+              ? "Welcome!"
+              : status === "signedIn"
+                ? `Welcome, ${firstName || "friend"}!`
+                : "Welcome, Guest!"}
           </Text>
         </View>
 
@@ -148,92 +155,103 @@ export default function HomePage() {
           </View>
         </View>
 
-        {loading && (
-          <ActivityIndicator
-            color={theme.icon}
-            accessibilityLabel="Loading drinks and cafés"
-          />
-        )}
-
-        {error && (
-          <View style={{ paddingHorizontal: 15 }}>
-            <Text
-              style={styles.place}
-              accessibilityRole="alert"
-            >
-              {error}
-            </Text>
-
+        {loading ? (
+          <View style={styles.stateArea}>
+            <ActivityIndicator size="large" color={theme.icon} accessibilityLabel="Loading drinks and cafés" />
+            <Text style={styles.stateTitle}>Finding your next favorite</Text>
+            <Text style={styles.stateMessage}>Loading drinks and cafés nearby…</Text>
+          </View>
+        ) : error ? (
+          <View style={styles.stateArea}>
+            <View style={styles.stateIcon}>
+              <Ionicons name="cloud-offline-outline" size={38} color={theme.icon} />
+            </View>
+            <Text style={styles.stateTitle} accessibilityRole="alert">Couldn’t load the menu</Text>
+            <Text style={styles.stateMessage}>Check your connection and try again.</Text>
             <Pressable
+              style={styles.retryButton}
               onPress={() => setRetry((value) => value + 1)}
               accessibilityRole="button"
+              accessibilityLabel="Try loading drinks and cafés again"
             >
-              <Text style={styles.name}>Try again</Text>
+              <Text style={styles.retryText}>Try again</Text>
             </Pressable>
           </View>
+        ) : !drinks.length && !stores.length ? (
+          <View style={styles.stateArea}>
+            <View style={styles.stateIcon}>
+              <Ionicons name="cafe-outline" size={38} color={theme.icon} />
+            </View>
+            <Text style={styles.stateTitle}>Nothing on the menu yet</Text>
+            <Text style={styles.stateMessage}>
+              Drinks and cafés will show up here when they become available.
+            </Text>
+          </View>
+        ) : (
+          <>
+            <Text style={styles.popDrinksTitle}>
+              Explore Drinks
+            </Text>
+
+            <FlatList
+              data={drinks}
+              ListEmptyComponent={
+                !loading && !error ? (
+                  <Text style={styles.place}>
+                    No drinks available yet.
+                  </Text>
+                ) : null
+              }
+              renderItem={({ item }) => (
+                <Pressable
+                  style={styles.card}
+                  onPress={() => navigation.navigate("DrinkDetails", { drinkId: item.id })}
+                  accessibilityRole="button"
+                  accessibilityLabel={`View ${item.name} details`}
+                >
+                  <CafeDrinkImage uri={item.imageUrl} style={styles.imagePlaceholder} label={`${item.name} photo`} />
+                  <Text style={styles.name}>{item.name}</Text>
+                  <Text style={styles.place}>
+                    {item.location?.name || item.location?.cafeName || "Café unavailable"}
+                  </Text>
+                </Pressable>
+              )}
+              keyExtractor={(item) => String(item.id)}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+            />
+
+            <Text style={styles.popStoresTitle}>
+              Explore Cafés
+            </Text>
+
+            <FlatList
+              data={stores}
+              ListEmptyComponent={
+                !loading && !error ? (
+                  <Text style={styles.place}>
+                    No cafés available yet.
+                  </Text>
+                ) : null
+              }
+              renderItem={({ item }) => (
+                <Pressable
+                  style={styles.card}
+                  onPress={() => navigation.navigate("CafeDetails", { locationId: item.id })}
+                  accessibilityRole="button"
+                  accessibilityLabel={`View ${item.name} café details`}
+                >
+                  <CafeDrinkImage uri={item.imageUrl} style={styles.imagePlaceholder} label={`${item.name} café photo`} />
+                  <Text style={styles.name}>{item.name}</Text>
+                </Pressable>
+              )}
+              keyExtractor={(item) => `store-${item.id}`}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.carouselContainer}
+            />
+          </>
         )}
-
-        <Text style={styles.popDrinksTitle}>
-          Explore Drinks
-        </Text>
-
-        <FlatList
-          data={drinks}
-          ListEmptyComponent={
-            !loading && !error ? (
-              <Text style={styles.place}>
-                No drinks available yet.
-              </Text>
-            ) : null
-          }
-          renderItem={({ item }) => (
-            <Pressable
-              style={styles.card}
-              onPress={() => navigation.navigate("DrinkDetails", { drinkId: item.id })}
-              accessibilityRole="button"
-              accessibilityLabel={`View ${item.name} details`}
-            >
-              <CafeDrinkImage uri={item.imageUrl} style={styles.imagePlaceholder} label={`${item.name} photo`} />
-              <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.place}>
-                {item.location?.name || item.location?.cafeName || "Café unavailable"}
-              </Text>
-            </Pressable>
-          )}
-          keyExtractor={(item) => String(item.id)}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-        />
-
-        <Text style={styles.popStoresTitle}>
-          Explore Cafés
-        </Text>
-
-        <FlatList
-          data={stores}
-          ListEmptyComponent={
-            !loading && !error ? (
-              <Text style={styles.place}>
-                No cafés available yet.
-              </Text>
-            ) : null
-          }
-          renderItem={({ item }) => (
-            <Pressable
-              style={styles.card}
-              onPress={() => navigation.navigate("CafeDetails", { locationId: item.id })}
-              accessibilityRole="button"
-              accessibilityLabel={`View ${item.name} café details`}
-            >
-              <CafeDrinkImage uri={item.imageUrl} style={styles.imagePlaceholder} label={`${item.name} café photo`} />
-              <Text style={styles.name}>{item.name}</Text>
-            </Pressable>
-          )}
-          keyExtractor={(item) => `store-${item.id}`}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.carouselContainer}
-        />
       </ScrollView>
 
       {filterVisible && (
@@ -371,5 +389,47 @@ const makeStyles = (theme: Theme) =>
     carouselContainer: {
       paddingRight: 15,
       paddingBottom: 15,
+    },
+    stateArea: {
+      minHeight: 400,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 28,
+      paddingVertical: 40,
+    },
+    stateIcon: {
+      width: 82,
+      height: 82,
+      borderRadius: 27,
+      backgroundColor: theme.chip,
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: 18,
+    },
+    stateTitle: {
+      color: theme.text,
+      fontSize: 22,
+      fontWeight: "700",
+      textAlign: "center",
+      marginTop: 16,
+      marginBottom: 10,
+    },
+    stateMessage: {
+      color: theme.subtext,
+      fontSize: 15,
+      lineHeight: 22,
+      textAlign: "center",
+      marginBottom: 22,
+    },
+    retryButton: {
+      backgroundColor: theme.button,
+      paddingHorizontal: 26,
+      paddingVertical: 13,
+      borderRadius: 14,
+    },
+    retryText: {
+      color: theme.buttonText,
+      fontSize: 16,
+      fontWeight: "700",
     },
   });

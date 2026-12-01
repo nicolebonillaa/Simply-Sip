@@ -212,7 +212,10 @@ export default function DrinkDetails() {
 
     return (
         <SafeAreaView style={styles.safeArea}>
-            <ScrollView contentContainerStyle={styles.scrollContainer}>
+            <ScrollView contentContainerStyle={[
+                styles.scrollContainer,
+                (loading || !!error || !pressedDrink) && styles.fullHeight,
+            ]}>
                 <Pressable
                     onPress={() => navigation.goBack()}
                     style={styles.backButton}
@@ -221,35 +224,50 @@ export default function DrinkDetails() {
                 </Pressable>
 
                 {loading ? (
-                    <ActivityIndicator
-                        color={theme.icon}
-                        accessibilityLabel="Loading drink details"
-                    />
+                    <View style={styles.stateArea}>
+                        <ActivityIndicator
+                            size="large"
+                            color={theme.icon}
+                            accessibilityLabel="Loading drink details"
+                        />
+                        <Text style={styles.stateTitle}>Loading drink details</Text>
+                        <Text style={styles.stateMessage}>Getting this drink ready for you…</Text>
+                    </View>
                 ) : error || !pressedDrink ? (
-                    <View style={styles.container}>
-                        <Text
-                            style={styles.errorText}
-                            accessibilityRole="alert"
-                        >
+                    <View style={styles.stateArea}>
+                        <View style={styles.stateIcon}>
+                            <Ionicons
+                                name={error === "not-found" ? "cafe-outline" : "cloud-offline-outline"}
+                                size={38}
+                                color={theme.icon}
+                            />
+                        </View>
+                        <Text style={styles.stateTitle} accessibilityRole="alert">
+                            {error === "not-found" ? "Drink not found" : "Drink details unavailable"}
+                        </Text>
+                        <Text style={styles.stateMessage}>
                             {error === "not-found"
-                                ? "Drink not found."
-                                : "Unable to load drink details."}
+                                ? "This drink isn’t available in Simply Sip."
+                                : "We couldn’t load this drink right now. Please try again."}
                         </Text>
                         {error === "network" && (
                             <Pressable
+                                style={styles.retryButton}
                                 onPress={() => setRetry(value => value + 1)}
+                                accessibilityRole="button"
+                                accessibilityLabel="Try loading drink details again"
                             >
-                                <Text style={styles.retryText}>Try again</Text>
+                                <Text style={styles.retryButtonText}>Try again</Text>
                             </Pressable>
                         )}
-                    </View>
-                ) : (
+                    </View>                ) : (
                     <View style={styles.card}>
                         <CafeDrinkImage
                             uri={pressedDrink.imageUrl}
                             style={styles.imagePlaceholder}
                             label={`${pressedDrink.name} photo`}
-                        />
+                            iconSize={40}
+                            />
 
                         <View style={styles.titleRow}>
                             <Text style={styles.titleText}>
@@ -795,7 +813,45 @@ const makeStyles = (theme: Theme) =>
             paddingHorizontal: 20,
             paddingBottom: 40
         },
-        container: { paddingVertical: 24 },
+        fullHeight: { flexGrow: 1 },
+        stateArea: {
+            flex: 1,
+            minHeight: 350,
+            alignItems: "center",
+            justifyContent: "center",
+            paddingHorizontal: 20,
+        },
+        stateIcon: {
+            width: 82,
+            height: 82,
+            borderRadius: 27,
+            backgroundColor: theme.chip,
+            alignItems: "center",
+            justifyContent: "center",
+            marginBottom: 18,
+        },
+        stateTitle: {
+            color: theme.text,
+            fontSize: 22,
+            fontWeight: "700",
+            textAlign: "center",
+            marginTop: 16,
+            marginBottom: 10,
+        },
+        stateMessage: {
+            color: theme.subtext,
+            fontSize: 15,
+            lineHeight: 22,
+            textAlign: "center",
+            marginBottom: 22,
+        },
+        retryButton: {
+            backgroundColor: theme.button,
+            paddingHorizontal: 26,
+            paddingVertical: 13,
+            borderRadius: 14,
+        },
+        retryButtonText: { color: theme.buttonText, fontSize: 16, fontWeight: "700" },
         backButton: {
             width: 36,
             height: 36,
@@ -812,7 +868,9 @@ const makeStyles = (theme: Theme) =>
             aspectRatio: 1,
             borderRadius: 8,
             backgroundColor: theme.band,
-            marginBottom: 16
+            marginBottom: 16,
+            alignItems: "center",
+            justifyContent: "center",
         },
         titleRow: {
             flexDirection: "row",
@@ -834,11 +892,6 @@ const makeStyles = (theme: Theme) =>
             color: theme.text,
             flex: 1,
             marginRight: 12
-        },
-        errorText: {
-            fontSize: 16,
-            fontWeight: "bold",
-            color: theme.text
         },
         locationText: {
             fontSize: 14,
@@ -1193,12 +1246,6 @@ const makeStyles = (theme: Theme) =>
             fontSize: 13,
             color: theme.subtext,
             marginTop: 16
-        },
-        retryText: {
-            color: theme.button,
-            fontSize: 16,
-            fontWeight: "700",
-            paddingTop: 12
         },
         buttonContainer: {
             marginTop: 26,

@@ -98,15 +98,6 @@ const SettingsPage = () => {
             onPress={() => navigation.navigate("DietaryPreferences" as never)}
           />
       )}
-
-        {isSignedIn && (
-          <SettingItem
-            icon="bell"
-            title="Notifications"
-            subtitle="Manage notification preferences"
-            onPress={() => console.log("Notifications pressed")}
-          />
-        )}
       </View>
 
       {/* Account */}

@@ -47,6 +47,7 @@ export default function AccountInformation() {
   const [profile, setProfile] = useState<AccountProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
 
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
@@ -66,6 +67,8 @@ export default function AccountInformation() {
       return;
     }
     let active = true;
+    setLoading(true);
+    setLoadError(null);
 
     getAccount(token)
       .then((account) => {
@@ -84,7 +87,7 @@ export default function AccountInformation() {
     return () => {
       active = false;
     };
-  }, [token]);
+  }, [token, retry]);
 
   const nameError = name.trim().length === 0 ? "Please enter your name." : null;
   const usernameError = USERNAME_PATTERN.test(username.trim())
@@ -178,7 +181,10 @@ export default function AccountInformation() {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        (loading || !!loadError) && styles.stateContent,
+      ]}
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.header}>
@@ -193,18 +199,48 @@ export default function AccountInformation() {
       </View>
 
       {loading && (
-        <ActivityIndicator
-          style={styles.loading}
-          color={theme.icon}
-          accessibilityLabel="Loading account information"
-        />
+        <View style={styles.stateArea}>
+          <ActivityIndicator
+            size="large"
+            color={theme.icon}
+            accessibilityLabel="Loading account information"
+          />
+          <Text style={styles.stateTitle}>Loading account information</Text>
+          <Text style={styles.stateMessage}>Getting your profile ready…</Text>
+        </View>
       )}
 
       {!loading && loadError && (
-        <Text style={styles.errorText}>{loadError}</Text>
+        <View style={styles.stateArea}>
+          <View style={styles.stateIcon}>
+            <Feather
+              name={token ? "wifi-off" : "user"}
+              size={38}
+              color={theme.icon}
+            />
+          </View>
+          <Text style={styles.stateTitle} accessibilityRole="alert">
+            {token ? "Couldn’t load your account" : "Log in to view your account"}
+          </Text>
+          <Text style={styles.stateMessage}>
+            {token
+              ? "Your profile is unavailable right now. Check your connection and try again."
+              : "Sign in to see and update your account information."}
+          </Text>
+          {!!token && (
+            <Pressable
+              style={styles.retryButton}
+              onPress={() => setRetry((value) => value + 1)}
+              accessibilityRole="button"
+              accessibilityLabel="Try loading account information again"
+            >
+              <Text style={styles.retryText}>Try again</Text>
+            </Pressable>
+          )}
+        </View>
       )}
 
-      {!loading && profile && (
+      {!loading && !loadError && profile && (
         <>
           {/* Photo */}
           <View style={styles.avatarSection}>
@@ -362,9 +398,46 @@ const createStyles = (theme: Theme) =>
       fontWeight: "700",
       color: theme.text,
     },
-    loading: {
-      marginTop: 40,
+    stateContent: { flexGrow: 1 },
+    stateArea: {
+      flex: 1,
+      minHeight: 350,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 16,
+      paddingBottom: 80,
     },
+    stateIcon: {
+      width: 82,
+      height: 82,
+      borderRadius: 27,
+      backgroundColor: theme.chip,
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: 18,
+    },
+    stateTitle: {
+      color: theme.text,
+      fontSize: 22,
+      fontWeight: "700",
+      textAlign: "center",
+      marginTop: 16,
+      marginBottom: 10,
+    },
+    stateMessage: {
+      color: theme.subtext,
+      fontSize: 15,
+      lineHeight: 22,
+      textAlign: "center",
+      marginBottom: 22,
+    },
+    retryButton: {
+      backgroundColor: theme.button,
+      paddingHorizontal: 26,
+      paddingVertical: 13,
+      borderRadius: 14,
+    },
+    retryText: { color: theme.buttonText, fontSize: 16, fontWeight: "700" },
     avatarSection: {
       alignItems: "center",
       gap: 12,

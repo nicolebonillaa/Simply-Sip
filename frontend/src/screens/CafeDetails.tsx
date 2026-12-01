@@ -108,6 +108,7 @@ export default function CafeDetails() {
     const mapSpot: MapSpot | null = hasCoordinates && cafe ? {
         id: cafe.id,
         name: cafe.name,
+        address: cafe.address,
         latitude: cafe.latitude,
         longitude: cafe.longitude,
     } : null;
@@ -115,26 +116,46 @@ export default function CafeDetails() {
 
     return (
         <SafeAreaView style={styles.screen}>
-            <ScrollView contentContainerStyle={styles.content}>
+            <ScrollView contentContainerStyle={[styles.content, (loading || !!error) && styles.fullHeight]}>
                 <Pressable onPress={() => navigation.goBack()} style={styles.back}
                     accessibilityRole="button" accessibilityLabel="Back">
                     <Ionicons name="arrow-back" size={22} color={theme.text} />
                 </Pressable>
 
                 {loading ? (
-                    <ActivityIndicator color={theme.icon} accessibilityLabel="Loading café details" />
+                    <View style={styles.stateArea}>
+                        <ActivityIndicator size="large" color={theme.icon} accessibilityLabel="Loading café details" />
+                        <Text style={styles.stateTitle}>Loading café details</Text>
+                        <Text style={styles.stateMessage}>Getting the café and its drinks…</Text>
+                    </View>
                 ) : error ? (
-                    <View style={styles.messageArea}>
-                        <Text style={styles.message} accessibilityRole="alert">
-                            {error === "not-found" ? "Café not found." : "Unable to load café details."}
+                    <View style={styles.stateArea}>
+                        <View style={styles.stateIcon}>
+                            <Ionicons
+                                name={error === "not-found" ? "cafe-outline" : "cloud-offline-outline"}
+                                size={38}
+                                color={theme.icon}
+                            />
+                        </View>
+                        <Text style={styles.stateTitle} accessibilityRole="alert">
+                            {error === "not-found" ? "Café not found" : "Café details unavailable"}
+                        </Text>
+                        <Text style={styles.stateMessage}>
+                            {error === "not-found"
+                                ? "This café isn’t available in Simply Sip."
+                                : "We couldn’t load this café right now. Please try again."}
                         </Text>
                         {error === "network" && (
-                            <Pressable onPress={() => setRetry((value) => value + 1)}>
-                                <Text style={styles.retry}>Try again</Text>
+                            <Pressable
+                                style={styles.retryButton}
+                                onPress={() => setRetry((value) => value + 1)}
+                                accessibilityRole="button"
+                                accessibilityLabel="Try loading café details again"
+                            >
+                                <Text style={styles.retryText}>Try again</Text>
                             </Pressable>
                         )}
-                    </View>
-                ) : cafe ? (
+                    </View>                ) : cafe ? (
                     <>
                         <CafeDrinkImage uri={cafe.imageUrl} style={styles.photo} label={`${cafe.name} café photo`} />
                         <View style={styles.titleRow}>
@@ -173,7 +194,13 @@ export default function CafeDetails() {
                                 <Text style={styles.count}>{drinks.length} {drinks.length === 1 ? "drink" : "drinks"}</Text>
                             </View>
                             {groups.length === 0 ? (
-                                <Text style={styles.address}>No drinks listed for this café yet.</Text>
+                                <View style={styles.menuEmpty}>
+                                    <Ionicons name="cafe-outline" size={32} color={theme.icon} />
+                                    <Text style={styles.menuEmptyTitle}>No drinks listed yet</Text>
+                                    <Text style={styles.menuEmptyMessage}>
+                                        This café doesn’t have a menu in Simply Sip yet.
+                                    </Text>
+                                </View>
                             ) : groups.map(([category, items]) => (
                                 <View key={category} style={styles.group}>
                                     <Text style={styles.groupTitle}>{category}</Text>
@@ -211,6 +238,7 @@ export default function CafeDetails() {
 const makeStyles = (t: Theme) => StyleSheet.create({
     screen: { flex: 1, backgroundColor: t.background },
     content: { padding: 20, paddingBottom: 36 },
+    fullHeight: { flexGrow: 1 },
     back: {
         width: 36, height: 36, borderRadius: 18, backgroundColor: t.chip,
         alignItems: "center", justifyContent: "center", marginBottom: 12
@@ -246,7 +274,62 @@ const makeStyles = (t: Theme) => StyleSheet.create({
         alignItems: "center", marginTop: 25
     },
     directionsText: { color: t.buttonText, fontSize: 16, fontWeight: "700" },
-    messageArea: { paddingVertical: 24 },
-    message: { color: t.text, fontSize: 16 },
-    retry: { color: t.button, fontSize: 16, fontWeight: "700", marginTop: 12 },
+    stateArea: {
+        flex: 1,
+        minHeight: 350,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingHorizontal: 20,
+    },
+    stateIcon: {
+        width: 82,
+        height: 82,
+        borderRadius: 27,
+        backgroundColor: t.chip,
+        alignItems: "center",
+        justifyContent: "center",
+        marginBottom: 18,
+    },
+    stateTitle: {
+        color: t.text,
+        fontSize: 22,
+        fontWeight: "700",
+        textAlign: "center",
+        marginTop: 16,
+        marginBottom: 10,
+    },
+    stateMessage: {
+        color: t.subtext,
+        fontSize: 15,
+        lineHeight: 22,
+        textAlign: "center",
+        marginBottom: 22,
+    },
+    retryButton: {
+        backgroundColor: t.button,
+        paddingHorizontal: 26,
+        paddingVertical: 13,
+        borderRadius: 14,
+    },
+    retryText: { color: t.buttonText, fontSize: 16, fontWeight: "700" },
+    menuEmpty: {
+        minHeight: 185,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingHorizontal: 20,
+    },
+    menuEmptyTitle: {
+        color: t.text,
+        fontSize: 19,
+        fontWeight: "700",
+        textAlign: "center",
+        marginTop: 14,
+        marginBottom: 8,
+    },
+    menuEmptyMessage: {
+        color: t.subtext,
+        fontSize: 14,
+        lineHeight: 21,
+        textAlign: "center",
+    },
 });
