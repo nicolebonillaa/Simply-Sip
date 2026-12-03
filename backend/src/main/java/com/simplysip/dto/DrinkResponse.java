@@ -28,6 +28,8 @@ public class DrinkResponse {
     private final List<DrinkSizeView> sizes;
     private final LocalDateTime createdAt;
     private final LocalDateTime updatedAt;
+    private Double averageRating;
+    private Long reviewCount;
 
     public DrinkResponse(Drink drink) {
         this.id = drink.getId();
@@ -55,6 +57,12 @@ public class DrinkResponse {
                         .toList();
         this.createdAt = drink.getCreatedAt();
         this.updatedAt = drink.getUpdatedAt();
+    }
+    
+    // Attach calculated review statistics
+    public void setRatingSummary(RatingSummaryResponse summary) {
+        this.averageRating = summary.getAverageRating();
+        this.reviewCount = summary.getReviewCount();
     }
 
     @Getter

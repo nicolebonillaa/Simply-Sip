@@ -32,26 +32,47 @@ public class DrinkService {
     private final NutritionFactsRepository nutritionFactsRepository;
     private final DrinkSizeRepository drinkSizeRepository;
     private final AllergenRepository allergenRepository;
+    private final ReviewService reviewService; 
 
     public DrinkService(
             DrinkRepository drinkRepository,
             LocationRepository locationRepository,
             NutritionFactsRepository nutritionFactsRepository,
             DrinkSizeRepository drinkSizeRepository,
-            AllergenRepository allergenRepository) {
+            AllergenRepository allergenRepository,
+            ReviewService reviewService) {
         this.drinkRepository = drinkRepository;
         this.locationRepository = locationRepository;
         this.nutritionFactsRepository = nutritionFactsRepository;
         this.drinkSizeRepository = drinkSizeRepository;
         this.allergenRepository = allergenRepository;
+        this.reviewService = reviewService;
+    }
+
+    // Convert a drink into a response with actual review statistics
+    private DrinkResponse toResponse(Drink drink) {
+
+        DrinkResponse response = new DrinkResponse(drink);
+
+        response.setRatingSummary(
+                reviewService.getDrinkRatingSummary(drink.getId()));
+
+        // Include rating statistics for the associated cafe
+        if (response.getLocation() != null) {
+            response.getLocation().setRatingSummary(
+                    reviewService.getCafeRatingSummary(
+                            drink.getLocation().getId()));
+        }
+
+        return response;
     }
 
     public List<DrinkResponse> findAllResponses() {
-        return drinkRepository.findAll().stream().map(DrinkResponse::new).toList();
+        return drinkRepository.findAll().stream().map(this::toResponse).toList();
     }
 
     public List<DrinkResponse> findResponses(DrinkFilterOptions filters) {
-        return findDrinks(filters).stream().map(DrinkResponse::new).toList();
+        return findDrinks(filters).stream().map(this::toResponse).toList();
     }
 
     public List<Drink> findDrinks(DrinkFilterOptions filters) {
@@ -161,7 +182,7 @@ public class DrinkService {
 
     public DrinkResponse getResponseById(Long id) {
         return drinkRepository.findById(id)
-                .map(DrinkResponse::new)
+                .map(this::toResponse)
                 .orElseThrow(() -> new NotFoundException("Drink not found: " + id));
     }
 
@@ -291,7 +312,7 @@ public class DrinkService {
     }
 
     public DrinkResponse createResponse(String name, String category, Long locationId) {
-        return new DrinkResponse(create(name, category, locationId));
+        return toResponse(create(name, category, locationId));
     }
 
     public NutritionFacts addNutritionFacts(CreateNutritionFactsRequest request) {

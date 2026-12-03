@@ -15,9 +15,25 @@ import java.util.Optional;
 public class LocationService {
 
     private final LocationRepository locationRepository;
+    private final ReviewService reviewService;
 
-    public LocationService(LocationRepository locationRepository) {
+    public LocationService(
+            LocationRepository locationRepository,
+            ReviewService reviewService) {
+
         this.locationRepository = locationRepository;
+        this.reviewService = reviewService;
+    }
+
+    // Convert a cafe into a response with review statistics
+    private LocationResponse toResponse(Location location) {
+
+        LocationResponse response = new LocationResponse(location);
+
+        response.setRatingSummary(
+                reviewService.getCafeRatingSummary(location.getId()));
+
+        return response;
     }
 
     public List<Location> findAll() {
@@ -25,7 +41,10 @@ public class LocationService {
     }
 
     public List<LocationResponse> findAllResponses() {
-        return locationRepository.findAll().stream().map(LocationResponse::new).toList();
+        return locationRepository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     public Optional<Location> findById(Long id) {
@@ -33,7 +52,8 @@ public class LocationService {
     }
 
     public Optional<LocationResponse> findResponseById(Long id) {
-        return locationRepository.findById(id).map(LocationResponse::new);
+        return locationRepository.findById(id)
+                .map(this::toResponse);
     }
 
     public Location create(CreateLocationRequest request) {
@@ -43,7 +63,7 @@ public class LocationService {
     }
 
     public LocationResponse createResponse(CreateLocationRequest request) {
-        return new LocationResponse(create(request));
+        return toResponse(create(request));
     }
 
     public Optional<Location> update(Long id, Location updates) {
@@ -65,11 +85,15 @@ public class LocationService {
         if (!locationRepository.existsById(id)) {
             return false;
         }
+
         locationRepository.deleteById(id);
         return true;
     }
 
-    private static void apply(Location location, CreateLocationRequest request) {
+    private static void apply(
+            Location location,
+            CreateLocationRequest request) {
+
         location.setCafeName(request.getCafeName());
         location.setLocationName(request.getLocationName());
         location.setStreetAddress(request.getStreetAddress());
