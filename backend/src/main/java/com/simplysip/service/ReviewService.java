@@ -15,6 +15,8 @@ import com.simplysip.repository.LocationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @Transactional
 public class ReviewService {
@@ -36,12 +38,14 @@ public class ReviewService {
         this.locations = locations;
     }
 
+    // Identify the authenticated user
     private User getCurrentUser(String email) {
         return users.findByEmail(email)
                 .orElseThrow(() ->
                         new NotFoundException("User not found"));
     }
 
+    // Create a drink or cafe review
     public ReviewResponse create(
             String email,
             CreateReviewRequest request) {
@@ -95,5 +99,33 @@ public class ReviewService {
         }
 
         return new ReviewResponse(reviews.saveAndFlush(review));
+    }
+
+    // Retrieve all reviews for a drink
+    @Transactional(readOnly = true)
+    public List<ReviewResponse> getDrinkReviews(Long drinkId) {
+
+        if (!drinks.existsById(drinkId)) {
+            throw new NotFoundException("Drink not found");
+        }
+
+        return reviews.findByDrink_IdOrderByCreatedAtDesc(drinkId)
+                .stream()
+                .map(ReviewResponse::new)
+                .toList();
+    }
+
+    // Retrieve all reviews for a cafe
+    @Transactional(readOnly = true)
+    public List<ReviewResponse> getCafeReviews(Long locationId) {
+
+        if (!locations.existsById(locationId)) {
+            throw new NotFoundException("Cafe not found");
+        }
+
+        return reviews.findByLocation_IdOrderByCreatedAtDesc(locationId)
+                .stream()
+                .map(ReviewResponse::new)
+                .toList();
     }
 }
