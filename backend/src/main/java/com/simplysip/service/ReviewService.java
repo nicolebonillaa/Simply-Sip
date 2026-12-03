@@ -1,0 +1,99 @@
+package com.simplysip.service;
+
+import com.simplysip.dto.CreateReviewRequest;
+import com.simplysip.dto.ReviewResponse;
+import com.simplysip.exception.ConflictException;
+import com.simplysip.exception.NotFoundException;
+import com.simplysip.model.Review;
+import com.simplysip.model.User;
+import com.simplysip.model.Drink;
+import com.simplysip.model.Location;
+import com.simplysip.repository.ReviewRepository;
+import com.simplysip.repository.UserRepository;
+import com.simplysip.repository.DrinkRepository;
+import com.simplysip.repository.LocationRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional
+public class ReviewService {
+
+    private final ReviewRepository reviews;
+    private final UserRepository users;
+    private final DrinkRepository drinks;
+    private final LocationRepository locations;
+
+    public ReviewService(
+            ReviewRepository reviews,
+            UserRepository users,
+            DrinkRepository drinks,
+            LocationRepository locations) {
+
+        this.reviews = reviews;
+        this.users = users;
+        this.drinks = drinks;
+        this.locations = locations;
+    }
+
+    private User getCurrentUser(String email) {
+        return users.findByEmail(email)
+                .orElseThrow(() ->
+                        new NotFoundException("User not found"));
+    }
+
+    public ReviewResponse create(
+            String email,
+            CreateReviewRequest request) {
+
+        User user = getCurrentUser(email);
+
+        if (!request.isValidTarget()) {
+            throw new IllegalArgumentException(
+                    "Provide exactly one drink or cafe ID");
+        }
+
+        Review review = new Review();
+
+        review.setUser(user);
+        review.setRating(request.getRating().intValueExact());
+        review.setFeedback(request.getFeedback());
+
+        if (request.getDrinkId() != null) {
+
+            Long drinkId = request.getDrinkId();
+
+            Drink drink = drinks.findById(drinkId)
+                    .orElseThrow(() ->
+                            new NotFoundException("Drink not found"));
+
+            if (reviews.existsByUser_IdAndDrink_Id(
+                    user.getId(), drinkId)) {
+
+                throw new ConflictException(
+                        "You have already reviewed this drink");
+            }
+
+            review.setDrink(drink);
+
+        } else {
+
+            Long locationId = request.getLocationId();
+
+            Location location = locations.findById(locationId)
+                    .orElseThrow(() ->
+                            new NotFoundException("Cafe not found"));
+
+            if (reviews.existsByUser_IdAndLocation_Id(
+                    user.getId(), locationId)) {
+
+                throw new ConflictException(
+                        "You have already reviewed this cafe");
+            }
+
+            review.setLocation(location);
+        }
+
+        return new ReviewResponse(reviews.saveAndFlush(review));
+    }
+}
