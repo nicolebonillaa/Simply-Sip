@@ -1,6 +1,7 @@
 package com.simplysip.service;
 
 import com.simplysip.dto.CreateReviewRequest;
+import com.simplysip.dto.UpdateReviewRequest;
 import com.simplysip.dto.ReviewResponse;
 import com.simplysip.exception.ConflictException;
 import com.simplysip.exception.NotFoundException;
@@ -12,6 +13,7 @@ import com.simplysip.repository.ReviewRepository;
 import com.simplysip.repository.UserRepository;
 import com.simplysip.repository.DrinkRepository;
 import com.simplysip.repository.LocationRepository;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +45,23 @@ public class ReviewService {
         return users.findByEmail(email)
                 .orElseThrow(() ->
                         new NotFoundException("User not found"));
+    }
+
+    // Verify that the review belongs to the current user
+    private Review getOwnedReview(String email, Long reviewId) {
+
+        User user = getCurrentUser(email);
+
+        Review review = reviews.findById(reviewId)
+                .orElseThrow(() ->
+                        new NotFoundException("Review not found"));
+
+        if (!review.getUser().getId().equals(user.getId())) {
+            throw new AccessDeniedException(
+                    "You can only modify your own reviews");
+        }
+
+        return review;
     }
 
     // Create a drink or cafe review
@@ -127,5 +146,19 @@ public class ReviewService {
                 .stream()
                 .map(ReviewResponse::new)
                 .toList();
+    }
+
+    // Update an existing review
+    public ReviewResponse update(
+            String email,
+            Long reviewId,
+            UpdateReviewRequest request) {
+
+        Review review = getOwnedReview(email, reviewId);
+
+        review.setRating(request.getRating().intValueExact());
+        review.setFeedback(request.getFeedback());
+
+        return new ReviewResponse(reviews.saveAndFlush(review));
     }
 }
