@@ -47,7 +47,7 @@ public class ReviewService {
                         new NotFoundException("User not found"));
     }
 
-    // Verify that the review belongs to the current user
+    // Verify review ownership
     private Review getOwnedReview(String email, Long reviewId) {
 
         User user = getCurrentUser(email);
@@ -160,5 +160,13 @@ public class ReviewService {
         review.setFeedback(request.getFeedback());
 
         return new ReviewResponse(reviews.saveAndFlush(review));
+    }
+
+    // Delete an owned review
+    public void delete(String email, Long reviewId) {
+
+        Review review = getOwnedReview(email, reviewId);
+
+        reviews.delete(review);
     }
 }
