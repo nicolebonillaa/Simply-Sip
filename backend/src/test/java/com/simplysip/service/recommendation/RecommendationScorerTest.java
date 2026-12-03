@@ -138,6 +138,42 @@ class RecommendationScorerTest {
         assertFalse(PersonalizedRecommendationService.passesRestrictions(heavy, profile));
     }
 
+    @Test
+    @DisplayName("When a nutrition limit is set, missing values do not match")
+    void missingNutritionDoesNotMatchWhenLimitSet() {
+        TasteProfile profile = TasteProfile.coldStart(Set.of(), 200, 20.0, 100.0);
+        Drink missing = drinkWithoutNutrition("Unknown Brew", "Coffee", true, Set.of());
+        assertFalse(PersonalizedRecommendationService.passesRestrictions(missing, profile));
+    }
+
+    @Test
+    @DisplayName("Scoring ignores missing nutrition fields instead of treating them as zero")
+    void scoringIgnoresMissingNutrition() {
+        TasteProfile profile = new TasteProfile(
+                Map.of("coffee", 1.0),
+                Map.of("coffee", "Latte"),
+                Map.of(),
+                200.0,
+                20.0,
+                80.0,
+                Set.of(),
+                null,
+                null,
+                null,
+                true);
+        RecommendationScorer.CandidateFeatures withNutrition = features(
+                "A", "Coffee", "Cafe", 200, 20, 80, 1, 1, 1.0, 2.0);
+        RecommendationScorer.CandidateFeatures missingNutrition = new RecommendationScorer.CandidateFeatures(
+                "B", "Coffee", "Cafe", null, null, null, 1, 1, 1.0, 2.0);
+
+        double withScore = RecommendationScorer.score(withNutrition, profile, WEIGHTS).score();
+        double missingScore = RecommendationScorer.score(missingNutrition, profile, WEIGHTS).score();
+
+        // Missing metrics use neutral 0.5 similarity, not a zero-calorie penalty.
+        assertTrue(missingScore > 0.3);
+        assertTrue(withScore >= missingScore);
+    }
+
     private static RecommendationScorer.CandidateFeatures features(
             String name,
             String category,
@@ -167,6 +203,35 @@ class RecommendationScorerTest {
             int calories,
             double sugar,
             double caffeine) {
+        Drink drink = baseDrink(name, category, allergensKnown, allergens);
+        DrinkSize size = new DrinkSize();
+        size.setSizeName("Regular");
+        NutritionFacts facts = new NutritionFacts();
+        facts.setCalories(calories);
+        facts.setSugarsG(sugar);
+        facts.setCaffeineMg(caffeine);
+        size.setNutritionFacts(facts);
+        drink.addSize(size);
+        return drink;
+    }
+
+    private static Drink drinkWithoutNutrition(
+            String name,
+            String category,
+            boolean allergensKnown,
+            Set<Allergen> allergens) {
+        Drink drink = baseDrink(name, category, allergensKnown, allergens);
+        DrinkSize size = new DrinkSize();
+        size.setSizeName("Standard");
+        drink.addSize(size);
+        return drink;
+    }
+
+    private static Drink baseDrink(
+            String name,
+            String category,
+            boolean allergensKnown,
+            Set<Allergen> allergens) {
         Drink drink = new Drink();
         drink.setName(name);
         drink.setCategory(category);
@@ -177,15 +242,6 @@ class RecommendationScorerTest {
         location.setLatitude(34.24);
         location.setLongitude(-118.53);
         drink.setLocation(location);
-
-        DrinkSize size = new DrinkSize();
-        size.setSizeName("Regular");
-        NutritionFacts facts = new NutritionFacts();
-        facts.setCalories(calories);
-        facts.setSugarsG(sugar);
-        facts.setCaffeineMg(caffeine);
-        size.setNutritionFacts(facts);
-        drink.addSize(size);
         return drink;
     }
 }

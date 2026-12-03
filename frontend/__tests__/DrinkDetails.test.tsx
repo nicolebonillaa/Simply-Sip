@@ -61,14 +61,14 @@ describe("DrinkDetails screen", () => {
 
   it("shows not found for an invalid ID without calling the API", async () => {
     const screen = await renderScreen("101");
-    expect(await screen.findByText("Drink not found.")).toBeTruthy();
+    expect(await screen.findByText("Drink not found")).toBeTruthy();
     expect(mockGetDrinkById).not.toHaveBeenCalled();
   });
 
   it("shows not found when the API returns 404", async () => {
     mockGetDrinkById.mockRejectedValue({ isAxiosError: true, response: { status: 404 } });
     const screen = await renderScreen(999);
-    expect(await screen.findByText("Drink not found.")).toBeTruthy();
+    expect(await screen.findByText("Drink not found")).toBeTruthy();
   });
 
   it("shows nutrition from the selected size", async () => {

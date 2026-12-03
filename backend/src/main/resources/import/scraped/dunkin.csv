@@ -1,0 +1,48 @@
+cafe,category,drink,size,ounces,price_usd, image_url,calories,total_fat_g,cholesterol_mg,sodium_mg,carbs_g,sugars_g,protein_g,caffeine_mg,allergens,description,url
+Dunkin',Menu,Original Blend Iced Coffee,Standard,,,,5,,,,,,,,,"Freshly brewed and full of flavor, our Iced Coffee is the perfect pick-me-up any time of day or night, giving you the boost you need to keep on running.
+",
+Dunkin',Menu,Cold Brew,Standard,,,,5,,,,,,,,,"An ultra-smooth, full-bodied coffee like no other. Craft-brewed in small batches. Limited quantities available daily",
+Dunkin',Menu,Cold Brew with Cold Foam,Standard,,,,90,,,,,,,,,"An ultra-smooth, full-bodied coffee topped with sweet cold foam.",
+Dunkin',Menu,Brown Sugar Shakin' Espresso,Standard,,,,120,,,,,,,,,A double shot of bold espresso with Brown Sugar syrup and oatmilk shaken to perfection.,
+Dunkin',Menu,Shakin' Espresso,Standard,,,,60,,,,,,,,,"A double shot of bold espresso is hand-shaken with milk for an airy, and lightly frothy sip.",
+Dunkin',Menu,Iced Latte,Standard,,,,,,,,,,,,,"Made with milk and blended with our rich espresso, our Iced Latte is the perfect balance of cool, creamy and smooth to get you goin'.
+",
+Dunkin',Menu,Iced Dunkalatte™,Standard,,,,210,,,,,,,,,Creamy Coffee Milk combined with bold espresso for a sippable go-to embodying a milkshake on the rocks. There’s creamy coffee … And there’s this.,
+Dunkin',Menu,Make Your Own Cloud Latte,Standard,,,,140,,,,,,,,,"Customize your favorite Cloud Latte with your choice of dairy, flavor, and cold foam for a creamy and bold sip.",
+Dunkin',Menu,Pumpkin Spice Iced Signature Latte,Standard,,,,300,,,,,,,,,"Rich espresso paired with fall flavors of pumpkin and vanilla. Topped with whipped cream, caramel drizzle, and a sprinkle of cinnamon sugar for a delicious treat.",
+Dunkin',Menu,Toasted White Chocolate Iced Signature Latte,Standard,,,,290,,,,,,,,,"Bold espresso and toasted white chocolate flavors come together in this rich, indulgent latte, topped with whipped cream, caramel drizzle, and cinnamon sugar. 
+",
+Dunkin',Menu,Caramel Craze Iced Signature Latte,Standard,,,,300,,,,,,,,,"Rich espresso, milk, and caramel swirl topped with whipped cream, caramel drizzle, and cinnamon sugar topping to take your latte to the next level.",
+Dunkin',Menu,Cocoa Mocha Iced Signature Latte,Standard,,,,300,,,,,,,,,"Rich espresso is combined with a decadent, chocolatey mocha swirl and topped with whipped cream, mocha drizzle, and hot chocolate powder.",
+Dunkin',Menu,Iced Cappuccino,Standard,,,,80,,,,,,,,,"Our Iced Cappuccino is brewed with freshly ground espresso beans and then blended with milk served over ice for a refreshing cup of frothy and bold deliciousness.
+",
+Dunkin',Menu,Iced Macchiato,Standard,,,,80,,,,,,,,,"Looking for layers on layers of hand-crafted deliciousness? Made with creamy milk and topped with two shots of espresso then served over ice, our Iced Macchiato is just what you need.
+",
+Dunkin',Menu,Iced Americano,Standard,,,,5,,,,,,,,,"Our Iced Americano blends two shots of Dunkin's 100% Rainforest Alliance Certified™ espresso richness with water for a refreshing, espresso-forward cup of woah!
+",
+Dunkin',Menu,Dunkin' Refreshers,Standard,,,,,,,,,,,,,"Made with B vitamins and energy from green tea. Try Strawberry Dragonfruit flavored, Mango Pineapple flavored, Black Cherry flavored or Pink Pineapple flavored",
+Dunkin',Menu,Dunkin' Lemonade Refreshers,Standard,,,,160,,,,,,,,,"Your favorite fruit flavors combined with refreshingly sweet, slightly tart lemonade.",
+Dunkin',Menu,Daydream Refreshers,Standard,,,,,,,,,,,,,"Daydream Refreshers are available in three flavors of Strawberry, Mango, Berry Acai and Black Cherry - crafted with sweet bliss and topped with a cloud of creamy cold foam
+",
+Dunkin',Menu,Dunkin' Sparkling Refreshers,Standard,,,,80,,,,,,,,,Your favorite Refreshers flavors combined with fizzy sparkling water for a refreshing boost of energy. ,
+Dunkin',Menu,Light Dunkin' Refreshers,Standard,,,,45,,,,,,,,,"Your favorite Dunkin' Refresher is now available light, made with iced green tea and less Refresher base, so you can enjoy a refreshing boost of energy with less sugar and 42% fewer calories than our regular green tea Dunkin' Refreshers. Light: 45 cal (Small) - 90 cal (Large): Regular: 80/90 cal (Small) - 170 cal (Large).",
+Dunkin',Menu,Mix Your Own Refresher,Standard,,,,80,,,,,,,,,"Build your Refresher, your way— mix and match any two flavors and with your choice of base to craft the perfect sip.
+",
+Dunkin',Menu,Dunkin' Zero,Standard,,,,,,,,,,,,,"Available in six flavors, Dunkin' Zero is packed with delicious flavor with 0g of sugar, 145mg of caffeine, and 20 calories in a medium and contains caffeine from caffeine and guarana.
+",
+Dunkin',Menu,Lemonade,Standard,,,,120,,,,,,,,,"Our classic Dunkin' Lemonade is slight tart and refreshingly sweet!
+",
+Dunkin',Menu,Iced Tea Lemonade,Standard,,,,80,,,,,,,,,"Iced Tea combined with our sweet and tart Lemonade.
+",
+Dunkin',Menu,Iced Tea,Standard,,,,5,,,,,,,,,"Dunkin' Iced Tea with a sweet twist.
+",
+Dunkin',Menu,Iced Matcha Latte,Standard,,,,170,,,,,,,,,"Sweetened matcha green tea blended with milk
+",
+Dunkin',Menu,Iced Chai Latte,Standard,,,,200,,,,,,,,,"A sweetened blend of chai spices, including cinnamon, cardamom and nutmeg, combined with milk.
+",
+Dunkin',Menu,Original Blend,Standard,,,,5,,,,,,,,,"""Our coffee beans are freshly ground moments before brewing, and we continually brew throughout the day, so you’ll have a freshly brewed cup of coffee every time. Always made just the way you like it, it has that signature smooth taste you can’t live without.
+
+Need an extra boost? Add a Turbo Shot® of Espresso.""
+",
+Dunkin',Menu,Dunkin' Midnight,Standard,,,,5,,,,,,,,,"Rich, intensely dark, chocolately notes.
+",

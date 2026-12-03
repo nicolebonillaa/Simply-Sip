@@ -55,25 +55,47 @@
     "imageUrl": null
   },
   {
-    "cafeName": "Dunkin",
-    "locationName": "Dunkin",
-    "streetAddress": "9355 Reseda Blvd",
+    "cafeName": "Dunkin'",
+    "locationName": "Dunkin'",
+    "streetAddress": null,
     "city": "Northridge",
     "state": "CA",
     "zip": "91324",
-    "latitude": 34.2407701,
-    "longitude": -118.5365036,
+    "latitude": null,
+    "longitude": null,
     "imageUrl": null
   },
   {
     "cafeName": "Shake Smart",
-    "locationName": "Shake Smart (USU)",
-    "streetAddress": "18111 Nordhoff St",
+    "locationName": "Shake Smart",
+    "streetAddress": null,
     "city": "Northridge",
     "state": "CA",
     "zip": "91330",
-    "latitude": 34.2396732,
-    "longitude": -118.5253988,
+    "latitude": null,
+    "longitude": null,
+    "imageUrl": null
+  },
+  {
+    "cafeName": "Matador Mercado",
+    "locationName": "Matador Mercado",
+    "streetAddress": null,
+    "city": "Northridge",
+    "state": "CA",
+    "zip": "91330",
+    "latitude": null,
+    "longitude": null,
+    "imageUrl": null
+  },
+  {
+    "cafeName": "Jamba",
+    "locationName": "Jamba",
+    "streetAddress": null,
+    "city": "Northridge",
+    "state": "CA",
+    "zip": "91324",
+    "latitude": null,
+    "longitude": null,
     "imageUrl": null
   },
   {
@@ -266,12 +288,68 @@
   {
     "cafeName": "The Coffee Bean & Tea Leaf",
     "locationName": "The Coffee Bean & Tea Leaf",
-    "streetAddress": "18705 Devonshire St",
+    "streetAddress": null,
     "city": "Northridge",
     "state": "CA",
     "zip": "91324",
-    "latitude": 34.2581601,
-    "longitude": -118.5404739,
+    "latitude": null,
+    "longitude": null,
     "imageUrl": null
-  }
+  },
+
+  {
+  "cafeName": "Chick-fil-A",
+  "locationName": "Chick-fil-A",
+  "streetAddress": null,
+  "city": null,
+  "state": "CA",
+  "zip": null,
+  "latitude": null,
+  "longitude": null,
+  "imageUrl": null
+},
+{
+  "cafeName": "McDonald's",
+  "locationName": "McDonald's",
+  "streetAddress": null,
+  "city": null,
+  "state": "CA",
+  "zip": null,
+  "latitude": null,
+  "longitude": null,
+  "imageUrl": null
+},
+{
+  "cafeName": "Freudian Sip",
+  "locationName": "USU",
+  "streetAddress": null,
+  "city": "Northridge",
+  "state": "CA",
+  "zip": null,
+  "latitude": null,
+  "longitude": null,
+  "imageUrl": null
+},
+{
+  "cafeName": "Sambazon Acai Bowls",
+  "locationName": "Sambazon Acai Bowls",
+  "streetAddress": null,
+  "city": null,
+  "state": "CA",
+  "zip": null,
+  "latitude": null,
+  "longitude": null,
+  "imageUrl": null
+},
+{
+  "cafeName": "Makenna Koffee Company",
+  "locationName": "Makenna Koffee Company - Reseda",
+  "streetAddress": "9255 Reseda Blvd Ste B",
+  "city": "Northridge",
+  "state": "CA",
+  "zip": "91324",
+  "latitude": 34.238799,
+  "longitude": -118.536329,
+  "imageUrl": null
+}
 ]
