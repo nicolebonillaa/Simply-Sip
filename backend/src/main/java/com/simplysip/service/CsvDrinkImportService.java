@@ -355,11 +355,11 @@ public class CsvDrinkImportService {
         drink.setAllergensKnown(allergenParse.known);
         drink.setAllergens(new HashSet<>(allergenParse.allergens));
 
-        Set<String> importedTags = parseList(get(record, headerAliases, "tags"));
+        Set<String> importedTags = parseList(record.tags);
         if (!importedTags.isEmpty()) {
             drink.setTags(importedTags);
         }
-        Set<String> importedMilk = parseList(get(record, headerAliases, "milk_types"));
+        Set<String> importedMilk = parseList(record.milkTypes);
         if (!importedMilk.isEmpty()) {
             drink.setMilkTypes(importedMilk);
         }
@@ -874,6 +874,8 @@ public class CsvDrinkImportService {
         final String caffeineMg;
         final String allergens;
         final String description;
+        String tags;
+        String milkTypes;
         final String url;
         final String imageUrl;
         final String drinkImageUrl;
@@ -922,7 +924,7 @@ public class CsvDrinkImportService {
         }
 
         static RawRow from(CSVRecord record, Map<String, String> headerAliases) {
-            return new RawRow(
+            RawRow row = new RawRow(
                     record.getRecordNumber(),
                     get(record, headerAliases, "cafe"),
                     get(record, headerAliases, "category"),
@@ -943,6 +945,10 @@ public class CsvDrinkImportService {
                     get(record, headerAliases, "url"),
                     get(record, headerAliases, "image_url"),
                     get(record, headerAliases, "drink_image_url"));
+
+            row.tags = get(record, headerAliases, "tags");
+            row.milkTypes = get(record, headerAliases, "milk_types");
+            return row;
         }
 
         String sizeGroupKey() {

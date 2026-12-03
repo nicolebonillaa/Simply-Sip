@@ -30,6 +30,7 @@ public class JwtService {
                 .subject(email)
                 .claim("userId", userId)
                 .issuedAt(now)
+                .id(java.util.UUID.randomUUID().toString())
                 .expiration(expiry)
                 .signWith(key)
                 .compact();
