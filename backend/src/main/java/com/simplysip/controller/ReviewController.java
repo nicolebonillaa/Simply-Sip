@@ -3,6 +3,7 @@ package com.simplysip.controller;
 import com.simplysip.dto.CreateReviewRequest;
 import com.simplysip.dto.UpdateReviewRequest;
 import com.simplysip.dto.ReviewResponse;
+import com.simplysip.dto.RatingSummaryResponse; 
 import com.simplysip.service.ReviewService;
 
 import jakarta.validation.Valid;
@@ -79,5 +80,22 @@ public class ReviewController {
                 reviewId);
 
         return ResponseEntity.noContent().build();
+    }
+
+
+    // Retrieve the average rating and review count for a drink
+    @GetMapping("/drinks/{drinkId}/summary")
+    public RatingSummaryResponse getDrinkRatingSummary(
+            @PathVariable Long drinkId) {
+
+        return service.getDrinkRatingSummary(drinkId);
+    }
+
+    // Retrieve the average rating and review count for a cafe
+    @GetMapping("/cafes/{locationId}/summary")
+    public RatingSummaryResponse getCafeRatingSummary(
+            @PathVariable Long locationId) {
+
+        return service.getCafeRatingSummary(locationId);
     }
 }

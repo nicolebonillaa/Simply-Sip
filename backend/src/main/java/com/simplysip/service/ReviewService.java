@@ -3,6 +3,7 @@ package com.simplysip.service;
 import com.simplysip.dto.CreateReviewRequest;
 import com.simplysip.dto.UpdateReviewRequest;
 import com.simplysip.dto.ReviewResponse;
+import com.simplysip.dto.RatingSummaryResponse; 
 import com.simplysip.exception.ConflictException;
 import com.simplysip.exception.NotFoundException;
 import com.simplysip.model.Review;
@@ -168,5 +169,31 @@ public class ReviewService {
         Review review = getOwnedReview(email, reviewId);
 
         reviews.delete(review);
+    }
+
+    @Transactional(readOnly = true)
+    public RatingSummaryResponse getDrinkRatingSummary(Long drinkId) {
+
+        if (!drinks.existsById(drinkId)) {
+            throw new NotFoundException("Drink not found");
+        }
+
+        Double averageRating = reviews.findAverageDrinkRating(drinkId);
+        long reviewCount = reviews.countByDrink_Id(drinkId);
+
+        return new RatingSummaryResponse(averageRating, reviewCount);
+    }
+
+    @Transactional(readOnly = true)
+    public RatingSummaryResponse getCafeRatingSummary(Long locationId) {
+
+        if (!locations.existsById(locationId)) {
+            throw new NotFoundException("Cafe not found");
+        }
+
+        Double averageRating = reviews.findAverageCafeRating(locationId);
+        long reviewCount = reviews.countByLocation_Id(locationId);
+
+        return new RatingSummaryResponse(averageRating, reviewCount);
     }
 }
