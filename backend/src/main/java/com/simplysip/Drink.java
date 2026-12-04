@@ -1,52 +1,50 @@
 package simplysip;
-
 import org.jsoup.nodes.Element;
-
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-public class Drink {
+public final class Drink {
     public String category = "Menu";
     public String name = "";
     public String description = "";
-    public String url = "";                       // the drink's own page, if it has one
+    public String url = "";
+    public String imageUrl = "";
     public List<String> allergens = new ArrayList<>();
     public List<Size> sizes = new ArrayList<>();
+
 
     /** One size of the drink. price/ounces may be "" when the menu doesn't say. nutrition = label -> number. */
     public record Size(String label, String ounces, String price, Map<String, String> nutrition) {}
 
+
     public boolean hasNutrition() {
         return sizes.stream().anyMatch(s -> !s.nutrition().isEmpty());
     }
+    public final class Extractors {
 
-    /**
-     * Reads sizes, prices, nutrition facts, allergens and descriptions out of the TEXT of a page
-     * or menu item. It looks for common wording ("Large 21 oz", "$5.50", "Calories 290",
-     * "Allergens: milk") instead of site-specific HTML, so it works on many menus.
-     */
-    public static final class Extractors {
 
         /** size letters some sites use ("R 16 oz") -> full names. */
         static final Map<String, String> SIZE_NAMES =
                 Map.of("S", "Small", "M", "Medium", "R", "Regular", "L", "Large", "XL", "Extra Large");
 
+
         /** allergen words to look for when a menu writes "Contains: ..." in plain text. */
         static final List<String> KNOWN_ALLERGENS = List.of("milk", "dairy", "egg", "soy", "wheat", "gluten",
                 "peanut", "tree nut", "almond", "coconut", "sesame", "fish", "shellfish");
 
+
         /** nutrients to look for. label = how we print it, regex = how menus write it. */
         record Nutrient(String label, String regex, String unit, String column) {}
-        static final List<Nutrient> NUTRIENTS = List.of(
-                new Nutrient("Calories", "Calories|Kcal", "", "calories"),
-                new Nutrient("Total Fat", "Total Fat|(?<!saturated )(?<!trans )Fat", "g", "total_fat_g"),
-                new Nutrient("Cholesterol", "Cholesterol", "mg", "cholesterol_mg"),
-                new Nutrient("Sodium", "Sodium", "mg", "sodium_mg"),
-                new Nutrient("Total Carbohydrate", "Total Carbohydrates?|Carbohydrates?|Carbs", "g", "carbs_g"),
-                new Nutrient("Sugars", "Total Sugars|Sugars?", "g", "sugars_g"),
-                new Nutrient("Protein", "Protein", "g", "protein_g"),
-                new Nutrient("Caffeine", "Caffeine", "mg", "caffeine_mg"));
+        static final List<simplysip.Extractors.Nutrient> NUTRIENTS = List.of(
+                new simplysip.Extractors.Nutrient("Calories", "Calories|Kcal", "", "calories"),
+                new simplysip.Extractors.Nutrient("Total Fat", "Total Fat|(?<!saturated )(?<!trans )Fat", "g", "total_fat_g"),
+                new simplysip.Extractors.Nutrient("Cholesterol", "Cholesterol", "mg", "cholesterol_mg"),
+                new simplysip.Extractors.Nutrient("Sodium", "Sodium", "mg", "sodium_mg"),
+                new simplysip.Extractors.Nutrient("Total Carbohydrate", "Total Carbohydrates?|Carbohydrates?|Carbs", "g", "carbs_g"),
+                new simplysip.Extractors.Nutrient("Sugars", "Total Sugars|Sugars?", "g", "sugars_g"),
+                new simplysip.Extractors.Nutrient("Protein", "Protein", "g", "protein_g"),
+                new simplysip.Extractors.Nutrient("Caffeine", "Caffeine", "mg", "caffeine_mg"));
+
 
         static final String SIZE_WORDS = "extra large|x-large|xl|small|medium|large|regular|mini|tall|grande|venti";
         static final Pattern PRICE = Pattern.compile("\\$\\s*(\\d+(?:\\.\\d{1,2})?)");
@@ -57,6 +55,7 @@ public class Drink {
         static final Pattern BLOCK = Pattern.compile("(?i)(?:per serving|nutrition facts?)\\s*\\(([^)]+)\\)");   // "Nutrition Facts per serving (regular)"
         static final Pattern DESCRIPTION = Pattern.compile("(?i)Description\\s+(.*?)\\s+allergens\\b");
 
+
         /** Fill a drink's description, allergens and sizes (with prices + nutrition) from this element's text. */
         static void parse(Element scope, Drink d) {
             String text = scope.text();
@@ -64,6 +63,7 @@ public class Drink {
             allergens(scope, d);
             fillSizes(text, d);
         }
+
 
         /** Used after visiting a drink's own page: adds new info without losing prices found on the menu page. */
         static void mergeDetail(Element body, Drink d) {
@@ -73,15 +73,16 @@ public class Drink {
             for (String a : t.allergens) if (!d.allergens.contains(a)) d.allergens.add(a);
             if (t.sizes.isEmpty()) return;
             Map<String, String> oldPrice = new HashMap<>();
-            for (Size s : d.sizes) if (!s.price().isEmpty()) oldPrice.put(norm(s.label()), s.price());
-            List<Size> merged = new ArrayList<>();
-            for (Size s : t.sizes) {
+            for (Drink.Size s : d.sizes) if (!s.price().isEmpty()) oldPrice.put(norm(s.label()), s.price());
+            List<Drink.Size> merged = new ArrayList<>();
+            for (Drink.Size s : t.sizes) {
                 String p = s.price();
                 if (p.isEmpty()) p = oldPrice.getOrDefault(norm(s.label()), oldPrice.size() == 1 ? oldPrice.values().iterator().next() : "");
-                merged.add(new Size(s.label(), s.ounces(), p, s.nutrition()));
+                merged.add(new Drink.Size(s.label(), s.ounces(), p, s.nutrition()));
             }
             d.sizes = merged;
         }
+
 
         static String description(Element scope, String text) {
             Matcher m = DESCRIPTION.matcher(text);
@@ -93,6 +94,7 @@ public class Drink {
             }
             return "";
         }
+
 
         static void allergens(Element scope, Drink d) {
             // 1. allergen icons: <img alt="Milk"> or a file name like milk.png
@@ -118,10 +120,12 @@ public class Drink {
             }
         }
 
+
         /** Works out the sizes, then attaches a price and nutrition block to each. */
         static void fillSizes(String text, Drink d) {
             int nutStart = text.toLowerCase(Locale.ROOT).indexOf("nutrition fact");
             String head = nutStart > 0 ? text.substring(0, nutStart) : text;   // sizes/prices come BEFORE the nutrition section
+
 
             // ---- sizes: {label, ounces} ----
             List<String[]> sizes = new ArrayList<>();
@@ -132,6 +136,7 @@ public class Drink {
                 m = WORD_OZ.matcher(head);
                 while (m.find()) if (Integer.parseInt(m.group(2)) > 0) addSize(sizes, titleCase(m.group(1)), m.group(2));
             }
+
 
             // ---- prices written next to a size, e.g. "Small $4.50": key -> {label, price} ----
             Map<String, String[]> pairs = new LinkedHashMap<>();
@@ -152,6 +157,7 @@ public class Drink {
             m = PRICE.matcher(head);
             while (m.find()) allPrices.add(m.group(1));
 
+
             // ---- nutrition blocks (one per size when the site shows several tables) ----
             List<String> labels = new ArrayList<>();
             List<Map<String, String>> blocks = new ArrayList<>();
@@ -167,17 +173,18 @@ public class Drink {
                 if (!single.isEmpty()) { blocks.add(single); labels.add(""); }
             }
 
+
             // ---- combine ----
-            List<Size> out = new ArrayList<>();
+            List<Drink.Size> out = new ArrayList<>();
             if (sizes.isEmpty()) {
                 String price = allPrices.size() == 1 ? allPrices.get(0) : "";
                 if (blocks.isEmpty()) {
-                    if (!price.isEmpty()) out.add(new Size("Standard", "", price, new LinkedHashMap<>()));
+                    if (!price.isEmpty()) out.add(new Drink.Size("Standard", "", price, new LinkedHashMap<>()));
                 } else {
                     for (int i = 0; i < blocks.size(); i++) {
                         if (blocks.size() > 1 && isAllZero(blocks.get(i))) continue;
                         String label = labels.get(i).isEmpty() ? "Standard" : titleCase(labels.get(i));
-                        out.add(new Size(label, "", blocks.size() == 1 ? price : "", blocks.get(i)));
+                        out.add(new Drink.Size(label, "", blocks.size() == 1 ? price : "", blocks.get(i)));
                     }
                 }
             } else {
@@ -194,16 +201,17 @@ public class Drink {
                     if (j >= 0) nut = blocks.get(j);
                     else if (blocks.size() == sizes.size()) nut = blocks.get(i);
                     else if (blocks.size() == 1) nut = blocks.get(0);
-                    out.add(new Size(label, oz, price, nut));
+                    out.add(new Drink.Size(label, oz, price, nut));
                 }
             }
             d.sizes = out;
         }
 
+
         /** Finds "Calories 290", "Total Fat 10g", ... inside a block of text. Returns label -> number. */
         static Map<String, String> parseNutrition(String block) {
             Map<String, String> out = new LinkedHashMap<>();
-            for (Nutrient n : NUTRIENTS) {
+            for (simplysip.Extractors.Nutrient n : NUTRIENTS) {
                 Matcher m = Pattern.compile("(?i)\\b(?:" + n.regex() + ")\\b\\s*:?\\s*(\\d+(?:\\.\\d+)?)").matcher(block);
                 if (m.find()) out.put(n.label(), m.group(1));
             }
@@ -214,20 +222,24 @@ public class Drink {
             return out;
         }
 
+
         static boolean isAllZero(Map<String, String> nut) {
             return nut.isEmpty() || nut.values().stream().allMatch(v -> Double.parseDouble(v) == 0);
         }
+
 
         static void addSize(List<String[]> sizes, String label, String oz) {
             for (String[] s : sizes) if (s[0].equalsIgnoreCase(label)) return;
             sizes.add(new String[]{label, oz});
         }
 
+
         /** "Extra Large", "x-large" and "XL" all become "xl" so sizes from different places can be matched up. */
         static String norm(String s) {
             String n = s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
             return (n.equals("xlarge") || n.equals("extralarge")) ? "xl" : n;
         }
+
 
         static String titleCase(String s) {
             StringBuilder b = new StringBuilder();
