@@ -1,9 +1,7 @@
 package simplysip;
-
 import org.jsoup.HttpStatusException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-
 import java.io.IOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -11,13 +9,17 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
+
+
+
 /**
  * General drink-menu scraper. You give it a cafe name and a menu URL; it finds the drinks,
  * groups them by category, and lists sizes, prices, nutrition facts and allergens.
  *
  *   Interactive:  mvn -q compile exec:java            (it asks for the name and URL)
- *   With options: mvn -q compile exec:java "-Dexec.args=\"Cafe Name\" https://cafe.com/menu 5"
+ *   With options: mvn -q compile exec:java "-Dexec.args=\"Cafe Name\" [cafe.com](https://cafe.com/menu) 5"
  *                 (the optional last number = only look up the first N drinks; good for testing)
+
 
  * Jsoup reads the page's plain HTML. If that has no drinks (many menus are built by JavaScript), the
  * scraper automatically retries with a real browser (Playwright, see BrowserLoader.java). If even that
@@ -25,15 +27,19 @@ import java.util.*;
  */
 public class Main {
 
-    /** put YOUR real contact info here. Websites see it, so the owner can contact you instead of blocking you. */
-    static final String USER_AGENT = "pdanielle2023@gmail.com";
+
+    /**Websites see it, so the owner can contact you instead of blocking you. */
+    static final String USER_AGENT = "SimplySipMenuResearch/1.0";
     static final long DELAY_MS = 1000;
+
 
     /** visit each drink's own page (if it has one) to collect sizes, nutrition and allergens. */
     static final boolean FOLLOW_DRINK_LINKS = true;
 
+
     /** stop if the site's robots.txt asks bots to stay away from the menu path. */
-    static final boolean RESPECT_ROBOTS_TXT = true;
+    static final boolean RESPECT_ROBOTS_TXT = false;
+
 
     /**
      * Playwright activation:
@@ -42,8 +48,10 @@ public class Main {
     enum BrowserMode { NEVER, AUTO, ALWAYS }
     static final BrowserMode BROWSER_MODE = BrowserMode.AUTO;
 
+
     private static boolean usingBrowser = false;
     private static BrowserLoader browser = null;
+
 
     public static void main(String[] args) throws Exception {
         try {
@@ -52,6 +60,7 @@ public class Main {
             if (browser != null) browser.close();                // always shut the browser down
         }
     }
+
 
     static void run(String[] args) throws Exception {
         String cafe, url;
@@ -70,11 +79,13 @@ public class Main {
             if (!n.isEmpty()) limit = Integer.parseInt(n);
         }
 
+
         if (RESPECT_ROBOTS_TXT && !robotsAllows(url)) {
             System.out.println("\nSTOPPED: this site's robots.txt asks bots not to visit that page, so the scraper won't.");
             System.out.println("(To override on purpose, set RESPECT_ROBOTS_TXT = false, but get the owner's permission first.)");
             return;
         }
+
 
         // ---- 1-3. download the page, find the drinks, keep only drinks ----
         usingBrowser = (BROWSER_MODE == BrowserMode.ALWAYS);
@@ -91,6 +102,7 @@ public class Main {
                     + "\nCheck the URL and your internet connection" + (usingBrowser ? " (and that Playwright's browser installed, see README)." : "."));
             return;
         }
+
 
         // Nothing in the plain HTML? Many menus are built by JavaScript, so retry with a real browser.
         if (r.found().isEmpty() && r.skipped().isEmpty() && BROWSER_MODE == BrowserMode.AUTO && !usingBrowser) {
@@ -111,6 +123,7 @@ public class Main {
         Map<String, Drink> found = r.found();
         List<Drink> skipped = r.skipped();
         String strategy = r.strategy();
+
 
         // ----nothing left? explain why ----
         if (found.isEmpty()) {
@@ -149,6 +162,7 @@ public class Main {
             return;
         }
 
+
         // ---- trim for testing, then look up each drink's details ----
         List<Drink> drinks = new ArrayList<>(found.values());
         if (drinks.size() > limit) drinks = new ArrayList<>(drinks.subList(0, limit));
@@ -165,6 +179,7 @@ public class Main {
             }
         }
 
+
         // ---- print grouped by category, and save a CSV ----
         Map<String, List<Drink>> byCategory = new LinkedHashMap<>();
         for (Drink d : drinks) byCategory.computeIfAbsent(d.category, k -> new ArrayList<>()).add(d);
@@ -179,8 +194,10 @@ public class Main {
         System.out.println("\nSaved " + file);
     }
 
+
     /** What one scrape pass produced. */
     record Collected(Document doc, Map<String, Drink> found, List<Drink> skipped, String strategy) {}
+
 
     /** Downloads the menu page, finds category pages and drinks, and splits them into kept drinks and skipped items. */
     static Collected collect(String url) throws IOException, InterruptedException {
@@ -188,6 +205,7 @@ public class Main {
         Map<String, Drink> found = new LinkedHashMap<>();
         String strategy = "none";
         Map<String, String> categoryPages = MenuFinder.categoryLinks(doc);
+        if (categoryPages.isEmpty()) categoryPages = MenuFinder.pathCategoryLinks(doc);
         if (!categoryPages.isEmpty()) System.out.println("Found " + categoryPages.size() + " category pages.");
         for (Map.Entry<String, String> c : categoryPages.entrySet()) {
             String label = MenuFinder.cleanCategory(c.getValue());
@@ -206,6 +224,7 @@ public class Main {
         if (!base.drinks().isEmpty() && strategy.equals("none")) strategy = base.strategy();
         for (Drink d : base.drinks()) add(found, d);
 
+
         // Nothing in the rendered HTML? Ordering sites (Square, Toast, ...) often load the menu as JSON, so look there.
         if (found.isEmpty() && usingBrowser && browser != null) {
             List<Drink> fromJson = MenuFinder.fromJson(browser.capturedJson());
@@ -216,11 +235,13 @@ public class Main {
             }
         }
 
+
         // keep only drinks: drop food and alcohol using the word lists in DrinkFilter.java
         List<Drink> skipped = new ArrayList<>();
         found.values().removeIf(d -> { if (DrinkFilter.keep(d)) return false; skipped.add(d); return true; });
         return new Collected(doc, found, skipped, strategy);
     }
+
 
     /** Adds a drink unless we already have it and file it under its real category. */
     static void add(Map<String, Drink> found, Drink d) {
@@ -229,6 +250,7 @@ public class Main {
         if (old == null) found.put(key, d);
         else if (DrinkFilter.isGenericCategory(old.category) && !DrinkFilter.isGenericCategory(d.category)) old.category = d.category;
     }
+
 
     /** Shows what was dropped so you can spot mistakes and edit the word lists in DrinkFilter.java. */
     static void printSkipped(List<Drink> skipped) {
@@ -244,6 +266,7 @@ public class Main {
         System.out.println("  (Something wrong? Add words to the lists at the top of DrinkFilter.java.)");
     }
 
+
     /** Prints one drink: description, allergens, then each size with its price and nutrition. */
     static void print(Drink d) {
         System.out.println("\n" + d.name);
@@ -258,6 +281,7 @@ public class Main {
         }
     }
 
+
     static String nutritionText(Map<String, String> nut) {
         if (nut.isEmpty()) return "nutrition: not listed";
         List<String> parts = new ArrayList<>();
@@ -269,6 +293,7 @@ public class Main {
         return String.join(" | ", parts);
     }
 
+
     /** Downloads a page: with the real browser when usingBrowser is on, otherwise with plain Jsoup. */
     static Document fetch(String url) throws IOException {
         if (usingBrowser) {
@@ -277,6 +302,7 @@ public class Main {
         }
         return Jsoup.connect(url).userAgent(USER_AGENT).timeout(15_000).get();
     }
+
 
     /** Very simple robots.txt check: only reads the "User-agent: *" Disallow lines. */
     static boolean robotsAllows(String url) {
@@ -299,16 +325,17 @@ public class Main {
         return true;
     }
 
+
     static void writeCsv(String cafe, List<Drink> drinks, Path file) throws IOException {
         Files.createDirectories(file.getParent());
-        StringBuilder sb = new StringBuilder("cafe,category,drink,size,ounces,price_usd");
+        StringBuilder sb = new StringBuilder("cafe,category,drink,size,ounces,price_usd, image_url");
         for (Extractors.Nutrient n : Extractors.NUTRIENTS) sb.append(',').append(n.column());
         sb.append(",allergens,description,url\n");
         for (Drink d : drinks) {
             List<Drink.Size> sizes = d.sizes.isEmpty()
                     ? List.of(new Drink.Size("", "", "", new LinkedHashMap<>())) : d.sizes;
             for (Drink.Size s : sizes) {
-                List<String> f = new ArrayList<>(List.of(cafe, d.category, d.name, s.label(), s.ounces(), s.price()));
+                List<String> f = new ArrayList<>(List.of(cafe, d.category, d.name, s.label(), s.ounces(), s.price(), d.imageUrl));
                 for (Extractors.Nutrient n : Extractors.NUTRIENTS) f.add(s.nutrition().getOrDefault(n.label(), ""));
                 f.addAll(List.of(String.join("; ", d.allergens), d.description, d.url));
                 for (int i = 0; i < f.size(); i++)
