@@ -121,20 +121,10 @@ function SearchResultsContent({
     return () => clearTimeout(timer);
   }, [query, request.query]);
 
-  const results = useMemo(() => {
-    const nearbyDrinks = drinks.filter((drink) => {
-      const location = drink.location;
-
-      return (
-        location !== null &&
-        Number.isFinite(location.latitude) &&
-        Number.isFinite(location.longitude) &&
-        distanceInMiles(CSUN, location) <= 2
-      );
-    });
-
-    return applyFilters(nearbyDrinks, request.filters, CSUN);
-  }, [drinks, request.filters]);
+  const results = useMemo(
+  () => applyFilters(drinks, request.filters, CSUN),
+  [drinks, request.filters],
+);
 
   const mapSpots = useMemo(() => {
     const locations = new Map<number, MapSpot>();

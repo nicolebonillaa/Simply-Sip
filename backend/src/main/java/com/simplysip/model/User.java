@@ -89,6 +89,10 @@ public class User {
     @JsonIgnore
     private List<CafeFavorite> cafeFavorites = new ArrayList<>();
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
+    @JsonIgnore
+    private List<RefreshToken> refreshTokens = new ArrayList<>();
+
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private UserPreferences preferences;

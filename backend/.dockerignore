@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.git/
+.gitignore
+.DS_Store
+*.md
+.env
+.env.*
+application-local.properties
+src/test/

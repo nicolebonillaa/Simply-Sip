@@ -209,7 +209,12 @@ export default function CafeDetails() {
                                             onPress={() => navigation.navigate("DrinkDetails", { drinkId: item.id })}
                                             accessibilityRole="button"
                                             accessibilityLabel={`View ${item.name} details`}>
-                                            <View style={styles.drinkPhoto} />
+                                            <CafeDrinkImage
+                                                uri={item.imageUrl}
+                                                style={styles.drinkPhoto}
+                                                label={`${item.name} photo`}
+                                                iconSize={24}
+                                            />
                                             <View style={styles.drinkInfo}>
                                                 <Text style={styles.drinkName}>{item.name}</Text>
                                                 {item.price != null && (

@@ -52,7 +52,9 @@ public class DrinkResponse {
         this.sizes = drink.getSizes() == null
                 ? List.of()
                 : drink.getSizes().stream()
-                        .sorted(Comparator.comparing(DrinkSize::getSizeName, Comparator.nullsLast(String::compareToIgnoreCase)))
+                        .sorted(Comparator
+                                .comparing(DrinkSize::getSizeName, Comparator.nullsLast(String::compareToIgnoreCase))
+                                .thenComparing(DrinkSize::getVariantLabel, Comparator.nullsLast(String::compareToIgnoreCase)))
                         .map(DrinkSizeView::new)
                         .toList();
         this.createdAt = drink.getCreatedAt();
@@ -69,6 +71,7 @@ public class DrinkResponse {
     public static class DrinkSizeView {
         private final Long id;
         private final String sizeName;
+        private final String variantLabel;
         private final Double ounces;
         private final BigDecimal price;
         private final NutritionFactsView nutritionFacts;
@@ -76,6 +79,7 @@ public class DrinkResponse {
         public DrinkSizeView(DrinkSize size) {
             this.id = size.getId();
             this.sizeName = size.getSizeName();
+            this.variantLabel = size.getVariantLabel();
             this.ounces = size.getOunces();
             this.price = size.getPrice();
             this.nutritionFacts = size.getNutritionFacts() == null

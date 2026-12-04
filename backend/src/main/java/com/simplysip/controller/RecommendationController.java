@@ -4,7 +4,12 @@ import com.simplysip.dto.CafeRecommendationResponse;
 import com.simplysip.dto.DrinkFilterOptions;
 import com.simplysip.dto.HomeRecommendationResponse;
 import com.simplysip.dto.ScoredDrinkResponse;
+import com.simplysip.exception.NotFoundException;
+import com.simplysip.repository.UserRepository;
 import com.simplysip.service.RecommendationService;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,15 +22,19 @@ import java.util.List;
 public class RecommendationController {
 
     private final RecommendationService recommendationService;
+    private final UserRepository users;
 
-    public RecommendationController(RecommendationService recommendationService) {
+    public RecommendationController(
+            RecommendationService recommendationService,
+            UserRepository users
+    ) {
         this.recommendationService = recommendationService;
+        this.users = users;
     }
 
-    /** Legacy SCRUM endpoint — still supported. */
     @GetMapping
     public List<ScoredDrinkResponse> recommend(
-            @RequestParam Long userId,
+            Authentication authentication,
             @RequestParam(required = false) String category,
             @RequestParam(required = false) Long locationId,
             @RequestParam(required = false) String q,
@@ -38,9 +47,11 @@ public class RecommendationController {
             @RequestParam(required = false) Boolean includeUnknownAllergens,
             @RequestParam(required = false) Double lat,
             @RequestParam(required = false) Double lng,
-            @RequestParam(required = false) Double maxDistance) {
+            @RequestParam(required = false) Double maxDistance
+    ) {
         Double filterLat = maxDistance == null ? null : lat;
         Double filterLng = maxDistance == null ? null : lng;
+
         DrinkFilterOptions filters = DrinkFilterOptions.builder()
                 .category(category)
                 .locationId(locationId)
@@ -54,34 +65,77 @@ public class RecommendationController {
                 .includeUnknownAllergens(includeUnknownAllergens)
                 .maxDistance(maxDistance)
                 .build();
-        return recommendationService.recommend(userId, filters, filterLat, filterLng);
+
+        return recommendationService.recommend(
+                currentUserId(authentication),
+                filters,
+                filterLat,
+                filterLng
+        );
     }
 
     @GetMapping("/drinks")
     public List<ScoredDrinkResponse> recommendDrinks(
-            @RequestParam Long userId,
+            Authentication authentication,
             @RequestParam(required = false) Double lat,
             @RequestParam(required = false) Double lng,
             @RequestParam(required = false) Double radiusMiles,
-            @RequestParam(required = false) Integer limit) {
-        return recommendationService.recommendDrinks(userId, lat, lng, radiusMiles, limit);
+            @RequestParam(required = false) Integer limit
+    ) {
+        return recommendationService.recommendDrinks(
+                currentUserId(authentication),
+                lat,
+                lng,
+                radiusMiles,
+                limit
+        );
     }
 
     @GetMapping("/cafes")
     public List<CafeRecommendationResponse> recommendCafes(
-            @RequestParam Long userId,
+            Authentication authentication,
             @RequestParam(required = false) Double lat,
             @RequestParam(required = false) Double lng,
             @RequestParam(required = false) Double radiusMiles,
-            @RequestParam(required = false) Integer limit) {
-        return recommendationService.recommendCafes(userId, lat, lng, radiusMiles, limit);
+            @RequestParam(required = false) Integer limit
+    ) {
+        return recommendationService.recommendCafes(
+                currentUserId(authentication),
+                lat,
+                lng,
+                radiusMiles,
+                limit
+        );
     }
 
     @GetMapping("/home")
     public HomeRecommendationResponse recommendHome(
-            @RequestParam(required = false) Long userId,
+            Authentication authentication,
             @RequestParam(required = false) Double lat,
-            @RequestParam(required = false) Double lng) {
-        return recommendationService.recommendHome(userId, lat, lng);
+            @RequestParam(required = false) Double lng
+    ) {
+        boolean guest = authentication == null
+                || authentication instanceof AnonymousAuthenticationToken
+                || !authentication.isAuthenticated();
+
+        return recommendationService.recommendHome(
+                guest ? null : currentUserId(authentication),
+                lat,
+                lng
+        );
+    }
+
+    private Long currentUserId(Authentication authentication) {
+        if (authentication == null) {
+            throw new AuthenticationCredentialsNotFoundException(
+                    "Sign in required"
+            );
+        }
+
+        return users.findByEmail(authentication.getName())
+                .orElseThrow(
+                        () -> new NotFoundException("Authenticated user not found")
+                )
+                .getId();
     }
 }

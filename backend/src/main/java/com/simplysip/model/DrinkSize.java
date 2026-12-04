@@ -12,8 +12,8 @@ import java.math.BigDecimal;
 @Table(
         name = "drink_sizes",
         uniqueConstraints = @UniqueConstraint(
-                name = "uk_drink_sizes_drink_size_name",
-                columnNames = {"drink_id", "size_name"}
+                name = "uk_drink_sizes_drink_size_variant",
+                columnNames = {"drink_id", "size_name", "variant_label"}
         )
 )
 @Getter
@@ -32,6 +32,10 @@ public class DrinkSize {
 
     @Column(name = "size_name", nullable = false)
     private String sizeName;
+
+    /** Customization label (milk, sweetener, etc.). Null when the size has a single row. */
+    @Column(name = "variant_label")
+    private String variantLabel;
 
     private Double ounces;
 
