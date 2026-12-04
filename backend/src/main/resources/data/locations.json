@@ -19,7 +19,7 @@
     "zip": "91324",
     "latitude": 34.235872,
     "longitude": -118.5583827,
-    "imageUrl": "/images/qwench.jpg"
+    "imageUrl": "/images/cafes/qwench.jpg"
   },
   {
     "cafeName": "Starbucks (Reseda Blvd)",
@@ -30,7 +30,7 @@
     "zip": "91324",
     "latitude": 34.2348244,
     "longitude": -118.5357907,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/starbucks.jpg"
   },
   {
     "cafeName": "Starbucks (Nordhoff & Tampa)",
@@ -41,7 +41,7 @@
     "zip": "91324",
     "latitude": 34.23576,
     "longitude": -118.5539,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/starbucks.jpg"
   },
   {
     "cafeName": "Starbucks (Northridge Fashion Center)",
@@ -52,51 +52,51 @@
     "zip": "91324",
     "latitude": 34.23873,
     "longitude": -118.55605,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/starbucks.jpg"
   },
   {
     "cafeName": "Dunkin'",
     "locationName": "Dunkin'",
-    "streetAddress": null,
+    "streetAddress": "9355 Reseda Blvd",
     "city": "Northridge",
     "state": "CA",
     "zip": "91324",
-    "latitude": null,
-    "longitude": null,
-    "imageUrl": null
+    "latitude": 34.2407701,
+    "longitude": -118.5365036,
+    "imageUrl": "/images/cafes/dunkin.jpg"
   },
   {
     "cafeName": "Shake Smart",
-    "locationName": "Shake Smart",
-    "streetAddress": null,
+    "locationName": "Shake Smart (CSUN Student Recreation Center)",
+    "streetAddress": "18111 Nordhoff St (CSUN Student Recreation Center)",
     "city": "Northridge",
     "state": "CA",
     "zip": "91330",
-    "latitude": null,
-    "longitude": null,
-    "imageUrl": null
+    "latitude": 34.2396732,
+    "longitude": -118.5253988,
+    "imageUrl": "/images/cafes/shakesmart.jpg"
   },
   {
     "cafeName": "Matador Mercado",
-    "locationName": "Matador Mercado",
-    "streetAddress": null,
+    "locationName": "Matador Mercado (USU)",
+    "streetAddress": "18111 Nordhoff St (CSUN University Student Union)",
     "city": "Northridge",
     "state": "CA",
     "zip": "91330",
-    "latitude": null,
-    "longitude": null,
-    "imageUrl": null
+    "latitude": 34.2396732,
+    "longitude": -118.5253988,
+    "imageUrl": "/images/cafes/matadormercado.jpg"
   },
   {
     "cafeName": "Jamba",
-    "locationName": "Jamba",
-    "streetAddress": null,
+    "locationName": "Jamba (Plaza Di Northridge)",
+    "streetAddress": "19500 Plummer St #F-3",
     "city": "Northridge",
     "state": "CA",
     "zip": "91324",
-    "latitude": null,
-    "longitude": null,
-    "imageUrl": null
+    "latitude": 34.24187,
+    "longitude": -118.558943,
+    "imageUrl": "/images/cafes/jamba.jpg"
   },
   {
     "cafeName": "RE: COFFEE",
@@ -107,7 +107,7 @@
     "zip": "91324",
     "latitude": 34.23799,
     "longitude": -118.5364103,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/recoffee.jpg"
   },
   {
     "cafeName": "House Roots Coffee",
@@ -118,7 +118,7 @@
     "zip": "91325",
     "latitude": 34.236372,
     "longitude": -118.5339326,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/houserootscoffee.jpg"
   },
   {
     "cafeName": "Cafe 86",
@@ -129,7 +129,7 @@
     "zip": "91324",
     "latitude": 34.2466194,
     "longitude": -118.5369141,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/cafe86.jpg"
   },
   {
     "cafeName": "PEAK CAFE",
@@ -140,7 +140,7 @@
     "zip": "91325",
     "latitude": 34.2370271,
     "longitude": -118.5348554,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/peak.jpg"
   },
   {
     "cafeName": "Bounce Boba Lounge",
@@ -151,7 +151,7 @@
     "zip": "91324",
     "latitude": 34.243745,
     "longitude": -118.536484,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/bouncebobalounge.jpg"
   },
   {
     "cafeName": "Sugar Fix Boba Cafe",
@@ -162,7 +162,7 @@
     "zip": "91324",
     "latitude": 34.2386839,
     "longitude": -118.5350117,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/sugarfixbobacafe.jpg"
   },
   {
     "cafeName": "Boba My Tea",
@@ -173,7 +173,7 @@
     "zip": "91325",
     "latitude": 34.2357956,
     "longitude": -118.5347275,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/bobamytea.jpg"
   },
   {
     "cafeName": "Boba Tea House",
@@ -184,7 +184,7 @@
     "zip": "91325",
     "latitude": 34.2351006,
     "longitude": -118.5277032,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/bobateahouse.jpg"
   },
   {
     "cafeName": "Ding Tea Northridge",
@@ -195,7 +195,7 @@
     "zip": "91324",
     "latitude": 34.2342339,
     "longitude": -118.5351789,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/dingteahouse.jpg"
   },
   {
     "cafeName": "Bon Bon Tea House",
@@ -206,7 +206,7 @@
     "zip": "91324",
     "latitude": 34.2460602,
     "longitude": -118.537014,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/bonbonteahouse.jpg"
   },
   {
     "cafeName": "Tea N Tea",
@@ -217,7 +217,7 @@
     "zip": "91324",
     "latitude": 34.2344227,
     "longitude": -118.5530636,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/teantea.jpg"
   },
   {
     "cafeName": "Sharetea Northridge",
@@ -228,7 +228,7 @@
     "zip": "91324",
     "latitude": 34.2401517,
     "longitude": -118.5565927,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/sharetea.jpg"
   },
   {
     "cafeName": "Ubatuba Acai",
@@ -239,7 +239,7 @@
     "zip": "91324",
     "latitude": 34.2461667,
     "longitude": -118.5370167,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/ubatubaacai.jpg"
   },
   {
     "cafeName": "Uba Smoothie",
@@ -261,7 +261,7 @@
     "zip": "91324",
     "latitude": 34.2585275,
     "longitude": -118.5389185,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/movitajuicebar.jpg"
   },
   {
     "cafeName": "Anders Juice Bar",
@@ -272,7 +272,7 @@
     "zip": "91324",
     "latitude": 34.2585269,
     "longitude": -118.5399447,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/andersjuicebar.jpg"
   },
   {
     "cafeName": "Porto's Bakery and Cafe",
@@ -283,73 +283,72 @@
     "zip": "91324",
     "latitude": 34.2359482,
     "longitude": -118.5570703,
-    "imageUrl": null
+    "imageUrl": "/images/cafes/portos.jpg"
   },
   {
     "cafeName": "The Coffee Bean & Tea Leaf",
     "locationName": "The Coffee Bean & Tea Leaf",
-    "streetAddress": null,
+    "streetAddress": "18705 Devonshire St",
     "city": "Northridge",
     "state": "CA",
     "zip": "91324",
-    "latitude": null,
-    "longitude": null,
-    "imageUrl": null
+    "latitude": 34.2581601,
+    "longitude": -118.5404739,
+    "imageUrl": "/images/cafes/coffee-bean-and-tea-leaf.jpg"
   },
-
   {
-  "cafeName": "Chick-fil-A",
-  "locationName": "Chick-fil-A",
-  "streetAddress": null,
-  "city": null,
-  "state": "CA",
-  "zip": null,
-  "latitude": null,
-  "longitude": null,
-  "imageUrl": null
-},
-{
-  "cafeName": "McDonald's",
-  "locationName": "McDonald's",
-  "streetAddress": null,
-  "city": null,
-  "state": "CA",
-  "zip": null,
-  "latitude": null,
-  "longitude": null,
-  "imageUrl": null
-},
-{
-  "cafeName": "Freudian Sip",
-  "locationName": "USU",
-  "streetAddress": null,
-  "city": "Northridge",
-  "state": "CA",
-  "zip": null,
-  "latitude": null,
-  "longitude": null,
-  "imageUrl": null
-},
-{
-  "cafeName": "Sambazon Acai Bowls",
-  "locationName": "Sambazon Acai Bowls",
-  "streetAddress": null,
-  "city": null,
-  "state": "CA",
-  "zip": null,
-  "latitude": null,
-  "longitude": null,
-  "imageUrl": null
-},
-{
-  "cafeName": "Makenna Koffee Company",
-  "locationName": "Makenna Koffee Company - Reseda",
-  "streetAddress": "9255 Reseda Blvd Ste B",
-  "city": "Northridge",
-  "state": "CA",
-  "zip": "91324",
-  "latitude": 34.238799,
-  "longitude": -118.536329,
-  "imageUrl": null
-}
+    "cafeName": "Chick-fil-A",
+    "locationName": "Chick-fil-A (Tampa Ave)",
+    "streetAddress": "8875 Tampa Ave",
+    "city": "Northridge",
+    "state": "CA",
+    "zip": "91324",
+    "latitude": 34.2323,
+    "longitude": -118.5539,
+    "imageUrl": "/images/cafes/chikfila.jpg"
+  },
+  {
+    "cafeName": "McDonald's",
+    "locationName": "McDonald's (Reseda Blvd)",
+    "streetAddress": "9101 Reseda Blvd",
+    "city": "Northridge",
+    "state": "CA",
+    "zip": "91324",
+    "latitude": 34.2362,
+    "longitude": -118.5358,
+    "imageUrl": "/images/cafes/mcdonalds.jpg"
+  },
+  {
+    "cafeName": "Freudian Sip",
+    "locationName": "Freudian Sip (USU)",
+    "streetAddress": "18111 Nordhoff St (CSUN University Student Union)",
+    "city": "Northridge",
+    "state": "CA",
+    "zip": "91330",
+    "latitude": 34.2396732,
+    "longitude": -118.5253988,
+    "imageUrl": "/images/cafes/freudiansip.jpg"
+  },
+  {
+    "cafeName": "Sambazon Acai Bowls",
+    "locationName": "Sambazon Acai Bowls (CSUN Campus Store Complex)",
+    "streetAddress": "18111 Nordhoff St (CSUN Campus Store Complex)",
+    "city": "Northridge",
+    "state": "CA",
+    "zip": "91330",
+    "latitude": 34.237378,
+    "longitude": -118.5325485,
+    "imageUrl": "/images/cafes/sambazon.jpg"
+  },
+  {
+    "cafeName": "Makenna Koffee Company",
+    "locationName": "Makenna Koffee Company - Reseda",
+    "streetAddress": "9255 Reseda Blvd Ste B",
+    "city": "Northridge",
+    "state": "CA",
+    "zip": "91324",
+    "latitude": 34.238799,
+    "longitude": -118.536329,
+    "imageUrl": null
+  }
 ]
