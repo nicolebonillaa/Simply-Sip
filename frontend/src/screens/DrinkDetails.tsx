@@ -4,9 +4,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
     ActivityIndicator, Alert, Linking, Platform, Pressable,
-    ScrollView, StyleSheet, Text, TextInput, View
+    ScrollView, StyleSheet, Text, View
 } from "react-native";
 import CafeDrinkImage from "../components/CafeDrinkImage";
+import ReviewsSection from "../components/ReviewsSection";
 
 import { Theme, useTheme } from "../theme/ThemeProvider";
 import { useRoute, useNavigation, type RouteProp } from "@react-navigation/native";
@@ -15,6 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { isAxiosError } from "axios";
 import { CSUN, distanceInMiles } from "../data/mapData";
 import { getDrinkById } from "../services/drinks";
+import { createDrinkReview, getDrinkReviews, type DrinkReview } from "../services/reviews";
 import { useAuth } from "../auth/AuthContext";
 import { useFavorites } from "../favorites/FavoritesContext";
 import type { Drink } from "../types";
@@ -36,43 +38,20 @@ const formatSizeLabel = (sizeName: string, ounces?: number | null) => {
     return alreadyHasOz ? sizeName : `${sizeName} · ${ounces} oz`;
 };
 type DrinkDetailsRoute = RouteProp<{ DrinkDetails: { drinkId: number } }, "DrinkDetails">;
-type DraftReview = { rating: number; comment: string };
-type Review = DraftReview & { id: string; name: string; date: string; order: number };
-type ReviewSort = "recent" | "highest" | "lowest";
-
-// Design examples only. The backend does not have a reviews endpoint yet.
-const SAMPLE_REVIEWS: Review[] = [
-    {
-        id: "sample-1", name: "Alex M.", date: "Oct 30", order: 4, rating: 5,
-        comment: "Smooth and not too sweet. I would get it again."
-    },
-    {
-        id: "sample-2", name: "Jordan P.", date: "Oct 27", order: 3, rating: 4,
-        comment: "Nice flavor, though I wish the coffee tasted a little stronger."
-    },
-    {
-        id: "sample-3", name: "Sam R.", date: "Oct 23", order: 2, rating: 5,
-        comment: "A good afternoon pick-me-up. The oat milk option was great."
-    },
-    {
-        id: "sample-4", name: "Taylor K.", date: "Oct 18", order: 1, rating: 3,
-        comment: "Good drink, but sweeter than I expected."
-    },
-];
 
 export default function DrinkDetails() {
     const { theme } = useTheme();
     const styles = useMemo(() => makeStyles(theme), [theme]);
     const { status, token } = useAuth();
     const { drinks: favoriteDrinks, loading: favoritesLoading, error: favoritesError, pendingDrinkIds, toggleDrink } = useFavorites();
-    const [rating, setRating] = useState(0);
     const [selectedMilk, setSelectedMilk] = useState<string | null>(null);
     const [selectedSizeId, setSelectedSizeId] = useState<number | null>(null);
     const [showNutrition, setShowNutrition] = useState(false);
-    const [comment, setComment] = useState("");
-    const [draftReview, setDraftReview] = useState<DraftReview | null>(null);
-    const [reviewSort, setReviewSort] = useState<ReviewSort>("recent");
-    const [visibleReviews, setVisibleReviews] = useState(2);
+    const [reviews, setReviews] = useState<DrinkReview[]>([]);
+    const [reviewsLoading, setReviewsLoading] = useState(true);
+    const [reviewsError, setReviewsError] = useState(false);
+    const [reviewRetry, setReviewRetry] = useState(0);
+    const [savingReview, setSavingReview] = useState(false);
     const [pressedDrink, setPressedDrink] = useState<Drink | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<"not-found" | "network" | null>(null);
@@ -105,14 +84,9 @@ export default function DrinkDetails() {
             setLoading(true);
             setError(null);
             setPressedDrink(null);
-            setRating(0);
             setSelectedMilk(null);
             setSelectedSizeId(null);
             setShowNutrition(false);
-            setComment("");
-            setDraftReview(null);
-            setReviewSort("recent");
-            setVisibleReviews(2);
 
             if (typeof drinkId !== "number" || !Number.isInteger(drinkId) || drinkId <= 0) {
                 setError("not-found");
@@ -140,6 +114,25 @@ export default function DrinkDetails() {
         return () => { active = false; };
     }, [drinkId, retry]);
 
+    useEffect(() => {
+        let active = true;
+        if (typeof drinkId !== "number" || !Number.isInteger(drinkId) || drinkId <= 0) {
+            setReviews([]);
+            setReviewsLoading(false);
+            return;
+        }
+
+        setReviews([]);
+        setReviewsLoading(true);
+        setReviewsError(false);
+        getDrinkReviews(drinkId)
+            .then(items => { if (active) setReviews(items); })
+            .catch(() => { if (active) setReviewsError(true); })
+            .finally(() => { if (active) setReviewsLoading(false); });
+
+        return () => { active = false; };
+    }, [drinkId, reviewRetry]);
+
     const location = pressedDrink?.location;
     const selectedSize =
         pressedDrink?.sizes.find(size => size.id === selectedSizeId)
@@ -152,62 +145,32 @@ export default function DrinkDetails() {
     const distance =
         hasCoordinates && location ? distanceInMiles(CSUN, location) : null;
 
-    const communityReviews = __DEV__ ? SAMPLE_REVIEWS : [];
-    const reviews: Review[] = draftReview
-        ? [
-            {
-                ...draftReview,
-                id: "my-preview",
-                name: "Your preview",
-                date: "Just now",
-                order: 5
-            },
-            ...communityReviews
-        ]
-        : communityReviews;
-
-    const counts = [1, 2, 3, 4, 5].map(
-        star => reviews.filter(item => item.rating === star).length
-    );
     const average = reviews.length
-        ? (
-            reviews.reduce((total, item) => total + item.rating, 0)
-            / reviews.length
-        ).toFixed(1)
+        ? (reviews.reduce((total, item) => total + item.rating, 0) / reviews.length).toFixed(1)
         : null;
 
-    const sortedReviews = [...reviews].sort(
-        (first, second) =>
-            reviewSort === "highest"
-                ? second.rating - first.rating || second.order - first.order
-                : reviewSort === "lowest"
-                    ? first.rating - second.rating || first.order - second.order
-                    : second.order - first.order
-    );
-
-    function addReview() {
-        if (!rating) {
-            Alert.alert(
-                "Choose a star rating",
-                "Tap a star before adding your review."
-            );
-            return;
+    async function addReview(rating: number, feedback: string): Promise<boolean> {
+        if (status !== "signedIn" || !token) {
+            Alert.alert("Log in to rate drinks", "Sign in from Profile to leave a review.");
+            return false;
         }
-        if (!comment.trim()) {
-            Alert.alert(
-                "Write a review",
-                "Add a comment before submitting."
-            );
-            return;
+        if (savingReview) return false;
+        setSavingReview(true);
+        try {
+            const saved = await createDrinkReview(drinkId, rating, feedback, token);
+            setReviews(current => [saved, ...current]);
+            Alert.alert("Review posted", "Thanks for rating this drink.");
+            return true;
+        } catch (cause) {
+            if (isAxiosError(cause) && cause.response?.status === 409) {
+                Alert.alert("Already reviewed", "You can leave one review per drink.");
+            } else {
+                Alert.alert("Couldn’t post review", "Please try again.");
+            }
+            return false;
+        } finally {
+            setSavingReview(false);
         }
-
-        setDraftReview({ rating, comment: comment.trim() });
-        setComment("");
-        setReviewSort("recent");
-        Alert.alert(
-            "Preview only",
-            "Your review is visible on this screen only. It was not posted to the café or saved online."
-        );
     }
 
     return (
@@ -306,29 +269,29 @@ export default function DrinkDetails() {
                             )}
                         </View>
 
-                        <View style={styles.starContainer}>
-                            {[1, 2, 3, 4, 5].map(star => (
-                                <Pressable
-                                    key={star}
-                                    onPress={() => setRating(star)}
-                                    style={styles.starButton}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={
-                                        `Rate ${star} ${star === 1 ? "star" : "stars"}`
-                                    }
-                                >
-                                    <Ionicons
-                                        name={
-                                            star <= rating
-                                                ? "star"
-                                                : "star-outline"
-                                        }
-                                        size={24}
-                                        color="#C58B16"
-                                    />
-                                </Pressable>
-                            ))}
-                        </View>
+                        {!reviewsLoading && !reviewsError && (
+                            <View
+                                style={styles.ratingLine}
+                                accessible
+                                accessibilityLabel={
+                                    average
+                                        ? `${average} out of 5 stars, ${reviews.length} ${reviews.length === 1 ? "rating" : "ratings"}`
+                                        : "No ratings yet"
+                                }
+                            >
+                                <Text style={[styles.ratingLineStar, !average && styles.ratingLineStarOff]}>★</Text>
+                                {average ? (
+                                    <>
+                                        <Text style={styles.ratingLineValue}>{average}</Text>
+                                        <Text style={styles.ratingLineText}>
+                                            · {reviews.length} {reviews.length === 1 ? "rating" : "ratings"}
+                                        </Text>
+                                    </>
+                                ) : (
+                                    <Text style={styles.ratingLineText}>No ratings yet</Text>
+                                )}
+                            </View>
+                        )}
 
                         <Text style={styles.nutritionTitle}>Size</Text>
                         {pressedDrink.sizes.length ? (
@@ -399,7 +362,7 @@ export default function DrinkDetails() {
                         )}
 
                         <Text style={styles.nutritionTitle}>
-                            Nutrition Facts
+                            Nutrition
                         </Text>
                         <View style={styles.nutritionBox}>
                             <View
@@ -506,271 +469,47 @@ export default function DrinkDetails() {
                         )}
 
                         <Text style={styles.allergensTitle}>Allergens</Text>
-                        <View style={styles.badgeRow}>
-                            {pressedDrink.allergens?.length ? (
-                                pressedDrink.allergens.map(allergen => (
-                                    <View key={allergen} style={styles.badge}>
-                                        <Ionicons
-                                            name="warning-outline"
-                                            size={14}
-                                            color="#B45309"
-                                        />
-                                        <Text style={styles.allergenText}>
-                                            {allergen}
-                                        </Text>
-                                    </View>
-                                ))
-                            ) : (
-                                <View style={styles.allergenMissing}>
-                                    <Text style={styles.allergenMissingText}>
-                                        Allergen information not provided.
+                        {pressedDrink.allergens?.length ? (
+                            <View style={styles.contains}>
+                                <View style={styles.containsDot} />
+                                <Text style={styles.containsText}>
+                                    <Text style={styles.containsNames}>
+                                        {pressedDrink.allergens
+                                            .map(name => name.charAt(0).toUpperCase() + name.slice(1))
+                                            .join(", ")}
                                     </Text>
-                                    <Text style={styles.allergenMissingText}>
-                                        Confirm ingredients and cross-contact
-                                        with the café before ordering.
+                                    <Text style={styles.containsNote}>
+                                        {" "}· confirm with the café before ordering
                                     </Text>
-                                </View>
-                            )}
-                        </View>
+                                </Text>
+                            </View>
+                        ) : (
+                            <View style={styles.allergenMissing}>
+                                <Text style={styles.allergenMissingText}>
+                                    Allergen information not provided.
+                                </Text>
+                                <Text style={styles.allergenMissingText}>
+                                    Confirm ingredients and cross-contact
+                                    with the café before ordering.
+                                </Text>
+                            </View>
+                        )}
 
                         <Text style={styles.recipeTitle}>Ingredients</Text>
                         <Text style={styles.ingredientsList}>
                             Ingredients not provided.
                         </Text>
 
-                        <Text style={styles.recipeTitle}>
-                            Ratings &amp; Reviews
-                        </Text>
-                        {__DEV__ && (
-                            <Text style={styles.reviewDisclaimer}>
-                                Sample reviews for design only
-                            </Text>
-                        )}
-
-                        {average && (
-                            <View style={styles.reviewSummary}>
-                                <View style={styles.reviewOverall}>
-                                    <Text style={styles.averageRating}>
-                                        {average}
-                                    </Text>
-                                    <Text style={styles.reviewStars}>
-                                        {"★".repeat(
-                                            Math.round(Number(average))
-                                        )}
-                                        {"☆".repeat(
-                                            5 - Math.round(Number(average))
-                                        )}
-                                    </Text>
-                                    <Text style={styles.reviewCount}>
-                                        {reviews.length}{" "}
-                                        {reviews.length === 1
-                                            ? "rating"
-                                            : "ratings"}
-                                    </Text>
-                                </View>
-
-                                <View style={styles.ratingBars}>
-                                    {[5, 4, 3, 2, 1].map(star => (
-                                        <View
-                                            key={star}
-                                            style={styles.ratingBarRow}
-                                        >
-                                            <Text style={styles.ratingBarLabel}>
-                                                {star}
-                                            </Text>
-                                            <View
-                                                style={styles.ratingBarTrack}
-                                            >
-                                                <View
-                                                    style={[
-                                                        styles.ratingBarFill,
-                                                        {
-                                                            width: `${
-                                                                reviews.length
-                                                                    ? counts[star - 1] /
-                                                                      reviews.length *
-                                                                      100
-                                                                    : 0
-                                                            }%`
-                                                        }
-                                                    ]}
-                                                />
-                                            </View>
-                                            <Text style={styles.ratingBarLabel}>
-                                                {counts[star - 1]}
-                                            </Text>
-                                        </View>
-                                    ))}
-                                </View>
-                            </View>
-                        )}
-
-                        <View>
-                            <Text style={styles.reviewLabel}>
-                                Leave a review
-                            </Text>
-                            <TextInput
-                                style={styles.reviewInput}
-                                multiline
-                                maxLength={500}
-                                value={comment}
-                                onChangeText={setComment}
-                                placeholder="What did you think of this drink?"
-                                placeholderTextColor={theme.subtext}
-                                accessibilityLabel="Review comment"
-                            />
-                            <Pressable
-                                style={styles.reviewButton}
-                                onPress={addReview}
-                                accessibilityRole="button"
-                            >
-                                <Text style={styles.reviewButtonText}>
-                                    Add review
-                                </Text>
-                            </Pressable>
-
-                            {reviews.length ? (
-                                <View style={styles.communitySection}>
-                                    <View style={styles.reviewListHeader}>
-                                        <Text style={styles.reviewListTitle}>
-                                            {communityReviews.length
-                                                ? "Community reviews"
-                                                : "Your preview"}
-                                        </Text>
-                                    </View>
-
-                                    {communityReviews.length > 0 && (
-                                        <View style={styles.sortRow}>
-                                            {(["recent", "highest", "lowest"] as const).map(
-                                                option => (
-                                                    <Pressable
-                                                        key={option}
-                                                        onPress={() => {
-                                                            setReviewSort(option);
-                                                            setVisibleReviews(2);
-                                                        }}
-                                                        style={[
-                                                            styles.sortChip,
-                                                            reviewSort === option &&
-                                                                styles.sortChipActive
-                                                        ]}
-                                                        accessibilityRole="button"
-                                                        accessibilityLabel={
-                                                            `Sort by ${
-                                                                option === "recent"
-                                                                    ? "most recent"
-                                                                    : option === "highest"
-                                                                        ? "highest rated"
-                                                                        : "lowest rated"
-                                                            }`
-                                                        }
-                                                    >
-                                                        <Text
-                                                            style={[
-                                                                styles.sortChipText,
-                                                                reviewSort === option &&
-                                                                    styles.sortChipTextActive
-                                                            ]}
-                                                        >
-                                                            {option === "recent"
-                                                                ? "Recent"
-                                                                : option === "highest"
-                                                                    ? "Highest"
-                                                                    : "Lowest"}
-                                                        </Text>
-                                                    </Pressable>
-                                                )
-                                            )}
-                                        </View>
-                                    )}
-
-                                    {sortedReviews
-                                        .slice(0, visibleReviews)
-                                        .map(item => (
-                                            <View
-                                                key={item.id}
-                                                style={styles.reviewItem}
-                                            >
-                                                <View
-                                                    style={styles.reviewByline}
-                                                >
-                                                    <View
-                                                        style={styles.reviewAvatar}
-                                                    >
-                                                        <Text
-                                                            style={
-                                                                styles.reviewAvatarText
-                                                            }
-                                                        >
-                                                            {item.name ===
-                                                            "Your preview"
-                                                                ? "You"
-                                                                : item.name.slice(
-                                                                    0, 1
-                                                                )}
-                                                        </Text>
-                                                    </View>
-                                                    <Text
-                                                        style={
-                                                            styles.reviewAuthor
-                                                        }
-                                                    >
-                                                        {item.name}
-                                                    </Text>
-                                                    <Text
-                                                        style={
-                                                            styles.reviewDate
-                                                        }
-                                                    >
-                                                        {item.date}
-                                                    </Text>
-                                                </View>
-                                                <Text
-                                                    style={styles.reviewRating}
-                                                >
-                                                    {"★".repeat(item.rating)}
-                                                    {"☆".repeat(
-                                                        5 - item.rating
-                                                    )}
-                                                </Text>
-                                                <Text
-                                                    style={styles.reviewComment}
-                                                >
-                                                    {item.comment}
-                                                </Text>
-                                            </View>
-                                        ))}
-
-                                    {visibleReviews <
-                                        sortedReviews.length && (
-                                        <Pressable
-                                            style={styles.showMoreButton}
-                                            onPress={() =>
-                                                setVisibleReviews(
-                                                    value => value + 2
-                                                )
-                                            }
-                                            accessibilityRole="button"
-                                            accessibilityLabel="Show more reviews"
-                                        >
-                                            <Text style={styles.showMoreText}>
-                                                View{" "}
-                                                {Math.min(
-                                                    2,
-                                                    sortedReviews.length -
-                                                        visibleReviews
-                                                )}{" "}
-                                                more reviews
-                                            </Text>
-                                        </Pressable>
-                                    )}
-                                </View>
-                            ) : (
-                                <Text style={styles.reviewEmpty}>
-                                    No community reviews available yet.
-                                </Text>
-                            )}
-                        </View>
+                        <ReviewsSection
+                            key={drinkId}
+                            reviews={reviews}
+                            loading={reviewsLoading}
+                            error={reviewsError}
+                            onRetry={() => setReviewRetry(value => value + 1)}
+                            signedIn={status === "signedIn"}
+                            saving={savingReview}
+                            onSubmit={addReview}
+                        />
 
                         <View style={styles.buttonContainer}>
                             <Pressable
@@ -908,30 +647,20 @@ const makeStyles = (theme: Theme) =>
             fontWeight: "700",
             color: theme.text
         },
-        starContainer: {
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 3,
-            marginTop: 8,
-            marginBottom: 12
-        },
-        starButton: { padding: 3 },
         nutritionTitle: {
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: "bold",
             color: theme.text,
-            marginTop: 22,
-            marginBottom: 10
+            marginTop: 30,
+            marginBottom: 11
         },
         nutritionBox: {
-            backgroundColor: theme.band,
-            borderRadius: 16,
-            minHeight: 94,
-            paddingVertical: 19,
-            paddingHorizontal: 14,
             flexDirection: "row",
             alignItems: "center",
-            marginBottom: 10
+            paddingVertical: 16,
+            borderTopWidth: StyleSheet.hairlineWidth,
+            borderBottomWidth: StyleSheet.hairlineWidth,
+            borderColor: theme.divider
         },
         nutritionCell: {
             flex: 1,
@@ -954,8 +683,6 @@ const makeStyles = (theme: Theme) =>
             flexDirection: "row",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTopWidth: StyleSheet.hairlineWidth,
-            borderTopColor: theme.divider,
             minHeight: 50,
             paddingVertical: 12
         },
@@ -979,37 +706,18 @@ const makeStyles = (theme: Theme) =>
             lineHeight: 18
         },
         allergensTitle: {
-            fontSize: 16,
+            fontSize: 17,
             fontWeight: "bold",
             color: theme.text,
-            marginTop: 22,
-            marginBottom: 10
-        },
-        badgeRow: {
-            flexDirection: "row",
-            flexWrap: "wrap",
-            gap: 5
-        },
-        badge: {
-            flexDirection: "row",
-            alignItems: "center",
-            backgroundColor: "#fde68a",
-            paddingHorizontal: 10,
-            paddingVertical: 6,
-            borderRadius: 14,
-            gap: 6
-        },
-        allergenText: {
-            fontSize: 14,
-            color: "#b45309",
-            fontWeight: "600"
+            marginTop: 30,
+            marginBottom: 11
         },
         recipeTitle: {
-            fontSize: 16,
+            fontSize: 17,
             fontWeight: "bold",
             color: theme.text,
-            marginTop: 22,
-            marginBottom: 10
+            marginTop: 30,
+            marginBottom: 11
         },
         ingredientsList: {
             fontSize: 14,
@@ -1060,192 +768,51 @@ const makeStyles = (theme: Theme) =>
             fontSize: 13,
             lineHeight: 19
         },
-        reviewLabel: {
-            fontSize: 13,
-            fontWeight: "600",
-            color: theme.text,
-            marginBottom: 8
-        },
-        reviewDisclaimer: {
-            fontSize: 12,
-            color: theme.subtext,
-            marginBottom: 8
-        },
-        reviewSummary: {
+        ratingLine: {
             flexDirection: "row",
             alignItems: "center",
-            gap: 18,
-            paddingVertical: 16,
-            borderBottomWidth: 1,
-            borderBottomColor: theme.divider,
-            marginBottom: 18
-        },
-        reviewOverall: {
-            width: 95,
-            alignItems: "center"
-        },
-        averageRating: {
-            fontSize: 36,
-            fontWeight: "700",
-            color: theme.text
-        },
-        reviewStars: {
-            fontSize: 15,
-            color: "#A36D09"
-        },
-        reviewCount: {
-            fontSize: 11,
-            color: theme.subtext
-        },
-        ratingBars: {
-            flex: 1,
-            gap: 4
-        },
-        ratingBarRow: {
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 6
-        },
-        ratingBarLabel: {
-            fontSize: 11,
-            color: theme.subtext,
-            width: 14
-        },
-        ratingBarTrack: {
-            flex: 1,
-            height: 6,
-            borderRadius: 5,
-            overflow: "hidden",
-            backgroundColor: theme.chip
-        },
-        ratingBarFill: {
-            height: "100%",
-            backgroundColor: theme.icon,
-            borderRadius: 5
-        },
-        reviewInput: {
-            backgroundColor: theme.background,
-            color: theme.text,
-            borderRadius: 12,
-            borderWidth: 1,
-            borderColor: theme.inputBorder,
-            minHeight: 92,
-            padding: 12,
-            textAlignVertical: "top"
-        },
-        reviewButton: {
-            backgroundColor: theme.button,
-            alignSelf: "flex-end",
-            borderRadius: 24,
-            paddingHorizontal: 16,
-            paddingVertical: 10,
-            marginTop: 10
-        },
-        reviewButtonText: {
-            color: theme.buttonText,
-            fontWeight: "700",
-            fontSize: 13
-        },
-        communitySection: {
-            marginTop: 22,
-            borderTopWidth: 1,
-            borderTopColor: theme.divider,
-            paddingTop: 18
-        },
-        reviewListHeader: {
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between"
-        },
-        reviewListTitle: {
-            fontSize: 15,
-            color: theme.text,
-            fontWeight: "700"
-        },
-        sortRow: {
-            flexDirection: "row",
-            gap: 7,
+            gap: 6,
             marginTop: 12
         },
-        sortChip: {
-            borderRadius: 16,
-            borderWidth: 1,
-            borderColor: theme.inputBorder,
-            paddingHorizontal: 10,
-            paddingVertical: 6
+        ratingLineStar: {
+            fontSize: 15,
+            color: "#C58B16"
         },
-        sortChipActive: {
-            backgroundColor: theme.chipActive,
-            borderColor: theme.chipActive
+        ratingLineStarOff: {
+            color: theme.subtext,
+            opacity: 0.35
         },
-        sortChipText: {
-            fontSize: 12,
+        ratingLineValue: {
+            fontSize: 14,
+            fontWeight: "700",
             color: theme.text
         },
-        sortChipTextActive: {
-            color: theme.chipActiveText
+        ratingLineText: {
+            fontSize: 14,
+            color: theme.subtext
         },
-        reviewItem: {
-            paddingVertical: 15,
-            borderBottomWidth: 1,
-            borderBottomColor: theme.divider
-        },
-        reviewByline: {
+        contains: {
             flexDirection: "row",
             alignItems: "center",
             gap: 8
         },
-        reviewAvatar: {
-            width: 34,
-            height: 34,
-            borderRadius: 17,
-            backgroundColor: theme.chip,
-            alignItems: "center",
-            justifyContent: "center"
+        containsDot: {
+            width: 8,
+            height: 8,
+            borderRadius: 4,
+            backgroundColor: "#B45309"
         },
-        reviewAvatarText: {
-            fontSize: 11,
+        containsText: {
+            flex: 1,
+            fontSize: 14,
+            lineHeight: 20
+        },
+        containsNames: {
             fontWeight: "700",
-            color: theme.chipText
+            color: theme.text
         },
-        reviewAuthor: {
-            fontSize: 13,
-            fontWeight: "700",
-            color: theme.text,
-            flex: 1
-        },
-        reviewDate: {
-            fontSize: 11,
+        containsNote: {
             color: theme.subtext
-        },
-        reviewRating: {
-            color: "#A36D09",
-            fontSize: 14,
-            fontWeight: "700"
-        },
-        reviewComment: {
-            color: theme.text,
-            fontSize: 14,
-            lineHeight: 21,
-            marginTop: 5
-        },
-        showMoreButton: {
-            alignSelf: "center",
-            justifyContent: "center",
-            minHeight: 44,
-            paddingHorizontal: 12,
-            marginTop: 8
-        },
-        showMoreText: {
-            fontSize: 13,
-            fontWeight: "700",
-            color: theme.icon,
-            textDecorationLine: "underline"
-        },
-        reviewEmpty: {
-            fontSize: 13,
-            color: theme.subtext,
-            marginTop: 16
         },
         buttonContainer: {
             marginTop: 26,

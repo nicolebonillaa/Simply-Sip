@@ -15,6 +15,7 @@ import com.simplysip.repository.DrinkSizeRepository;
 import com.simplysip.repository.LocationRepository;
 import com.simplysip.repository.NutritionFactsRepository;
 import com.simplysip.util.DistanceUtils;
+import com.simplysip.dto.RatingSummaryResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,37 +23,91 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Map;
 
 @Service
 @Transactional
 public class DrinkService {
+
+       private static final RatingSummaryResponse NO_REVIEWS =
+                new RatingSummaryResponse(null, 0);
 
     private final DrinkRepository drinkRepository;
     private final LocationRepository locationRepository;
     private final NutritionFactsRepository nutritionFactsRepository;
     private final DrinkSizeRepository drinkSizeRepository;
     private final AllergenRepository allergenRepository;
+    private final ReviewService reviewService;
+    private final RatingSummaryBatchService batchSummaries;
 
     public DrinkService(
             DrinkRepository drinkRepository,
             LocationRepository locationRepository,
             NutritionFactsRepository nutritionFactsRepository,
             DrinkSizeRepository drinkSizeRepository,
-            AllergenRepository allergenRepository) {
+            AllergenRepository allergenRepository,
+            ReviewService reviewService,
+            RatingSummaryBatchService batchSummaries) {
         this.drinkRepository = drinkRepository;
         this.locationRepository = locationRepository;
         this.nutritionFactsRepository = nutritionFactsRepository;
         this.drinkSizeRepository = drinkSizeRepository;
         this.allergenRepository = allergenRepository;
+        this.reviewService = reviewService;
+        this.batchSummaries = batchSummaries;
+    }
+
+    // Single-item responses still use the existing detail lookup.
+    private DrinkResponse toResponse(Drink drink) {
+        DrinkResponse response = new DrinkResponse(drink);
+        response.setRatingSummary(
+                reviewService.getDrinkRatingSummary(drink.getId()));
+
+        if (response.getLocation() != null) {
+            response.getLocation().setRatingSummary(
+                    reviewService.getCafeRatingSummary(
+                            drink.getLocation().getId()));
+        }
+
+        return response;
+    }
+
+    // List responses load the rating summaries once for the whole list.
+    private List<DrinkResponse> toResponses(List<Drink> drinks) {
+        if (drinks.isEmpty()) {
+            return List.of();
+        }
+
+        Map<Long, RatingSummaryResponse> drinkRatings =
+                batchSummaries.drinkSummaries();
+        Map<Long, RatingSummaryResponse> cafeRatings =
+                batchSummaries.cafeSummaries();
+
+        return drinks.stream()
+                .map(drink -> {
+                    DrinkResponse response = new DrinkResponse(drink);
+                    response.setRatingSummary(
+                            drinkRatings.getOrDefault(drink.getId(), NO_REVIEWS));
+
+                    if (response.getLocation() != null) {
+                        response.getLocation().setRatingSummary(
+                                cafeRatings.getOrDefault(
+                                        drink.getLocation().getId(), NO_REVIEWS));
+                    }
+
+                    return response;
+                })
+                .toList();
     }
 
     public List<DrinkResponse> findAllResponses() {
-        return drinkRepository.findAll().stream().map(DrinkResponse::new).toList();
+        return toResponses(drinkRepository.findAll());
     }
 
     public List<DrinkResponse> findResponses(DrinkFilterOptions filters) {
-        return findDrinks(filters).stream().map(DrinkResponse::new).toList();
+        return toResponses(findDrinks(filters));
     }
+
 
     public List<Drink> findDrinks(DrinkFilterOptions filters) {
         DrinkFilterOptions options = filters == null ? DrinkFilterOptions.builder().build() : filters;
@@ -161,7 +216,7 @@ public class DrinkService {
 
     public DrinkResponse getResponseById(Long id) {
         return drinkRepository.findById(id)
-                .map(DrinkResponse::new)
+                .map(this::toResponse)
                 .orElseThrow(() -> new NotFoundException("Drink not found: " + id));
     }
 
@@ -291,7 +346,7 @@ public class DrinkService {
     }
 
     public DrinkResponse createResponse(String name, String category, Long locationId) {
-        return new DrinkResponse(create(name, category, locationId));
+        return toResponse(create(name, category, locationId));
     }
 
     public NutritionFacts addNutritionFacts(CreateNutritionFactsRequest request) {

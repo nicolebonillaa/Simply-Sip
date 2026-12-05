@@ -24,6 +24,8 @@ public class LocationResponse {
     private final String imageUrl;
     private final LocalDateTime createdAt;
     private final LocalDateTime updatedAt;
+    private Double averageRating;
+    private Long reviewCount;
 
     public LocationResponse(Location location) {
         this.id = location.getId();
@@ -45,7 +47,13 @@ public class LocationResponse {
                 location.getState(),
                 location.getZip());
     }
-
+    
+    // Attach calculated cafe review statistics
+    public void setRatingSummary(RatingSummaryResponse summary) {
+        this.averageRating = summary.getAverageRating();
+        this.reviewCount = summary.getReviewCount();
+    }
+    
     private static String firstNonBlank(String primary, String fallback) {
         if (primary != null && !primary.isBlank()) {
             return primary;

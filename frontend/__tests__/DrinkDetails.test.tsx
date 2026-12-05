@@ -15,6 +15,10 @@ jest.mock("../src/auth/AuthContext", () => ({
 jest.mock("../src/favorites/FavoritesContext", () => ({
   useFavorites: () => ({ drinks: [], pendingDrinkIds: [], toggleDrink: jest.fn() }),
 }));
+jest.mock("../src/services/reviews", () => ({
+  getDrinkReviews: jest.fn().mockResolvedValue([]),
+  createDrinkReview: jest.fn(),
+}));
 jest.mock("../src/components/CafeDrinkImage", () => () => null);
 jest.mock("../src/theme/ThemeProvider", () => ({
   useTheme: () => ({

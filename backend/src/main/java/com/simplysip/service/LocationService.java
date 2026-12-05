@@ -2,22 +2,41 @@ package com.simplysip.service;
 
 import com.simplysip.dto.CreateLocationRequest;
 import com.simplysip.dto.LocationResponse;
+import com.simplysip.dto.RatingSummaryResponse;
 import com.simplysip.model.Location;
 import com.simplysip.repository.LocationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
 @Transactional
 public class LocationService {
 
-    private final LocationRepository locationRepository;
+    private static final RatingSummaryResponse NO_REVIEWS =
+            new RatingSummaryResponse(null, 0);
 
-    public LocationService(LocationRepository locationRepository) {
+    private final LocationRepository locationRepository;
+    private final ReviewService reviewService;
+    private final RatingSummaryBatchService batchSummaries;
+
+    public LocationService(
+            LocationRepository locationRepository,
+            ReviewService reviewService,
+            RatingSummaryBatchService batchSummaries) {
         this.locationRepository = locationRepository;
+        this.reviewService = reviewService;
+        this.batchSummaries = batchSummaries;
+    }
+
+    private LocationResponse toResponse(Location location) {
+        LocationResponse response = new LocationResponse(location);
+        response.setRatingSummary(
+                reviewService.getCafeRatingSummary(location.getId()));
+        return response;
     }
 
     public List<Location> findAll() {
@@ -25,7 +44,22 @@ public class LocationService {
     }
 
     public List<LocationResponse> findAllResponses() {
-        return locationRepository.findAll().stream().map(LocationResponse::new).toList();
+        List<Location> locations = locationRepository.findAll();
+        if (locations.isEmpty()) {
+            return List.of();
+        }
+
+        Map<Long, RatingSummaryResponse> summaries =
+                batchSummaries.cafeSummaries();
+
+        return locations.stream()
+                .map(location -> {
+                    LocationResponse response = new LocationResponse(location);
+                    response.setRatingSummary(
+                            summaries.getOrDefault(location.getId(), NO_REVIEWS));
+                    return response;
+                })
+                .toList();
     }
 
     public Optional<Location> findById(Long id) {
@@ -33,7 +67,7 @@ public class LocationService {
     }
 
     public Optional<LocationResponse> findResponseById(Long id) {
-        return locationRepository.findById(id).map(LocationResponse::new);
+        return locationRepository.findById(id).map(this::toResponse);
     }
 
     public Location create(CreateLocationRequest request) {
@@ -43,7 +77,7 @@ public class LocationService {
     }
 
     public LocationResponse createResponse(CreateLocationRequest request) {
-        return new LocationResponse(create(request));
+        return toResponse(create(request));
     }
 
     public Optional<Location> update(Long id, Location updates) {
@@ -65,11 +99,14 @@ public class LocationService {
         if (!locationRepository.existsById(id)) {
             return false;
         }
+
         locationRepository.deleteById(id);
         return true;
     }
 
-    private static void apply(Location location, CreateLocationRequest request) {
+    private static void apply(
+            Location location,
+            CreateLocationRequest request) {
         location.setCafeName(request.getCafeName());
         location.setLocationName(request.getLocationName());
         location.setStreetAddress(request.getStreetAddress());

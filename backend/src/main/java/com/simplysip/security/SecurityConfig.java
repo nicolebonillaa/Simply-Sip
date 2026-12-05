@@ -79,6 +79,8 @@ public class SecurityConfig {
                                 HttpMethod.GET,
                                 "/api/locations", "/api/locations/**"
                         ).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/reviews/drinks/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/reviews/cafes/**").permitAll()
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/allergens", "/api/allergens/**"
