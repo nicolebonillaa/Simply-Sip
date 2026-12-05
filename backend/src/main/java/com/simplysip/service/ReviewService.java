@@ -17,8 +17,10 @@ import com.simplysip.repository.LocationRepository;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
+import java.sql.SQLIntegrityConstraintViolationException;
 
 @Service
 @Transactional
@@ -118,7 +120,16 @@ public class ReviewService {
             review.setLocation(location);
         }
 
-        return new ReviewResponse(reviews.saveAndFlush(review));
+        try {
+            return new ReviewResponse(reviews.saveAndFlush(review));
+        } catch (DataIntegrityViolationException ex) {
+            if (isDuplicateReviewConstraint(ex)) {
+                String target = request.getDrinkId() != null ? "drink" : "cafe";
+                throw new ConflictException(
+                    "You have already reviewed this " + target);
+            }
+            throw ex;
+        }
     }
 
     // Retrieve all reviews for a drink
@@ -195,5 +206,30 @@ public class ReviewService {
         long reviewCount = reviews.countByLocation_Id(locationId);
 
         return new RatingSummaryResponse(averageRating, reviewCount);
+    }
+
+    private static boolean isDuplicateReviewConstraint(
+            DataIntegrityViolationException error) {
+        Throwable cause = error;
+
+        while (cause != null) {
+            if (cause instanceof org.hibernate.exception.ConstraintViolationException constraint && isReviewUniqueKey(constraint.getConstraintName())) {
+                return true;
+            }
+
+            if (cause instanceof SQLIntegrityConstraintViolationException sql && sql.getErrorCode() == 1062 && isReviewUniqueKey(sql.getMessage())) {
+                return true;
+            }
+
+            cause = cause.getCause();
+        }
+
+        return false;
+    }
+
+    private static boolean isReviewUniqueKey(String constraintName) {
+        return constraintName != null
+                && (constraintName.contains("uk_review_user_drink")
+                    || constraintName.contains("uk_review_user_location"));
     }
 }

@@ -1,27 +1,28 @@
 package com.simplysip.service;
 
 import com.simplysip.dto.CreateReviewRequest;
-import com.simplysip.dto.UpdateReviewRequest;
-import com.simplysip.dto.ReviewResponse;
 import com.simplysip.dto.RatingSummaryResponse;
+import com.simplysip.dto.ReviewResponse;
+import com.simplysip.dto.UpdateReviewRequest;
 import com.simplysip.exception.ConflictException;
 import com.simplysip.exception.NotFoundException;
-import com.simplysip.model.Review;
-import com.simplysip.model.User;
 import com.simplysip.model.Drink;
 import com.simplysip.model.Location;
-import com.simplysip.repository.ReviewRepository;
-import com.simplysip.repository.UserRepository;
+import com.simplysip.model.Review;
+import com.simplysip.model.User;
 import com.simplysip.repository.DrinkRepository;
 import com.simplysip.repository.LocationRepository;
-
+import com.simplysip.repository.ReviewRepository;
+import com.simplysip.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.AccessDeniedException;
 
 import java.math.BigDecimal;
-import java.util.Optional;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -39,17 +40,14 @@ class ReviewServiceTest {
     private Location location;
     private Review review;
 
-    // Prepare sample data before each test
     @BeforeEach
     void setUp() {
-
         reviews = mock(ReviewRepository.class);
         users = mock(UserRepository.class);
         drinks = mock(DrinkRepository.class);
         locations = mock(LocationRepository.class);
 
-        service = new ReviewService(
-                reviews, users, drinks, locations);
+        service = new ReviewService(reviews, users, drinks, locations);
 
         user = new User();
         user.setId(1L);
@@ -73,23 +71,18 @@ class ReviewServiceTest {
                 .thenReturn(Optional.of(user));
     }
 
-    // Test creating a drink review
     @Test
     void createDrinkReview() {
-
         CreateReviewRequest request = new CreateReviewRequest();
         request.setDrinkId(2L);
         request.setRating(BigDecimal.valueOf(5));
         request.setFeedback("Really good!");
 
-        when(drinks.findById(2L))
-                .thenReturn(Optional.of(drink));
-
+        when(drinks.findById(2L)).thenReturn(Optional.of(drink));
         when(reviews.saveAndFlush(any(Review.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        ReviewResponse response =
-                service.create("test@example.com", request);
+        ReviewResponse response = service.create("test@example.com", request);
 
         assertEquals(5, response.getRating());
         assertEquals(2L, response.getDrinkId());
@@ -97,39 +90,30 @@ class ReviewServiceTest {
         assertEquals("Really good!", response.getFeedback());
     }
 
-    // Test creating a cafe review
     @Test
     void createCafeReview() {
-
         CreateReviewRequest request = new CreateReviewRequest();
         request.setLocationId(3L);
         request.setRating(BigDecimal.valueOf(4));
 
-        when(locations.findById(3L))
-                .thenReturn(Optional.of(location));
-
+        when(locations.findById(3L)).thenReturn(Optional.of(location));
         when(reviews.saveAndFlush(any(Review.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        ReviewResponse response =
-                service.create("test@example.com", request);
+        ReviewResponse response = service.create("test@example.com", request);
 
         assertEquals(4, response.getRating());
         assertEquals(3L, response.getLocationId());
         assertNull(response.getDrinkId());
     }
 
-    // Prevent users from reviewing the same drink twice
     @Test
     void rejectDuplicateDrinkReview() {
-
         CreateReviewRequest request = new CreateReviewRequest();
         request.setDrinkId(2L);
         request.setRating(BigDecimal.valueOf(5));
 
-        when(drinks.findById(2L))
-                .thenReturn(Optional.of(drink));
-
+        when(drinks.findById(2L)).thenReturn(Optional.of(drink));
         when(reviews.existsByUser_IdAndDrink_Id(1L, 2L))
                 .thenReturn(true);
 
@@ -139,17 +123,13 @@ class ReviewServiceTest {
         verify(reviews, never()).saveAndFlush(any(Review.class));
     }
 
-    // Prevent duplicate cafe reviews
     @Test
     void rejectDuplicateCafeReview() {
-
         CreateReviewRequest request = new CreateReviewRequest();
         request.setLocationId(3L);
         request.setRating(BigDecimal.valueOf(4));
 
-        when(locations.findById(3L))
-                .thenReturn(Optional.of(location));
-
+        when(locations.findById(3L)).thenReturn(Optional.of(location));
         when(reviews.existsByUser_IdAndLocation_Id(1L, 3L))
                 .thenReturn(true);
 
@@ -157,10 +137,56 @@ class ReviewServiceTest {
                 () -> service.create("test@example.com", request));
     }
 
-    // Reject requests containing both a drink and cafe
+    @Test
+    void duplicateDrinkDatabaseRaceReturnsConflict() {
+        CreateReviewRequest request = new CreateReviewRequest();
+        request.setDrinkId(2L);
+        request.setRating(BigDecimal.valueOf(5));
+
+        when(drinks.findById(2L)).thenReturn(Optional.of(drink));
+        when(reviews.saveAndFlush(any(Review.class))).thenThrow(
+                new DataIntegrityViolationException(
+                        "Duplicate review",
+                        new SQLIntegrityConstraintViolationException(
+                                "Duplicate entry for key 'reviews.uk_review_user_drink'",
+                                "23000",
+                                1062)));
+
+        ConflictException error = assertThrows(ConflictException.class,
+                () -> service.create("test@example.com", request));
+
+        assertEquals("You have already reviewed this drink",
+                error.getMessage());
+    }
+
+    @Test
+    void unrelatedDatabaseErrorIsNotReportedAsDuplicateReview() {
+        CreateReviewRequest request = new CreateReviewRequest();
+        request.setDrinkId(2L);
+        request.setRating(BigDecimal.valueOf(5));
+
+        when(drinks.findById(2L)).thenReturn(Optional.of(drink));
+
+        DataIntegrityViolationException databaseError =
+                new DataIntegrityViolationException(
+                        "Another constraint failed",
+                        new SQLIntegrityConstraintViolationException(
+                                "Foreign key constraint failed",
+                                "23000",
+                                1452));
+
+        when(reviews.saveAndFlush(any(Review.class)))
+                .thenThrow(databaseError);
+
+        DataIntegrityViolationException thrown =
+                assertThrows(DataIntegrityViolationException.class,
+                        () -> service.create("test@example.com", request));
+
+        assertSame(databaseError, thrown);
+    }
+
     @Test
     void rejectMultipleTargets() {
-
         CreateReviewRequest request = new CreateReviewRequest();
         request.setDrinkId(2L);
         request.setLocationId(3L);
@@ -170,12 +196,9 @@ class ReviewServiceTest {
                 () -> service.create("test@example.com", request));
     }
 
-    // Retrieve existing drink reviews
     @Test
     void getDrinkReviews() {
-
         when(drinks.existsById(2L)).thenReturn(true);
-
         when(reviews.findByDrink_IdOrderByCreatedAtDesc(2L))
                 .thenReturn(List.of(review));
 
@@ -185,15 +208,12 @@ class ReviewServiceTest {
         assertEquals(5, result.get(0).getRating());
     }
 
-    // Retrieve existing cafe reviews
     @Test
     void getCafeReviews() {
-
         review.setDrink(null);
         review.setLocation(location);
 
         when(locations.existsById(3L)).thenReturn(true);
-
         when(reviews.findByLocation_IdOrderByCreatedAtDesc(3L))
                 .thenReturn(List.of(review));
 
@@ -203,27 +223,21 @@ class ReviewServiceTest {
         assertEquals(3L, result.get(0).getLocationId());
     }
 
-    // Reject reviews for nonexistent drinks
     @Test
     void rejectMissingDrink() {
-
         when(drinks.existsById(99L)).thenReturn(false);
 
         assertThrows(NotFoundException.class,
                 () -> service.getDrinkReviews(99L));
     }
 
-    // Allow users to update their own reviews
     @Test
     void updateOwnReview() {
-
         UpdateReviewRequest request = new UpdateReviewRequest();
         request.setRating(BigDecimal.valueOf(3));
         request.setFeedback("Changed my opinion.");
 
-        when(reviews.findById(10L))
-                .thenReturn(Optional.of(review));
-
+        when(reviews.findById(10L)).thenReturn(Optional.of(review));
         when(reviews.saveAndFlush(any(Review.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -234,10 +248,8 @@ class ReviewServiceTest {
         assertEquals("Changed my opinion.", response.getFeedback());
     }
 
-    // Prevent users from editing someone else's review
     @Test
     void rejectUnauthorizedUpdate() {
-
         User otherUser = new User();
         otherUser.setId(99L);
         review.setUser(otherUser);
@@ -245,8 +257,7 @@ class ReviewServiceTest {
         UpdateReviewRequest request = new UpdateReviewRequest();
         request.setRating(BigDecimal.valueOf(2));
 
-        when(reviews.findById(10L))
-                .thenReturn(Optional.of(review));
+        when(reviews.findById(10L)).thenReturn(Optional.of(review));
 
         assertThrows(AccessDeniedException.class,
                 () -> service.update("test@example.com", 10L, request));
@@ -254,28 +265,22 @@ class ReviewServiceTest {
         verify(reviews, never()).saveAndFlush(any(Review.class));
     }
 
-    // Allow users to delete their own reviews
     @Test
     void deleteOwnReview() {
-
-        when(reviews.findById(10L))
-                .thenReturn(Optional.of(review));
+        when(reviews.findById(10L)).thenReturn(Optional.of(review));
 
         service.delete("test@example.com", 10L);
 
         verify(reviews).delete(review);
     }
 
-    // Prevent users from deleting someone else's review
     @Test
     void rejectUnauthorizedDelete() {
-
         User otherUser = new User();
         otherUser.setId(99L);
         review.setUser(otherUser);
 
-        when(reviews.findById(10L))
-                .thenReturn(Optional.of(review));
+        when(reviews.findById(10L)).thenReturn(Optional.of(review));
 
         assertThrows(AccessDeniedException.class,
                 () -> service.delete("test@example.com", 10L));
@@ -283,10 +288,8 @@ class ReviewServiceTest {
         verify(reviews, never()).delete(any(Review.class));
     }
 
-    // Verify drink rating summary
     @Test
     void getDrinkRatingSummary() {
-
         when(drinks.existsById(2L)).thenReturn(true);
         when(reviews.findAverageDrinkRating(2L)).thenReturn(4.5);
         when(reviews.countByDrink_Id(2L)).thenReturn(2L);
@@ -298,10 +301,8 @@ class ReviewServiceTest {
         assertEquals(2L, summary.getReviewCount());
     }
 
-    // Verify cafe rating summary
     @Test
     void getCafeRatingSummary() {
-
         when(locations.existsById(3L)).thenReturn(true);
         when(reviews.findAverageCafeRating(3L)).thenReturn(4.0);
         when(reviews.countByLocation_Id(3L)).thenReturn(3L);
@@ -313,10 +314,8 @@ class ReviewServiceTest {
         assertEquals(3L, summary.getReviewCount());
     }
 
-    // Items without reviews should have no average rating
     @Test
     void getEmptyRatingSummary() {
-
         when(drinks.existsById(2L)).thenReturn(true);
         when(reviews.findAverageDrinkRating(2L)).thenReturn(null);
         when(reviews.countByDrink_Id(2L)).thenReturn(0L);

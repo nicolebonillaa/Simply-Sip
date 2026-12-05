@@ -27,9 +27,15 @@ public class ReviewResponse {
                 ? review.getLocation().getId() : null;
 
         String username = review.getUser().getUsername();
+        String name = review.getUser().getName();
 
-        this.username = username != null && !username.isBlank()
-                ? username : "Anonymous";
+        if (username != null && !username.isBlank()) {
+            this.username = username;
+        } else if (name != null && !name.isBlank()) {
+            this.username = name.trim().split("\\s+")[0];
+        } else {
+            this.username = "Anonymous";
+        }
 
         this.rating = review.getRating();
         this.feedback = review.getFeedback();
