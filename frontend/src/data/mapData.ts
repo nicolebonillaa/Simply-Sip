@@ -3,6 +3,7 @@ export type MapSpot = {
   name: string;
   latitude: number;
   longitude: number;
+  address?: string; // optional: shown on the map's café card when we have it
 };
 
 export const CSUN = { // California State University, Northridge location
@@ -16,26 +17,7 @@ export const CSUN_REGION = { // Initial region for the map centered around CSUN
   longitudeDelta: 0.02,
 };
 
-export const MOCK_SPOTS: MapSpot[] = [ // Mock data for drink spots 
-  {
-    id: 1,
-    name: "Matador Bookstore Cafe",
-    latitude: 34.241,
-    longitude: -118.529,
-  },
-  {
-    id: 2,
-    name: "Starbucks - Reseda",
-    latitude: 34.2405,
-    longitude: -118.536,
-  },
-  {
-    id: 3,
-    name: "Juice It Up!",
-    latitude: 34.2388,
-    longitude: -118.5535,
-  },
-];
+export const NEAR_CAMPUS_MILES = 2; // Cafés (and "near campus" users) are within this radius
 
 export function distanceInMiles( //Two mile radius function to find nearby drink spots
   first: { latitude: number; longitude: number },
@@ -67,5 +49,10 @@ export function distanceInMiles( //Two mile radius function to find nearby drink
 }
 
 export function getNearbySpots(spots: MapSpot[]) {
-  return spots.filter((spot) => distanceInMiles(CSUN, spot) <= 2);
+  return spots.filter(
+    (spot) =>
+      Number.isFinite(spot.latitude) &&
+      Number.isFinite(spot.longitude) &&
+      distanceInMiles(CSUN, spot) <= NEAR_CAMPUS_MILES,
+  );
 }

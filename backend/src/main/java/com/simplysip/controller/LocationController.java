@@ -1,12 +1,16 @@
 package com.simplysip.controller;
 
+import com.simplysip.dto.CreateLocationRequest;
+import com.simplysip.dto.LocationResponse;
+import com.simplysip.exception.NotFoundException;
 import com.simplysip.model.Location;
 import com.simplysip.service.LocationService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -20,34 +24,43 @@ public class LocationController {
     }
 
     @GetMapping
-    public List<Location> getAll() {
-        return locationService.findAll();
+    public List<LocationResponse> getAll() {
+        return locationService.findAllResponses();
     }
 
+    /**
+     * Returns one location. A missing id is a JSON 404.
+     */
     @GetMapping("/{id}")
-    public ResponseEntity<Location> getById(@PathVariable Long id) {
-        return locationService.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public LocationResponse getById(@PathVariable Long id) {
+        return locationService.findResponseById(id)
+                .orElseThrow(() -> new NotFoundException("Location not found: " + id));
     }
 
+    /**
+     * Creates a location. Latitude must be -90 to 90 and longitude -180 to 180.
+     */
     @PostMapping
-    public ResponseEntity<Location> create(@Valid @RequestBody Location location) {
-        Location created = locationService.create(location);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    public ResponseEntity<LocationResponse> create(@Valid @RequestBody CreateLocationRequest request) {
+        LocationResponse created = locationService.createResponse(request);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(created.getId())
+                .toUri();
+        return ResponseEntity.created(location).body(created);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Location> update(@PathVariable Long id, @Valid @RequestBody Location location) {
+    public LocationResponse update(@PathVariable Long id, @Valid @RequestBody Location location) {
         return locationService.update(id, location)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .map(LocationResponse::new)
+                .orElseThrow(() -> new NotFoundException("Location not found: " + id));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         if (!locationService.delete(id)) {
-            return ResponseEntity.notFound().build();
+            throw new NotFoundException("Location not found: " + id);
         }
         return ResponseEntity.noContent().build();
     }

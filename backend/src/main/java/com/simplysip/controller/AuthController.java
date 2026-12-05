@@ -1,43 +1,142 @@
 package com.simplysip.controller;
 
+import com.simplysip.dto.ApiError;
 import com.simplysip.dto.AuthResponse;
+import com.simplysip.dto.GoogleLoginRequest;
 import com.simplysip.dto.LoginRequest;
 import com.simplysip.dto.RegisterRequest;
+import com.simplysip.model.User;
+import com.simplysip.security.JwtService;
 import com.simplysip.service.AuthService;
+import com.simplysip.service.RefreshTokenService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
     private final AuthService authService;
+    private final RefreshTokenService refreshTokens;
+    private final JwtService jwtService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(
+            AuthService authService,
+            RefreshTokenService refreshTokens,
+            JwtService jwtService
+    ) {
         this.authService = authService;
+        this.refreshTokens = refreshTokens;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
+    public ResponseEntity<?> register(
+            @Valid @RequestBody RegisterRequest request
+    ) {
         try {
-            AuthResponse response = authService.register(request);
-            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(withRefreshToken(authService.register(request)));
         } catch (IllegalArgumentException ex) {
-            return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));
+            return ResponseEntity.badRequest()
+                    .body(new ApiError(400, ex.getMessage()));
         }
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(
+            @Valid @RequestBody LoginRequest request
+    ) {
         try {
-            return ResponseEntity.ok(authService.login(request));
+            return ResponseEntity.ok(
+                    withRefreshToken(authService.login(request))
+            );
         } catch (Exception ex) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", "Invalid email or password"));
+                    .body(new ApiError(401, "Invalid email or password"));
         }
     }
+
+    @PostMapping("/google")
+    public ResponseEntity<?> google(
+            @Valid @RequestBody GoogleLoginRequest request
+    ) {
+        try {
+            return ResponseEntity.ok(
+                    withRefreshToken(
+                            authService.googleLogin(request.getIdToken())
+                    )
+            );
+        } catch (JwtException ex) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new ApiError(
+                            401,
+                            "Google sign-in failed. Please try again."
+                    ));
+        } catch (IllegalStateException ex) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                    .body(new ApiError(
+                            503,
+                            "Google sign-in isn't set up on the server."
+                    ));
+        }
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<?> refresh(
+            @Valid @RequestBody RefreshRequest request
+    ) {
+        try {
+            RefreshTokenService.RotatedToken rotated =
+                    refreshTokens.rotate(request.refreshToken());
+            User user = rotated.user();
+
+            return ResponseEntity.ok(new SessionResponse(
+                    jwtService.generateToken(user.getId(), user.getEmail()),
+                    rotated.refreshToken(),
+                    user.getId(),
+                    user.getName(),
+                    user.getEmail(),
+                    user.getUsername()
+            ));
+        } catch (BadCredentialsException ex) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new ApiError(401, "Session expired. Please log in."));
+        }
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @Valid @RequestBody RefreshRequest request
+    ) {
+        refreshTokens.revoke(request.refreshToken());
+        return ResponseEntity.noContent().build();
+    }
+
+    private SessionResponse withRefreshToken(AuthResponse response) {
+        return new SessionResponse(
+                response.getToken(),
+                refreshTokens.issue(response.getUserId()),
+                response.getUserId(),
+                response.getName(),
+                response.getEmail(),
+                response.getUsername()
+        );
+    }
+
+    public record RefreshRequest(@NotBlank String refreshToken) {}
+
+    public record SessionResponse(
+            String token,
+            String refreshToken,
+            Long userId,
+            String name,
+            String email,
+            String username
+    ) {}
 }

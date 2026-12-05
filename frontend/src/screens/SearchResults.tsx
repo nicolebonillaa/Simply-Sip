@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  ActivityIndicator,
+  Alert,
   FlatList,
-  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -9,99 +10,170 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useNavigation, useRoute } from "@react-navigation/native";
+import {
+  useNavigation,
+  useRoute,
+} from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
 import MapPreview from "../components/MapPreview";
+import CafeDrinkImage from "../components/CafeDrinkImage";
 import FilterModal from "./FilterModal";
-import { getNearbySpots, MOCK_SPOTS } from "../data/mapData";
-import { Theme, useTheme } from "../theme/ThemeProvider";
-import type { Filters } from "../types";
+import { CSUN, distanceInMiles } from "../data/mapData";
+import type { MapSpot } from "../data/mapData";
+import { useTheme } from "../theme/ThemeProvider";
+import type { Theme } from "../theme/ThemeProvider";
+import type { Drink, Filters } from "../types";
+import { getDrinks } from "../services/drinks";
+import { useAuth } from "../auth/AuthContext";
+import { useFavorites } from "../favorites/FavoritesContext";
 import {
   DEFAULT_FILTERS,
   applyFilters,
   countActiveFilters,
   describeFilters,
+  supportedFilters,
+  toDrinkParams,
 } from "../utils/filters";
 
 export default function SearchResults() {
-  const navigation = useNavigation<any>();
   const route = useRoute<any>();
+
+  return (
+    <SearchResultsContent
+      key={JSON.stringify(route.params ?? {})}
+      initialQuery={route.params?.query ?? ""}
+      initialFilters={supportedFilters(
+        route.params?.filters ?? DEFAULT_FILTERS,
+      )}
+    />
+  );
+}
+
+function SearchResultsContent({
+  initialQuery,
+  initialFilters,
+}: {
+  initialQuery: string;
+  initialFilters: Filters;
+}) {
+  const navigation = useNavigation<any>();
   const { theme } = useTheme();
-
   const styles = useMemo(() => makeStyles(theme), [theme]);
+  const { status, token } = useAuth();
+  const { drinks: favoriteDrinks, loading: favoritesLoading, error: favoritesError, pendingDrinkIds, toggleDrink } = useFavorites();
 
-  const [query, setQuery] = useState(route.params?.query ?? "");
-  const [openNow, setOpenNow] = useState(false);
+  const [query, setQuery] = useState(initialQuery);
+  const [filters, setFilters] =
+    useState<Filters>(initialFilters);
+
+  const [request, setRequest] = useState(() => ({
+    query: initialQuery,
+    filters: initialFilters,
+  }));
+
+  const [drinks, setDrinks] = useState<Drink[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
   const [filterVisible, setFilterVisible] = useState(false);
-  const [saved, setSaved] = useState<Set<string>>(new Set());
 
-  const [filters, setFilters] = useState<Filters>(
-    route.params?.filters ?? DEFAULT_FILTERS,
-  );
-
-  const [appliedFilters, setAppliedFilters] = useState<Filters>(
-    route.params?.filters ?? DEFAULT_FILTERS,
-  );
-
-  // Updates the screen when HomePage sends a new search.
   useEffect(() => {
-    if (typeof route.params?.query === "string") {
-      setQuery(route.params.query);
+    let active = true;
+
+    async function loadResults() {
+      setLoading(true);
+      setError(null);
+      setDrinks([]);
+
+      try {
+        const items = await getDrinks(
+          toDrinkParams(request.query, request.filters),
+        );
+
+        if (active) setDrinks(items);
+      } catch {
+        if (active) {
+          setError(
+            "Unable to load search results. Please try again.",
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
     }
 
-    if (route.params?.filters) {
-      setFilters(route.params.filters);
-      setAppliedFilters(route.params.filters);
-    }
-  }, [route.params]);
+    void loadResults();
 
-  const hasPending = useMemo(
-    () => JSON.stringify(filters) !== JSON.stringify(appliedFilters),
-    [filters, appliedFilters],
-  );
+    return () => {
+      active = false;
+    };
+  }, [request, retry]);
+
+  useEffect(() => {
+    const next = query.trim();
+    if (next === request.query.trim()) return;
+
+    const timer = setTimeout(() => {
+      setRequest((current) => ({ ...current, query: next }));
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [query, request.query]);
+
+  const results = useMemo(
+  () => applyFilters(drinks, request.filters, CSUN),
+  [drinks, request.filters],
+);
+
+  const mapSpots = useMemo(() => {
+    const locations = new Map<number, MapSpot>();
+
+    for (const drink of results) {
+      if (drink.location) {
+        const { id, name, address, latitude, longitude } =
+          drink.location;
+
+        locations.set(id, {
+          id,
+          name,
+          address,
+          latitude,
+          longitude,
+        });
+      }
+    }
+
+    return Array.from(locations.values());
+  }, [results]);
+
+  const hasPending =
+    query.trim() !== request.query.trim() ||
+    JSON.stringify(filters) !==
+    JSON.stringify(request.filters);
 
   const activeCount = countActiveFilters(filters);
-
-  const appliedTags = useMemo(
-    () => describeFilters(appliedFilters),
-    [appliedFilters],
-  );
+  const appliedTags = describeFilters(request.filters);
 
   const runSearch = () => {
-    setAppliedFilters(filters);
+    setRequest({
+      query: query.trim(),
+      filters,
+    });
   };
 
-  const nearbySpots = useMemo(() => {
-    let spots = getNearbySpots(MOCK_SPOTS);
-
-    if (query.trim()) {
-      const searchText = query.toLowerCase();
-
-      spots = spots.filter((spot) =>
-        spot.name.toLowerCase().includes(searchText),
-      );
+  const toggleSaved = async (id: number) => {
+    if (status !== "signedIn" || !token) {
+      Alert.alert("Log in to save drinks", "Sign in from Profile to keep your favorites.");
+      return;
     }
-
-    if (openNow) {
-      spots = spots.filter((spot) => (spot as any).isOpen !== false);
+    if (favoritesLoading) return;
+    if (favoritesError) {
+      Alert.alert("Favorites unavailable", "Open Favorites and try loading them again.");
+      return;
     }
-
-    return applyFilters(spots, appliedFilters);
-  }, [query, openNow, appliedFilters]);
-
-  const toggleSaved = (id: string) => {
-    setSaved((previous) => {
-      const next = new Set(previous);
-
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-
-      return next;
-    });
+    try { await toggleDrink(id); }
+    catch { Alert.alert("Unable to update favorite", "Please try again."); }
   };
 
   const header = (
@@ -109,14 +181,22 @@ export default function SearchResults() {
       <View style={styles.searchRow}>
         <View style={styles.searchBox}>
           <Pressable
-            style={[styles.searchButton, hasPending && styles.searchButtonHot]}
+            style={[
+              styles.searchButton,
+              hasPending && styles.searchButtonHot,
+            ]}
             onPress={runSearch}
+            accessibilityRole="button"
             accessibilityLabel="Search with filters"
           >
             <Ionicons
               name="search"
               size={18}
-              color={hasPending ? theme.buttonText : theme.subtext}
+              color={
+                hasPending
+                  ? theme.buttonText
+                  : theme.subtext
+              }
             />
           </Pressable>
 
@@ -124,7 +204,7 @@ export default function SearchResults() {
             value={query}
             onChangeText={setQuery}
             onSubmitEditing={runSearch}
-            placeholder="Search drink spots"
+            placeholder="Search drinks"
             placeholderTextColor={theme.subtext}
             style={styles.searchInput}
             returnKeyType="search"
@@ -135,11 +215,17 @@ export default function SearchResults() {
             onPress={() => setFilterVisible(true)}
             accessibilityLabel="Open filters"
           >
-            <Ionicons name="options-outline" size={22} color={theme.icon} />
+            <Ionicons
+              name="options-outline"
+              size={22}
+              color={theme.icon}
+            />
 
             {activeCount > 0 && (
               <View style={styles.badge}>
-                <Text style={styles.badgeText}>{activeCount}</Text>
+                <Text style={styles.badgeText}>
+                  {activeCount}
+                </Text>
               </View>
             )}
           </Pressable>
@@ -148,19 +234,15 @@ export default function SearchResults() {
 
       <View style={styles.chipRow}>
         <View style={[styles.chip, styles.chipActive]}>
-          <Text style={[styles.chipText, styles.chipTextActive]}>
-            Nearest
+          <Text
+            style={[
+              styles.chipText,
+              styles.chipTextActive,
+            ]}
+          >
+            Within 2 miles of CSUN
           </Text>
         </View>
-
-        <Pressable
-          style={[styles.chip, openNow && styles.chipActive]}
-          onPress={() => setOpenNow((value) => !value)}
-        >
-          <Text style={[styles.chipText, openNow && styles.chipTextActive]}>
-            Open now
-          </Text>
-        </Pressable>
       </View>
 
       {appliedTags.length > 0 && (
@@ -173,111 +255,211 @@ export default function SearchResults() {
         </View>
       )}
 
-      <MapPreview
-        spots={nearbySpots}
-        onPress={() =>
-          navigation.navigate("MapScreen", {
-            spots: nearbySpots,
-          })
-        }
-      />
+      {!loading && !error && mapSpots.length > 0 && (
+        <MapPreview
+          spots={mapSpots}
+          onPress={() =>
+            navigation.navigate("MapScreen", {
+              spots: mapSpots,
+            })
+          }
+        />
+      )}
 
       <View style={styles.headingRow}>
-        <Text style={styles.heading}>Nearby drink spots</Text>
-
-        <Text style={styles.count}>
-          {nearbySpots.length}{" "}
-          {nearbySpots.length === 1 ? "result" : "results"}
+        <Text style={styles.heading}>
+          Drinks near CSUN
         </Text>
+
+        {!loading && !error && (
+          <Text style={styles.count}>
+            {results.length}{" "}
+            {results.length === 1 ? "result" : "results"}
+          </Text>
+        )}
       </View>
     </View>
   );
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <SafeAreaView
+      style={styles.container}
+      edges={["top"]}
+    >
       <FlatList
-        data={nearbySpots}
+        data={loading || error ? [] : results}
         keyExtractor={(item) => String(item.id)}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          <Text style={styles.empty}>No drink spots match your search.</Text>
+          <View style={styles.stateArea}>
+            {loading ? (
+              <>
+                <ActivityIndicator
+                  color={theme.icon}
+                  size="large"
+                  accessibilityLabel="Loading search results"
+                />
+                <Text style={styles.stateTitle}>Searching for drinks</Text>
+                <Text style={styles.stateMessage}>
+                  Checking drinks near CSUN…
+                </Text>
+              </>
+            ) : error ? (
+              <>
+                <View style={styles.stateIcon}>
+                  <Ionicons
+                    name="cloud-offline-outline"
+                    size={38}
+                    color={theme.icon}
+                  />
+                </View>
+                <Text style={styles.stateTitle} accessibilityRole="alert">
+                  Unable to load search results
+                </Text>
+                <Text style={styles.stateMessage}>
+                  Check your internet connection and try again.
+                </Text>
+                <Pressable
+                  style={styles.retryButton}
+                  onPress={() => setRetry((value) => value + 1)}
+                  accessibilityRole="button"
+                >
+                  <Text style={styles.retryText}>Try again</Text>
+                </Pressable>
+              </>
+            ) : (
+              <>
+                <View style={styles.stateIcon}>
+                  <Ionicons name="search-outline" size={38} color={theme.icon} />
+                </View>
+                <Text style={styles.stateTitle}>No drinks found</Text>
+                <Text style={styles.stateMessage}>
+                  Try a different search or remove a filter.
+                </Text>
+              </>
+            )}
+          </View>
         }
         contentContainerStyle={styles.listContent}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => {
-          const spot = item as any;
-          const id = String(item.id);
-          const isSaved = saved.has(id);
+          const isSaved = favoriteDrinks.some(favorite => favorite.drink?.id === item.id);
+          const displayedSize =
+            item.sizes.find(
+              (size) =>
+                (request.filters.maxCalories === null ||
+                  (size.nutritionFacts?.calories != null &&
+                    size.nutritionFacts.calories <= request.filters.maxCalories)) &&
+                (request.filters.maxSugar === null ||
+                  (size.nutritionFacts?.sugar != null &&
+                    size.nutritionFacts.sugar <= request.filters.maxSugar)) &&
+                (request.filters.minPrice === null ||
+                  (size.price != null &&
+                    size.price >= request.filters.minPrice)) &&
+                (request.filters.maxPrice === null ||
+                  (size.price != null &&
+                    size.price <= request.filters.maxPrice)),
+            ) ?? item.sizes[0];
 
-          const details = [
-            spot.category,
-            spot.distance ?? "Within 2 miles of CSUN",
+          const nutrition = displayedSize?.nutritionFacts;
+
+          const distance = item.location
+            ? distanceInMiles(CSUN, item.location)
+            : null;
+
+          const nutritionText = [
+            nutrition?.calories != null
+              ? `${nutrition.calories} cal`
+              : null,
+            nutrition?.sugar != null
+              ? `${nutrition.sugar} g sugar`
+              : null,
           ]
             .filter(Boolean)
-            .join("  ·  ");
+            .join(" · ");
 
           return (
-            <Pressable style={styles.card}>
-              <View style={styles.photo}>
-                {spot.image ? (
-                  <Image
-                    source={{ uri: spot.image }}
-                    style={styles.photoImage}
-                  />
-                ) : (
-                  <Ionicons
-                    name="cafe-outline"
-                    size={34}
-                    color={theme.subtext}
-                  />
-                )}
+            <View style={styles.card}>
+              <CafeDrinkImage
+                uri={item.imageUrl}
+                style={styles.photo}
+                label={`${item.name} photo`}
+                fallback={<Ionicons name="cafe-outline" size={34} color={theme.subtext} />}
+              >
 
                 <Pressable
                   style={styles.saveButton}
-                  onPress={() => toggleSaved(id)}
-                  accessibilityLabel="Save to favorites"
+                  onPress={() => { void toggleSaved(item.id); }}
+                  disabled={pendingDrinkIds.includes(item.id) || (status === "signedIn" && favoritesLoading)}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    isSaved
+                      ? "Remove drink from favorites"
+                      : "Save drink to favorites"
+                  }
+                  accessibilityState={{
+                    selected: isSaved,
+                  }}
                 >
                   <Ionicons
-                    name={isSaved ? "bookmark" : "bookmark-outline"}
+                    name={
+                      isSaved
+                        ? "bookmark"
+                        : "bookmark-outline"
+                    }
                     size={18}
                     color={theme.icon}
                   />
                 </Pressable>
-              </View>
+              </CafeDrinkImage>
 
-              <Text style={styles.name}>{item.name}</Text>
-
-              <View style={styles.metaRow}>
-                {spot.rating != null && (
-                  <>
-                    <Ionicons name="star" size={13} color={theme.subtext} />
-
-                    <Text style={styles.meta}>
-                      {spot.rating}
-                      {spot.reviewCount != null
-                        ? ` (${spot.reviewCount})`
-                        : ""}
-                      {"  ·  "}
-                    </Text>
-                  </>
-                )}
-
-                <Text style={styles.meta}>{details}</Text>
-              </View>
-            </Pressable>
+              <Pressable
+                onPress={() => navigation.navigate("DrinkDetails", { drinkId: item.id })}
+                accessibilityRole="button"
+                accessibilityLabel={`View ${item.name} details`}
+              >
+                <Text style={styles.name}>{item.name}</Text>
+                <Text style={styles.meta}>
+                  {item.location?.name ?? "Café unavailable"}
+                </Text>
+                <Text style={styles.meta}>
+                  {[
+                    item.category,
+                    distance !== null
+                      ? `${distance.toFixed(2)} mi from CSUN`
+                      : null,
+                  ].filter(Boolean).join(" · ")}
+                </Text>
+                <Text style={styles.meta}>
+                  {[displayedSize?.sizeName, nutritionText].filter(Boolean).join(" · ") || "Nutrition information unavailable"}
+                </Text>
+              </Pressable>
+            </View>
           );
         }}
       />
 
-      <FilterModal
-        visible={filterVisible}
-        onClose={() => setFilterVisible(false)}
-        onApply={(selectedFilters) => {
-          setFilters(selectedFilters);
-          setFilterVisible(false);
-        }}
-      />
-    </SafeAreaView>
+      {
+        filterVisible && (
+          <FilterModal
+            visible={filterVisible}
+            initialFilters={filters}
+            onClose={() => setFilterVisible(false)}
+            onApply={(selectedFilters) => {
+              const nextFilters =
+                supportedFilters(selectedFilters);
+
+              setFilters(nextFilters);
+              setRequest({
+                query: query.trim(),
+                filters: nextFilters,
+              });
+              setFilterVisible(false);
+            }}
+          />
+        )
+      }
+    </SafeAreaView >
   );
 }
 
@@ -285,6 +467,7 @@ const makeStyles = (t: Theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
+      backgroundColor: t.background,
     },
     listContent: {
       paddingHorizontal: 16,
@@ -441,9 +624,48 @@ const makeStyles = (t: Theme) =>
       fontSize: 13,
       color: t.subtext,
     },
-    empty: {
+    stateArea: {
+      minHeight: 340,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 24,
+      paddingVertical: 36,
+    },
+    stateIcon: {
+      width: 82,
+      height: 82,
+      borderRadius: 27,
+      backgroundColor: t.chip,
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: 20,
+    },
+    stateTitle: {
+      color: t.text,
+      fontSize: 22,
+      fontWeight: "700",
       textAlign: "center",
+      marginTop: 16,
+      marginBottom: 10,
+    },
+    stateMessage: {
       color: t.subtext,
-      marginTop: 24,
+      fontSize: 15,
+      lineHeight: 22,
+      textAlign: "center",
+      marginBottom: 22,
+    },
+    retryButton: {
+      minHeight: 46,
+      paddingHorizontal: 26,
+      borderRadius: 14,
+      backgroundColor: t.button,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    retryText: {
+      color: t.buttonText,
+      fontSize: 16,
+      fontWeight: "700",
     },
   });

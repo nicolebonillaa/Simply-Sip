@@ -1,20 +1,22 @@
 package com.simplysip.controller;
 
+import com.simplysip.dto.ApiError;
+import com.simplysip.dto.CreateFavoriteRequest;
+import com.simplysip.dto.FavoriteResponse;
+import com.simplysip.exception.NotFoundException;
 import com.simplysip.model.Favorite;
 import com.simplysip.model.User;
 import com.simplysip.repository.UserRepository;
 import com.simplysip.service.FavoriteService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
-import lombok.Getter;
-import lombok.Setter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/favorites")
@@ -29,69 +31,86 @@ public class FavoriteController {
     }
 
     @GetMapping
-    public List<Favorite> getAll(Authentication authentication) {
+    public List<FavoriteResponse> getAll(Authentication authentication) {
         User user = currentUser(authentication);
-        return favoriteService.findByUserId(user.getId());
+        return favoriteService.findByUserId(user.getId()).stream()
+                .map(FavoriteResponse::new)
+                .toList();
     }
 
+    /**
+     * Returns one favorite. A missing pair is a JSON 404.
+     */
     @GetMapping("/{userId}/{drinkId}")
-    public ResponseEntity<Favorite> getById(
+    public ResponseEntity<?> getById(
             @PathVariable Long userId,
             @PathVariable Long drinkId,
             Authentication authentication) {
         User user = currentUser(authentication);
         if (!user.getId().equals(userId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(new ApiError(HttpStatus.FORBIDDEN.value(), "Not allowed to view another user's favorite"));
         }
-        return favoriteService.findById(userId, drinkId)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        Favorite favorite = favoriteService.findById(userId, drinkId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Favorite not found for user " + userId + " and drink " + drinkId));
+        return ResponseEntity.ok(new FavoriteResponse(favorite));
     }
 
+    /**
+     * Saves a favorite for a user and drink. Returns 404 if either id is missing and 409 if the pair already exists.
+     */
     @PostMapping
-    public ResponseEntity<?> create(
-            @Valid @RequestBody FavoriteRequest request,
-            Authentication authentication) {
-        try {
-            User user = currentUser(authentication);
-            Long userId = request.getUserId() != null ? request.getUserId() : user.getId();
-            if (!user.getId().equals(userId)) {
-                return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                        .body(Map.of("error", "Cannot favorite for another user"));
-            }
-            Favorite created = favoriteService.create(userId, request.getDrinkId());
-            return ResponseEntity.status(HttpStatus.CREATED).body(created);
-        } catch (IllegalArgumentException ex) {
-            return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));
-        }
+    public ResponseEntity<FavoriteResponse> create(@Valid @RequestBody CreateFavoriteRequest request, Authentication authentication) {
+        User user = currentUser(authentication);
+        FavoriteResponse created = new FavoriteResponse(
+                favoriteService.create(user.getId(), request.getDrinkId()));
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{userId}/{drinkId}")
+                .buildAndExpand(user.getId(), request.getDrinkId())
+                .toUri();
+        return ResponseEntity.created(location).body(created);
     }
 
     @PutMapping("/{userId}/{drinkId}")
-    public ResponseEntity<Favorite> update(
+    public ResponseEntity<?> update(
             @PathVariable Long userId,
             @PathVariable Long drinkId,
             @RequestBody(required = false) Favorite body,
             Authentication authentication) {
         User user = currentUser(authentication);
         if (!user.getId().equals(userId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(new ApiError(HttpStatus.FORBIDDEN.value(), "Not allowed to update another user's favorite"));
         }
-        return favoriteService.update(userId, drinkId, body)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        Favorite favorite = favoriteService.update(userId, drinkId, body)
+                .orElseThrow(() -> new NotFoundException(
+                        "Favorite not found for user " + userId + " and drink " + drinkId));
+        return ResponseEntity.ok(new FavoriteResponse(favorite));
     }
 
     @DeleteMapping("/{userId}/{drinkId}")
-    public ResponseEntity<Void> delete(
+    public ResponseEntity<?> delete(
             @PathVariable Long userId,
             @PathVariable Long drinkId,
             Authentication authentication) {
         User user = currentUser(authentication);
         if (!user.getId().equals(userId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(new ApiError(HttpStatus.FORBIDDEN.value(), "Not allowed to delete another user's favorite"));
         }
         if (!favoriteService.delete(userId, drinkId)) {
-            return ResponseEntity.notFound().build();
+            throw new NotFoundException(
+                    "Favorite not found for user " + userId + " and drink " + drinkId);
+        }
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/drinks/{drinkId}")
+    public ResponseEntity<Void> deleteMine(@PathVariable Long drinkId, Authentication authentication) {
+        Long userId = currentUser(authentication).getId();
+        if (!favoriteService.delete(userId, drinkId)) {
+            throw new NotFoundException("Favorite not found for drink " + drinkId);
         }
         return ResponseEntity.noContent().build();
     }
@@ -99,14 +118,5 @@ public class FavoriteController {
     private User currentUser(Authentication authentication) {
         return userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new IllegalStateException("Authenticated user not found"));
-    }
-
-    @Getter
-    @Setter
-    public static class FavoriteRequest {
-        private Long userId;
-
-        @NotNull
-        private Long drinkId;
     }
 }

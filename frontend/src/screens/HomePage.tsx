@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
+  ActivityIndicator,
   FlatList,
   Image,
   Pressable,
@@ -10,31 +11,86 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { drinks, stores } from "../fakeDrinks";
+import { useAuth } from "../auth/AuthContext";
+import CafeDrinkImage from "../components/CafeDrinkImage";
+import {
+  getHomeRecommendations,
+  type RecommendedCafe,
+  type RecommendedDrink,
+} from "../services/recommendations";
 import FilterModal from "./FilterModal";
 import type { Filters } from "../types";
 import {
   DEFAULT_FILTERS,
   countActiveFilters,
 } from "../utils/filters";
-import {
-  Theme,
-  useTheme,
-} from "../theme/ThemeProvider";
+import { useTheme, type Theme } from "../theme/ThemeProvider";
 
 export default function HomePage() {
   const navigation = useNavigation<any>();
   const { theme } = useTheme();
-
   const styles = useMemo(() => makeStyles(theme), [theme]);
+
+  const { status, token, user } = useAuth();
 
   const [search, setSearch] = useState("");
   const [filterVisible, setFilterVisible] = useState(false);
   const [selectedFilters, setSelectedFilters] =
     useState<Filters>(DEFAULT_FILTERS);
+
+  const [drinks, setDrinks] = useState<RecommendedDrink[]>([]);
+  const [cafes, setCafes] = useState<RecommendedCafe[]>([]);
+  const [personalized, setPersonalized] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
+
+  // Reload on first visit, when returning to Home, after login/logout,
+  // and when the user taps Try again.
+  useFocusEffect(
+    useCallback(() => {
+      if (status === "loading") return;
+
+      let active = true;
+
+      async function loadHome() {
+        setLoading(true);
+        setError(null);
+
+        try {
+          const result = await getHomeRecommendations(
+            status === "signedIn" ? token : null,
+          );
+
+          if (!active) return;
+
+          setDrinks(result.drinks);
+          setCafes(result.cafes);
+          setPersonalized(result.personalized);
+        } catch {
+          if (!active) return;
+
+          setDrinks([]);
+          setCafes([]);
+          setPersonalized(false);
+          setError(
+            "Unable to load drinks and cafés. Please try again.",
+          );
+        } finally {
+          if (active) setLoading(false);
+        }
+      }
+
+      void loadHome();
+
+      return () => {
+        active = false;
+      };
+    }, [status, token, retry]),
+  );
 
   const activeCount = countActiveFilters(selectedFilters);
 
@@ -45,6 +101,10 @@ export default function HomePage() {
     });
   };
 
+  const firstName = user?.name?.trim().split(/\s+/)[0];
+  const welcomeName =
+    status === "signedIn" && firstName ? firstName : "Guest";
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -54,10 +114,11 @@ export default function HomePage() {
             source={require("../../assets/simply sip logo/app-logo.png")}
           />
 
-          <Text style={styles.welcomeTitle}>Welcome, Guest!</Text>
+          <Text style={styles.welcomeTitle}>
+            Welcome, {welcomeName}!
+          </Text>
         </View>
 
-        {/* Search bar matching SearchResults */}
         <View style={styles.searchRow}>
           <View style={styles.searchBox}>
             <Pressable
@@ -76,7 +137,7 @@ export default function HomePage() {
               value={search}
               onChangeText={setSearch}
               onSubmitEditing={handleSearch}
-              placeholder="Search drink spots"
+              placeholder="Search drinks"
               placeholderTextColor={theme.subtext}
               style={styles.input}
               returnKeyType="search"
@@ -95,61 +156,149 @@ export default function HomePage() {
 
               {activeCount > 0 && (
                 <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{activeCount}</Text>
+                  <Text style={styles.badgeText}>
+                    {activeCount}
+                  </Text>
                 </View>
               )}
             </Pressable>
           </View>
         </View>
 
+        {loading && (
+          <ActivityIndicator
+            color={theme.icon}
+            accessibilityLabel="Loading drinks and cafés"
+          />
+        )}
+
+        {error && (
+          <View style={styles.messageContainer}>
+            <Text
+              style={styles.place}
+              accessibilityRole="alert"
+            >
+              {error}
+            </Text>
+
+            <Pressable
+              onPress={() => setRetry((value) => value + 1)}
+              accessibilityRole="button"
+            >
+              <Text style={styles.name}>Try again</Text>
+            </Pressable>
+          </View>
+        )}
+
         <Text style={styles.popDrinksTitle}>
-          Popular Drinks in Your Area
+          {personalized
+            ? "Explore Drinks for You"
+            : "Popular Drinks"}
         </Text>
 
         <FlatList
           data={drinks}
+          ListEmptyComponent={
+            !loading && !error ? (
+              <Text style={styles.place}>
+                No drinks available yet.
+              </Text>
+            ) : null
+          }
           renderItem={({ item }) => (
-            <View style={styles.card}>
-              <View style={styles.imagePlaceholder} />
+            <Pressable
+              style={styles.card}
+              onPress={() =>
+                navigation.navigate("DrinkDetails", {
+                  drinkId: item.drink.id,
+                })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`View ${item.drink.name} details`}
+            >
+              <CafeDrinkImage
+                uri={item.drink.imageUrl}
+                style={styles.imagePlaceholder}
+                label={`${item.drink.name} photo`}
+              />
 
-              <Text style={styles.name}>{item.name}</Text>
+              <Text style={styles.name}>
+                {item.drink.name}
+              </Text>
 
-              <Text style={styles.place}>{item.place}</Text>
-            </View>
+              <Text style={styles.place}>
+                {item.drink.location?.name ??
+                  "Café unavailable"}
+              </Text>
+
+              {item.reasons.length > 0 && (
+                <Text style={styles.reason}>
+                  {item.reasons[0]}
+                </Text>
+              )}
+            </Pressable>
           )}
-          keyExtractor={(item) => String(item.id)}
+          keyExtractor={(item) => String(item.drink.id)}
           horizontal
           showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.carouselContainer}
         />
 
         <Text style={styles.popStoresTitle}>
-          Popular Stores in Your Area
+          {personalized
+            ? "Cafés for You"
+            : "Popular Cafés"}
         </Text>
 
         <FlatList
-          data={stores}
+          data={cafes}
+          ListEmptyComponent={
+            !loading && !error ? (
+              <Text style={styles.place}>
+                No cafés available yet.
+              </Text>
+            ) : null
+          }
           renderItem={({ item }) => (
-            <View style={styles.card}>
-              <View style={styles.imagePlaceholder} />
+            <Pressable
+              style={styles.card}
+              onPress={() =>
+                navigation.navigate("CafeDetails", {
+                  locationId: item.id,
+                })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`View ${item.name} café details`}
+            >
+              <CafeDrinkImage
+                uri={item.imageUrl}
+                style={styles.imagePlaceholder}
+                label={`${item.name} café photo`}
+              />
 
-              <Text style={styles.name}>{item.name}</Text>
-            </View>
+              <Text style={styles.name}>
+                {item.name}
+              </Text>
+            </Pressable>
           )}
-          keyExtractor={(item) => `store-${item.id}`}
+          keyExtractor={(item) => `cafe-${item.id}`}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.carouselContainer}
         />
       </ScrollView>
 
-      <FilterModal
-        visible={filterVisible}
-        onClose={() => setFilterVisible(false)}
-        onApply={(newFilters) => {
-          setSelectedFilters(newFilters);
-          setFilterVisible(false);
-        }}
-      />
+      {filterVisible && (
+        <FilterModal
+          visible={filterVisible}
+          initialFilters={selectedFilters}
+          onClose={() => setFilterVisible(false)}
+          onApply={(newFilters) => {
+            setSelectedFilters(newFilters);
+            setFilterVisible(false);
+          }}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -161,19 +310,16 @@ const makeStyles = (theme: Theme) =>
       backgroundColor: theme.background,
       paddingHorizontal: 1,
     },
-
     welcomeRow: {
       flexDirection: "row",
       alignItems: "center",
       paddingHorizontal: 15,
       marginBottom: 10,
     },
-
     tinyLogo: {
       width: 70,
       height: 70,
     },
-
     welcomeTitle: {
       fontSize: 22,
       fontWeight: "bold",
@@ -183,13 +329,11 @@ const makeStyles = (theme: Theme) =>
       color: theme.text,
       alignSelf: "center",
     },
-
     searchRow: {
       marginTop: 8,
       marginHorizontal: 12,
       marginBottom: 15,
     },
-
     searchBox: {
       flexDirection: "row",
       alignItems: "center",
@@ -199,7 +343,6 @@ const makeStyles = (theme: Theme) =>
       borderRadius: 23,
       backgroundColor: theme.band,
     },
-
     searchButton: {
       width: 38,
       height: 38,
@@ -207,21 +350,18 @@ const makeStyles = (theme: Theme) =>
       alignItems: "center",
       justifyContent: "center",
     },
-
     input: {
       flex: 1,
       fontSize: 15,
       color: theme.text,
       marginHorizontal: 4,
     },
-
     filterButton: {
       width: 38,
       height: 38,
       alignItems: "center",
       justifyContent: "center",
     },
-
     badge: {
       position: "absolute",
       top: 2,
@@ -234,13 +374,11 @@ const makeStyles = (theme: Theme) =>
       alignItems: "center",
       justifyContent: "center",
     },
-
     badgeText: {
       color: theme.buttonText,
       fontSize: 10,
       fontWeight: "700",
     },
-
     popDrinksTitle: {
       fontSize: 18,
       fontWeight: "bold",
@@ -249,7 +387,6 @@ const makeStyles = (theme: Theme) =>
       marginTop: 15,
       color: theme.text,
     },
-
     popStoresTitle: {
       fontSize: 18,
       fontWeight: "bold",
@@ -258,7 +395,6 @@ const makeStyles = (theme: Theme) =>
       marginTop: 15,
       color: theme.text,
     },
-
     card: {
       backgroundColor: theme.background,
       padding: 12,
@@ -267,7 +403,6 @@ const makeStyles = (theme: Theme) =>
       width: 150,
       alignSelf: "flex-start",
     },
-
     imagePlaceholder: {
       width: "100%",
       height: 100,
@@ -275,19 +410,24 @@ const makeStyles = (theme: Theme) =>
       borderRadius: 6,
       marginBottom: 8,
     },
-
     name: {
       fontSize: 16,
       fontWeight: "bold",
       color: theme.text,
     },
-
     place: {
       fontSize: 14,
       color: theme.subtext,
       marginBottom: 4,
     },
-
+    reason: {
+      fontSize: 12,
+      color: theme.subtext,
+      marginTop: 4,
+    },
+    messageContainer: {
+      paddingHorizontal: 15,
+    },
     carouselContainer: {
       paddingRight: 15,
       paddingBottom: 15,
