@@ -639,13 +639,21 @@ public class CsvDrinkImportService {
             result.known = true;
             return result;
         }
-        result.known = true;
+        // Reject the entire field if it contains anything other than published
+        // allergen labels. An ingredient list is not an allergen declaration.
+        List<String> labels = new ArrayList<>();
         for (String part : cleaned.split(";")) {
             String name = cleanString(part);
-            if (name == null) {
-                continue;
+            List<String> canonical = com.simplysip.util.AllergenNames.labels(name);
+            if (canonical.isEmpty()) {
+                result.known = false;
+                return result;
             }
-            name = name.toLowerCase(Locale.ROOT);
+            labels.addAll(canonical);
+        }
+        if (labels.isEmpty()) return result;
+        result.known = true;
+        for (String name : labels) {
             Allergen allergen = cache.get(name);
             if (allergen == null) {
                 String finalName = name;

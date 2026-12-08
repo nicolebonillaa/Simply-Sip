@@ -9,12 +9,12 @@ import com.simplysip.model.Drink;
 import com.simplysip.model.DrinkSize;
 import com.simplysip.model.Location;
 import com.simplysip.model.NutritionFacts;
-import com.simplysip.repository.AllergenRepository;
 import com.simplysip.repository.DrinkRepository;
 import com.simplysip.repository.DrinkSizeRepository;
 import com.simplysip.repository.LocationRepository;
 import com.simplysip.repository.NutritionFactsRepository;
 import com.simplysip.util.DistanceUtils;
+import com.simplysip.util.AllergenNames;
 import com.simplysip.dto.RatingSummaryResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +24,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -36,7 +38,6 @@ public class DrinkService {
     private final LocationRepository locationRepository;
     private final NutritionFactsRepository nutritionFactsRepository;
     private final DrinkSizeRepository drinkSizeRepository;
-    private final AllergenRepository allergenRepository;
     private final ReviewService reviewService;
     private final RatingSummaryBatchService batchSummaries;
 
@@ -45,14 +46,12 @@ public class DrinkService {
             LocationRepository locationRepository,
             NutritionFactsRepository nutritionFactsRepository,
             DrinkSizeRepository drinkSizeRepository,
-            AllergenRepository allergenRepository,
             ReviewService reviewService,
             RatingSummaryBatchService batchSummaries) {
         this.drinkRepository = drinkRepository;
         this.locationRepository = locationRepository;
         this.nutritionFactsRepository = nutritionFactsRepository;
         this.drinkSizeRepository = drinkSizeRepository;
-        this.allergenRepository = allergenRepository;
         this.reviewService = reviewService;
         this.batchSummaries = batchSummaries;
     }
@@ -236,21 +235,18 @@ public class DrinkService {
         }
 
         List<String> names = parseCsvLower(excludeAllergens);
-        if (!names.isEmpty()) {
-            List<String> unknown = new ArrayList<>();
-            for (String name : names) {
-                if (allergenRepository.findByNameIgnoreCase(name).isEmpty()) {
-                    unknown.add(name);
-                }
-            }
-            if (!unknown.isEmpty()) {
-                throw new IllegalArgumentException("Unknown allergen: " + String.join(", ", unknown));
-            }
+        List<String> unknown = names.stream()
+                .filter(name -> AllergenNames.canonical(name) == null)
+                .toList();
+        if (!unknown.isEmpty()) {
+            throw new IllegalArgumentException("Unknown allergen: " + String.join(", ", unknown));
         }
 
         boolean includeUnknown = Boolean.TRUE.equals(includeUnknownAllergens);
-
-        return drinkRepository.search(
+        // The database may still contain old labels (or accidental ingredient
+        // entries). Check every label on each drink before matching avoidance.
+        Set<String> avoided = names.stream().map(AllergenNames::canonical).collect(Collectors.toSet());
+        List<Drink> matches = drinkRepository.search(
                 blankToNull(category),
                 locationId,
                 blankToNull(q),
@@ -259,9 +255,13 @@ public class DrinkService {
                 maxCaffeine,
                 minPrice,
                 maxPrice,
-                !names.isEmpty(),
-                names.isEmpty() ? List.of("__none__") : names,
-                includeUnknown);
+                false,
+                List.of("__none__"),
+                false);
+        if (avoided.isEmpty()) return matches;
+        return matches.stream()
+                .filter(drink -> AllergenNames.matchesAvoidance(drink, avoided, includeUnknown))
+                .toList();
     }
 
     public static void validateDistanceParams(Double lat, Double lng, Double maxDistance) {

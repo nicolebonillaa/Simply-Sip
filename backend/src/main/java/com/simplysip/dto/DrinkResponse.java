@@ -1,9 +1,9 @@
 package com.simplysip.dto;
 
-import com.simplysip.model.Allergen;
 import com.simplysip.model.Drink;
 import com.simplysip.model.DrinkSize;
 import com.simplysip.model.NutritionFacts;
+import com.simplysip.util.AllergenNames;
 import lombok.Getter;
 
 import java.math.BigDecimal;
@@ -39,10 +39,8 @@ public class DrinkResponse {
         this.description = drink.getDescription();
         this.sourceUrl = drink.getSourceUrl();
         this.imageUrl = drink.getImageUrl();
-        this.allergensKnown = drink.isAllergensKnown();
-        this.allergens = drink.getAllergens() == null
-                ? List.of()
-                : drink.getAllergens().stream().map(Allergen::getName).sorted().toList();
+        this.allergensKnown = AllergenNames.knownLabels(drink);
+        this.allergens = AllergenNames.displayLabels(drink);
         this.tags = drink.getTags() == null 
                 ? List.of() 
                 : drink.getTags().stream().sorted().toList();

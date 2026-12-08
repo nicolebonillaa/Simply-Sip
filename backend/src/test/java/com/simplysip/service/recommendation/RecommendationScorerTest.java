@@ -78,6 +78,10 @@ class RecommendationScorerTest {
         Drink safe = drink("Black Tea", "Tea", true, Set.of(), 100, 5, 30);
 
         assertFalse(PersonalizedRecommendationService.passesRestrictions(withSoy, profile));
+        assertFalse(PersonalizedRecommendationService.passesRestrictions(
+                drink("Legacy soy", "Tea", true, Set.of(allergen("soybeans")), 200, 20, 40), profile));
+        assertFalse(PersonalizedRecommendationService.passesRestrictions(
+                drink("Bad import", "Tea", true, Set.of(allergen("sugar")), 200, 20, 40), profile));
         assertFalse(PersonalizedRecommendationService.passesRestrictions(unknown, profile));
         assertTrue(PersonalizedRecommendationService.passesRestrictions(safe, profile));
     }

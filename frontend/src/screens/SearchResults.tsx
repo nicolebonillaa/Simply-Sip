@@ -15,6 +15,7 @@ import {
   useRoute,
 } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
+import * as Location from "expo-location";
 
 import MapPreview from "../components/MapPreview";
 import CafeDrinkImage from "../components/CafeDrinkImage";
@@ -32,8 +33,10 @@ import {
   applyFilters,
   countActiveFilters,
   describeFilters,
+  selectDisplaySize,
   supportedFilters,
   toDrinkParams,
+  type LatLng,
 } from "../utils/filters";
 
 export default function SearchResults() {
@@ -77,6 +80,31 @@ function SearchResultsContent({
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
   const [filterVisible, setFilterVisible] = useState(false);
+  const [deviceCoords, setDeviceCoords] = useState<LatLng | null>(null);
+  const [findingLocation, setFindingLocation] = useState(false);
+  const origin = deviceCoords ?? CSUN;
+  const originName = deviceCoords ? "your location" : "CSUN";
+
+  const useMyLocation = async () => {
+    if (deviceCoords) {
+      setDeviceCoords(null);
+      return;
+    }
+    setFindingLocation(true);
+    try {
+      const permission = await Location.requestForegroundPermissionsAsync();
+      if (permission.status !== "granted") {
+        Alert.alert("Location unavailable", "Search is still centered on CSUN. You can allow location in your device settings.");
+        return;
+      }
+      const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      setDeviceCoords({ latitude: position.coords.latitude, longitude: position.coords.longitude });
+    } catch {
+      Alert.alert("Location unavailable", "Could not get your position. Search is still centered on CSUN.");
+    } finally {
+      setFindingLocation(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -88,7 +116,7 @@ function SearchResultsContent({
 
       try {
         const items = await getDrinks(
-          toDrinkParams(request.query, request.filters),
+          toDrinkParams(request.query, request.filters, origin),
         );
 
         if (active) setDrinks(items);
@@ -108,7 +136,7 @@ function SearchResultsContent({
     return () => {
       active = false;
     };
-  }, [request, retry]);
+  }, [request, retry, deviceCoords]);
 
   useEffect(() => {
     const next = query.trim();
@@ -122,8 +150,8 @@ function SearchResultsContent({
   }, [query, request.query]);
 
   const results = useMemo(
-  () => applyFilters(drinks, request.filters, CSUN),
-  [drinks, request.filters],
+  () => applyFilters(drinks, request.filters, origin),
+  [drinks, request.filters, deviceCoords],
 );
 
   const mapSpots = useMemo(() => {
@@ -240,9 +268,20 @@ function SearchResultsContent({
               styles.chipTextActive,
             ]}
           >
-            Within 2 miles of CSUN
+            Within {request.filters.maxDistance ?? 2} miles of {originName}
           </Text>
         </View>
+        <Pressable
+          style={styles.chip}
+          onPress={() => { void useMyLocation(); }}
+          disabled={findingLocation}
+          accessibilityRole="button"
+          accessibilityLabel={deviceCoords ? "Search near CSUN" : "Search near my location"}
+        >
+          <Text style={styles.chipText}>
+            {findingLocation ? "Finding location…" : deviceCoords ? "Use CSUN" : "Use my location"}
+          </Text>
+        </Pressable>
       </View>
 
       {appliedTags.length > 0 && (
@@ -268,7 +307,7 @@ function SearchResultsContent({
 
       <View style={styles.headingRow}>
         <Text style={styles.heading}>
-          Drinks near CSUN
+          Drinks near {originName}
         </Text>
 
         {!loading && !error && (
@@ -336,6 +375,11 @@ function SearchResultsContent({
                 <Text style={styles.stateMessage}>
                   Try a different search or remove a filter.
                 </Text>
+                {(request.filters.maxCalories !== null || request.filters.maxSugar !== null || request.filters.allergens.length > 0) && (
+                  <Text style={styles.stateMessage}>
+                    Drinks without published nutrition or allergen information may be excluded by your filters.
+                  </Text>
+                )}
               </>
             )}
           </View>
@@ -344,27 +388,12 @@ function SearchResultsContent({
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => {
           const isSaved = favoriteDrinks.some(favorite => favorite.drink?.id === item.id);
-          const displayedSize =
-            item.sizes.find(
-              (size) =>
-                (request.filters.maxCalories === null ||
-                  (size.nutritionFacts?.calories != null &&
-                    size.nutritionFacts.calories <= request.filters.maxCalories)) &&
-                (request.filters.maxSugar === null ||
-                  (size.nutritionFacts?.sugar != null &&
-                    size.nutritionFacts.sugar <= request.filters.maxSugar)) &&
-                (request.filters.minPrice === null ||
-                  (size.price != null &&
-                    size.price >= request.filters.minPrice)) &&
-                (request.filters.maxPrice === null ||
-                  (size.price != null &&
-                    size.price <= request.filters.maxPrice)),
-            ) ?? item.sizes[0];
+          const displayedSize = selectDisplaySize(item, request.filters);
 
           const nutrition = displayedSize?.nutritionFacts;
 
           const distance = item.location
-            ? distanceInMiles(CSUN, item.location)
+            ? distanceInMiles(origin, item.location)
             : null;
 
           const nutritionText = [
@@ -426,12 +455,16 @@ function SearchResultsContent({
                   {[
                     item.category,
                     distance !== null
-                      ? `${distance.toFixed(2)} mi from CSUN`
+                      ? `${distance.toFixed(2)} mi from ${originName}`
                       : null,
                   ].filter(Boolean).join(" · ")}
                 </Text>
                 <Text style={styles.meta}>
-                  {[displayedSize?.sizeName, nutritionText].filter(Boolean).join(" · ") || "Nutrition information unavailable"}
+                  {[
+                    displayedSize?.sizeName,
+                    displayedSize?.price != null ? `$${displayedSize.price.toFixed(2)}` : null,
+                    nutritionText,
+                  ].filter(Boolean).join(" · ") || "Size and nutrition information unavailable"}
                 </Text>
               </Pressable>
             </View>
@@ -444,6 +477,7 @@ function SearchResultsContent({
           <FilterModal
             visible={filterVisible}
             initialFilters={filters}
+            distanceOriginName={originName}
             onClose={() => setFilterVisible(false)}
             onApply={(selectedFilters) => {
               const nextFilters =
@@ -526,6 +560,7 @@ const makeStyles = (t: Theme) =>
     },
     chipRow: {
       flexDirection: "row",
+      flexWrap: "wrap",
       gap: 8,
       marginTop: 12,
     },
