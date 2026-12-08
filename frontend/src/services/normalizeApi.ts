@@ -47,6 +47,7 @@ export interface ApiDrink {
   allergens: string[];
   tags?: string[];
   milkTypes?: string[];
+  syrupTypes?: string[];
   location: ApiLocation | null;
   sizes: ApiDrinkSize[];
   createdAt: string;
@@ -127,6 +128,7 @@ export function normalizeDrink(drink: ApiDrink): Drink {
     tags: drink.tags?.length ? drink.tags.join(",") : null,
     price: defaultSize?.price ?? null,
     milkTypes: drink.milkTypes ?? [],
+    syrupTypes: drink.syrupTypes ?? [],
     allergensKnown: drink.allergensKnown,
     allergens: drink.allergens ?? [],
     location: drink.location ? normalizeLocation(drink.location) : null,

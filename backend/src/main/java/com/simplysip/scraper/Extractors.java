@@ -1,4 +1,4 @@
-package simplysip;
+package com.simplysip.scraper;
 import org.jsoup.nodes.Element;
 import java.util.*;
 import java.util.regex.Matcher;
@@ -24,7 +24,7 @@ public final class Extractors {
     record Nutrient(String label, String regex, String unit, String column) {}
     static final List<Nutrient> NUTRIENTS = List.of(
             new Nutrient("Calories", "Calories|Kcal", "", "calories"),
-            new Nutrient("Total Fat", "Total Fat|(?<!saturated )(?<!trans )Fat", "g", "total_fat_g"),
+            new Nutrient("Total Fat", "Total Fat", "g", "total_fat_g"),
             new Nutrient("Cholesterol", "Cholesterol", "mg", "cholesterol_mg"),
             new Nutrient("Sodium", "Sodium", "mg", "sodium_mg"),
             new Nutrient("Total Carbohydrate", "Total Carbohydrates?|Carbohydrates?|Carbs", "g", "carbs_g"),
@@ -48,16 +48,23 @@ public final class Extractors {
         String text = scope.text();
         if (d.description.isEmpty()) d.description = description(scope, text);
         allergens(scope, d);
-        fillSizes(text, d);
+        MilkOptions.extract(scope, d);
+        SyrupOptions.extract(scope, d);
+        fillSizes(MilkOptions.textWithoutMilkGroups(SyrupOptions.withoutSyrupGroups(scope)), d);
     }
 
 
     /** Used after visiting a drink's own page: adds new info without losing prices found on the menu page. */
     static void mergeDetail(Element body, Drink d) {
+        String pageText = body.text().toLowerCase(Locale.ROOT);
+        if (pageText.contains("select all images with") || pageText.contains("select all squares with")
+                || (pageText.contains("recaptcha") && pageText.contains("verify"))) return;
         Drink t = new Drink();
         parse(body, t);
         if (d.description.isEmpty()) d.description = t.description;
         for (String a : t.allergens) if (!d.allergens.contains(a)) d.allergens.add(a);
+        for (String milk : t.milkTypes) if (!d.milkTypes.contains(milk)) d.milkTypes.add(milk);
+        for (String syrup : t.syrupTypes) if (!d.syrupTypes.contains(syrup)) d.syrupTypes.add(syrup);
         if (t.sizes.isEmpty()) return;
         Map<String, String> oldPrice = new HashMap<>();
         for (Drink.Size s : d.sizes) if (!s.price().isEmpty()) oldPrice.put(norm(s.label()), s.price());

@@ -82,6 +82,11 @@ public class Drink {
     @Column(name = "milk_type", nullable = false)
     private Set<String> milkTypes = new LinkedHashSet<>();
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "drink_syrup_types", joinColumns = @JoinColumn(name = "drink_id"))
+    @Column(name = "syrup_type", nullable = false)
+    private Set<String> syrupTypes = new LinkedHashSet<>();
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

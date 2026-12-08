@@ -1,4 +1,4 @@
-package simplysip;
+package com.simplysip.scraper;
 
 
 import java.util.*;
@@ -41,7 +41,8 @@ public final class DrinkFilter {
             "cider", "drink", "drinks", "beverage", "beverages", "punch", "cooler", "coolers", "float",
             "freeze", "blended", "frosty", "yerba mate", "beer",
             // added for coffee-shop menus (signature drinks often end in one of these)
-            "flat white", "breve", "chiller", "chillers", "milk", "coke", "fizz", "shaken", "dirty soda");
+            "flat white", "breve", "chiller", "chillers", "milk", "coke", "fizz", "shaken", "dirty soda",
+            "einspanner");
 
 
     /** Words that mean "this is food / not a drink". */
@@ -583,7 +584,7 @@ public final class DrinkFilter {
 
     /** Category names that mean "a mixed list", like FEATURED ITEMS. Duplicates in these get filed under the real category. */
     static final List<String> GENERIC_CATEGORY_WORDS = List.of(
-            "featured", "new", "popular", "favorites", "favourites", "top", "specials", "special", "seasonal",
+            "featured", "most ordered", "new", "popular", "favorites", "favourites", "top", "specials", "special", "seasonal",
             "limited", "recommended", "trending", "best sellers", "bestsellers", "menu", "all", "items", "latest drops",
             "holiday faves",
             "refreshing sips",
@@ -681,8 +682,35 @@ public final class DrinkFilter {
 
     /** True if this looks like a non-alcoholic drink. */
     static boolean keep(Drink d) {
+        // A brewed cup at a café is a drink even when its name is also used for coffee beans.
+        if (d.category.equalsIgnoreCase("Drip Coffee") && d.name.equalsIgnoreCase("Single Origin"))
+            return !isAlcoholic(d);
+        // A topping sold separately is not a prepared drink, even if its name mentions boba or coffee.
+        if (d.name.toLowerCase(Locale.ROOT).contains("on the side")) return false;
+        // This Toast menu explicitly lists these dessert-named beverages in its Drinks section.
+        if (d.url != null && d.url.startsWith("https://bouncebobalounge.toast.site/menu/")
+                && d.category.equalsIgnoreCase("Drinks")
+                && (d.name.equalsIgnoreCase("Mango Sticky Rice")
+                    || d.name.equalsIgnoreCase("Frozen Flan"))) return !isAlcoholic(d);
+        // Qwench's own menu identifies the items under Blends and Juices as drinks.
+        // Names such as "Matcha Greens" and "Cucumber Chill" otherwise resemble food.
+        if (d.url != null
+                && d.url.matches("(?i)^https?://(?:www\\.)?qwenchjuice\\.com/menu/[^?#]+/?$")
+                && (d.category.equalsIgnoreCase("Blends")
+                    || d.category.equalsIgnoreCase("Juices"))) {
+            return !isAlcoholic(d);
+        }
         Kind category = categoryKind(d.category);
         Kind item = itemKind(d.name);
+        // A Frosty Milk with pudding is still a prepared drink. Keep this narrow:
+        // a standalone milk pudding dessert must not pass this rule.
+        if (category == Kind.DRINK && item == Kind.FOOD
+                && d.category.equalsIgnoreCase("Frosty Milk")
+                && d.name.matches("(?i)^#?\\d*\\s*frosty milk\\b.*")) item = Kind.DRINK;
+        // On drink menus, "with pudding" describes a topping, not a pudding dessert.
+        if (category == Kind.DRINK && item == Kind.FOOD
+                && d.name.matches("(?i).*\\b(?:w/\\s*|with\\s+)pudding\\b.*")
+                && DRINK_RE.matcher(d.name).find()) item = Kind.DRINK;
         boolean drink = switch (category) {
             case DRINK -> item != Kind.FOOD;
             case FOOD -> item == Kind.DRINK;

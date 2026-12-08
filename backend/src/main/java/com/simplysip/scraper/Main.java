@@ -1,4 +1,6 @@
-package simplysip;
+package com.simplysip.scraper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jsoup.HttpStatusException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -35,6 +37,12 @@ public class Main {
 
     /** visit each drink's own page (if it has one) to collect sizes, nutrition and allergens. */
     static final boolean FOLLOW_DRINK_LINKS = true;
+    static final boolean FOLLOW_BROWSER_DRINK_LINKS = Boolean.parseBoolean(
+            System.getenv().getOrDefault("SCRAPER_BROWSER_DETAILS", "false"));
+
+
+    static final boolean MILK_DETAILS = Boolean.parseBoolean(
+            System.getenv().getOrDefault("SCRAPER_MILK_DETAILS", "false"));
 
 
     /** stop if the site's robots.txt asks bots to stay away from the menu path. */
@@ -93,10 +101,21 @@ public class Main {
         try {
             r = collect(url);
         } catch (HttpStatusException e) {
-            System.out.println("\nCOULD NOT LOAD THE PAGE: the site answered with HTTP " + e.getStatusCode() + ".");
-            if (e.getStatusCode() == 403 || e.getStatusCode() == 429)
-                System.out.println("The site is blocking automated visitors (or you're going too fast). Try again later or use a different source.");
-            return;
+            if (e.getStatusCode() == 403 && BROWSER_MODE == BrowserMode.AUTO && !usingBrowser) {
+                System.out.println("\nThe page returned HTTP 403 to the plain request. Trying once in Playwright...");
+                usingBrowser = true;
+                try {
+                    r = collect(url);
+                } catch (IOException browserError) {
+                    System.out.println("COULD NOT READ THE MENU IN A BROWSER: " + browserError.getMessage());
+                    return;
+                }
+            } else {
+                System.out.println("\nCOULD NOT LOAD THE PAGE: the site answered with HTTP " + e.getStatusCode() + ".");
+                if (e.getStatusCode() == 403 || e.getStatusCode() == 429)
+                    System.out.println("The site is blocking automated visitors (or you're going too fast). Try again later or use a different source.");
+                return;
+            }
         } catch (IOException e) {
             System.out.println("\nCOULD NOT LOAD THE PAGE: " + e.getMessage()
                     + "\nCheck the URL and your internet connection" + (usingBrowser ? " (and that Playwright's browser installed, see README)." : "."));
@@ -118,6 +137,10 @@ public class Main {
                 System.out.println("Playwright needs an internet connection the first time (to download Chromium). See the README.");
                 return;
             }
+        }
+        if (usingBrowser && isAccessChallenge(r.doc())) {
+            System.out.println("The browser was also shown an access check or CAPTCHA. No CSV was saved; use another source.");
+            return;
         }
         Document doc = r.doc();
         Map<String, Drink> found = r.found();
@@ -166,7 +189,7 @@ public class Main {
         // ---- trim for testing, then look up each drink's details ----
         List<Drink> drinks = new ArrayList<>(found.values());
         if (drinks.size() > limit) drinks = new ArrayList<>(drinks.subList(0, limit));
-        if (FOLLOW_DRINK_LINKS) {
+        if (FOLLOW_DRINK_LINKS && (!usingBrowser || FOLLOW_BROWSER_DRINK_LINKS)) {
             String host = URI.create(url).getHost();
             int n = 0;
             for (Drink d : drinks) {
@@ -176,6 +199,30 @@ public class Main {
                 try { Extractors.mergeDetail(fetch(d.url).body(), d); }
                 catch (IOException e) { System.out.println("  skipped: " + e.getMessage()); }
                 Thread.sleep(DELAY_MS);
+            }
+        } else if (usingBrowser && FOLLOW_DRINK_LINKS) {
+            System.out.println("Skipping individual drink pages in browser mode; using menu listing data.");
+        }
+
+
+        if (MILK_DETAILS) {
+            String menuHost = URI.create(url).getHost();
+            if ("order.itsbobatime.com".equalsIgnoreCase(menuHost)) {
+                try (BrowserLoader details = new BrowserLoader()) {
+                    int count = details.enrichCatalogDetails(url, drinks);
+                    System.out.println("Read size and milk details for " + count + " catalog drinks.");
+                } catch (IOException e) {
+                    System.out.println("Could not read catalog drink options: " + e.getMessage());
+                }
+            } else if ("pos.chowbus.com".equalsIgnoreCase(menuHost)) {
+                try (BrowserLoader details = new BrowserLoader()) {
+                    int count = details.enrichChowbusMilk(url, drinks);
+                    System.out.println("Read milk choices for " + count + " Chowbus drinks.");
+                } catch (IOException e) {
+                    System.out.println("Could not read Chowbus drink options: " + e.getMessage());
+                }
+            } else {
+                System.out.println("Milk detail clicks currently support Chowbus only; other menus need their own detail-panel handling.");
             }
         }
 
@@ -197,6 +244,14 @@ public class Main {
 
     /** What one scrape pass produced. */
     record Collected(Document doc, Map<String, Drink> found, List<Drink> skipped, String strategy) {}
+
+    static boolean isAccessChallenge(Document doc) {
+        String title = doc.title().toLowerCase(Locale.ROOT);
+        String text = doc.body().text().toLowerCase(Locale.ROOT);
+        return title.contains("access denied") || title.contains("just a moment")
+                || text.contains("verify you are human") || text.contains("select all images with")
+                || text.contains("select all squares with") || text.contains("error code: 1020");
+    }
 
 
     /** Downloads the menu page, finds category pages and drinks, and splits them into kept drinks and skipped items. */
@@ -236,6 +291,12 @@ public class Main {
         }
 
 
+        // A featured list repeats products that also have a real menu category.
+        // Remove only exact name/description/price duplicates; separate variants remain.
+        removeFeaturedDuplicates(found);
+        attachImagesByAltText(doc, found);
+        attachDoorDashMenuImages(doc, found);
+
         // keep only drinks: drop food and alcohol using the word lists in DrinkFilter.java
         List<Drink> skipped = new ArrayList<>();
         found.values().removeIf(d -> { if (DrinkFilter.keep(d)) return false; skipped.add(d); return true; });
@@ -243,12 +304,95 @@ public class Main {
     }
 
 
-    /** Adds a drink unless we already have it and file it under its real category. */
+    /** Keep same-named products from distinct URLs or categories separate. */
     static void add(Map<String, Drink> found, Drink d) {
-        String key = d.name.toLowerCase(Locale.ROOT);
+        String key = d.identityKey();
         Drink old = found.get(key);
         if (old == null) found.put(key, d);
-        else if (DrinkFilter.isGenericCategory(old.category) && !DrinkFilter.isGenericCategory(d.category)) old.category = d.category;
+        else {
+            if (DrinkFilter.isGenericCategory(old.category) && !DrinkFilter.isGenericCategory(d.category)) old.category = d.category;
+            for (String milk : d.milkTypes) if (!old.milkTypes.contains(milk)) old.milkTypes.add(milk);
+            for (String syrup : d.syrupTypes) if (!old.syrupTypes.contains(syrup)) old.syrupTypes.add(syrup);
+        }
+    }
+
+    static void removeFeaturedDuplicates(Map<String, Drink> found) {
+        List<Drink> specific = found.values().stream()
+                .filter(d -> !DrinkFilter.isGenericCategory(d.category)).toList();
+        found.values().removeIf(d -> DrinkFilter.isGenericCategory(d.category)
+                && specific.stream().anyMatch(other ->
+                        other.name.equalsIgnoreCase(d.name)
+                        && other.description.trim().equalsIgnoreCase(d.description.trim())
+                        && other.sizes.equals(d.sizes)));
+    }
+
+    /** Attach only an unambiguous product photo from rendered menu images. */
+    static void attachImagesByAltText(Document doc, Map<String, Drink> found) {
+        Map<String, Set<String>> images = new HashMap<>();
+        for (org.jsoup.nodes.Element img : doc.select("img[alt][src]")) {
+            String name = img.attr("alt").trim().toLowerCase(Locale.ROOT);
+            String url = img.absUrl("src");
+            if (name.isEmpty() || !(url.startsWith("https://") || url.startsWith("http://"))) continue;
+            images.computeIfAbsent(name, ignored -> new HashSet<>()).add(url);
+        }
+        Map<String, Long> productCounts = new HashMap<>();
+        for (Drink drink : found.values())
+            productCounts.merge(drink.name.trim().toLowerCase(Locale.ROOT), 1L, Long::sum);
+        for (Drink drink : found.values()) {
+            String name = drink.name.trim().toLowerCase(Locale.ROOT);
+            Set<String> urls = images.getOrDefault(name, Set.of());
+            if (drink.imageUrl.isBlank() && productCounts.getOrDefault(name, 0L) == 1 && urls.size() == 1)
+                drink.imageUrl = urls.iterator().next();
+        }
+    }
+
+    /** DoorDash's rendered cards show only a few photos; the page's menu state has more. */
+    static void attachDoorDashMenuImages(Document doc, Map<String, Drink> found) {
+        String host;
+        try { host = URI.create(doc.baseUri()).getHost(); }
+        catch (IllegalArgumentException e) { return; }
+        if (host == null || !(host.equals("doordash.com") || host.endsWith(".doordash.com"))) return;
+
+        Map<String, Set<String>> images = new HashMap<>();
+        ObjectMapper mapper = new ObjectMapper();
+        for (org.jsoup.nodes.Element script : doc.select("script")) {
+            String data = script.data().trim();
+            if (!data.startsWith("self.__next_f.push(") || !data.contains("MenuPageItem")) continue;
+            try {
+                int end = data.lastIndexOf(')');
+                if (end < 0) continue;
+                JsonNode flight = mapper.readTree(data.substring("self.__next_f.push(".length(), end));
+                if (!flight.isArray() || flight.size() < 2 || !flight.get(1).isTextual()) continue;
+                String value = flight.get(1).asText();
+                int separator = value.indexOf(':');
+                if (separator < 0) continue;
+                collectDoorDashMenuImages(mapper.readTree(value.substring(separator + 1)), images);
+            } catch (IOException ignored) { /* another page chunk, not a menu payload */ }
+        }
+
+        Map<String, Long> counts = new HashMap<>();
+        for (Drink drink : found.values())
+            counts.merge(drink.name.trim().toLowerCase(Locale.ROOT), 1L, Long::sum);
+        for (Drink drink : found.values()) {
+            String name = drink.name.trim().toLowerCase(Locale.ROOT);
+            Set<String> urls = images.getOrDefault(name, Set.of());
+            if (drink.imageUrl.isBlank() && counts.getOrDefault(name, 0L) == 1 && urls.size() == 1)
+                drink.imageUrl = urls.iterator().next();
+        }
+    }
+
+    private static void collectDoorDashMenuImages(JsonNode node, Map<String, Set<String>> images) {
+        if (node.isArray()) {
+            for (JsonNode child : node) collectDoorDashMenuImages(child, images);
+        } else if (node.isObject()) {
+            if ("MenuPageItem".equals(node.path("__typename").asText())) {
+                String name = node.path("name").asText("").trim().toLowerCase(Locale.ROOT);
+                String url = node.path("imageUrl").asText("").trim();
+                if (!name.isEmpty() && (url.startsWith("https://") || url.startsWith("http://")))
+                    images.computeIfAbsent(name, ignored -> new HashSet<>()).add(url);
+            }
+            node.elements().forEachRemaining(child -> collectDoorDashMenuImages(child, images));
+        }
     }
 
 
@@ -271,7 +415,7 @@ public class Main {
     static void print(Drink d) {
         System.out.println("\n" + d.name);
         if (!d.description.isEmpty()) System.out.println("  Description: " + d.description);
-        System.out.println("  Allergens:   " + (d.allergens.isEmpty() ? "none listed" : String.join(", ", d.allergens)));
+        System.out.println("  Allergens:   " + (d.allergens.isEmpty() ? "information not provided" : String.join(", ", d.allergens)));
         System.out.println("  Sizes:");
         if (d.sizes.isEmpty()) System.out.println("    not found on the menu");
         for (Drink.Size s : d.sizes) {
@@ -328,16 +472,17 @@ public class Main {
 
     static void writeCsv(String cafe, List<Drink> drinks, Path file) throws IOException {
         Files.createDirectories(file.getParent());
-        StringBuilder sb = new StringBuilder("cafe,category,drink,size,ounces,price_usd, image_url");
+        StringBuilder sb = new StringBuilder("cafe,category,drink,size,ounces,price_usd,image_url");
         for (Extractors.Nutrient n : Extractors.NUTRIENTS) sb.append(',').append(n.column());
-        sb.append(",allergens,description,url\n");
+        sb.append(",allergens,description,url,milk_types,syrup_types\n");
         for (Drink d : drinks) {
             List<Drink.Size> sizes = d.sizes.isEmpty()
                     ? List.of(new Drink.Size("", "", "", new LinkedHashMap<>())) : d.sizes;
             for (Drink.Size s : sizes) {
                 List<String> f = new ArrayList<>(List.of(cafe, d.category, d.name, s.label(), s.ounces(), s.price(), d.imageUrl));
                 for (Extractors.Nutrient n : Extractors.NUTRIENTS) f.add(s.nutrition().getOrDefault(n.label(), ""));
-                f.addAll(List.of(String.join("; ", d.allergens), d.description, d.url));
+                f.addAll(List.of(String.join("; ", d.allergens), d.description, d.url,
+                        String.join("; ", d.milkTypes), String.join("; ", d.syrupTypes)));
                 for (int i = 0; i < f.size(); i++)
                     sb.append(i > 0 ? "," : "").append('"').append(f.get(i).replace("\"", "\"\"")).append('"');
                 sb.append('\n');

@@ -1,4 +1,4 @@
-package simplysip;
+package com.simplysip.scraper;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import java.io.IOException;
@@ -19,6 +19,7 @@ import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.TimeoutError;
 import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitUntilState;
 
 
@@ -44,11 +45,13 @@ public final class BrowserLoader implements AutoCloseable {
 
 
     /** save the rendered HTML and any JSON the page downloaded into the output/ folder, to see what the browser saw. */
-    static final boolean SAVE_DEBUG_FILES = true;
+    static final boolean SAVE_DEBUG_FILES = Boolean.parseBoolean(
+            System.getenv().getOrDefault("SCRAPER_SAVE_DEBUG", "false"));
 
 
     /** click through tabs, categories, "load more" buttons and expanders instead of only scrolling. */
-    static final boolean CLICK_THROUGH = true;
+    static final boolean CLICK_THROUGH = !"false".equalsIgnoreCase(
+            System.getenv().getOrDefault("SCRAPER_CLICK_THROUGH", "true"));
 
 
     /** safety cap on clicks per page so a huge site can't keep the scraper busy forever. */
@@ -113,13 +116,19 @@ public final class BrowserLoader implements AutoCloseable {
             Page page = context.newPage();
             System.out.println("  [browser] loading " + url);
             try {
-                page.navigate(url, new Page.NavigateOptions()
+                System.out.println("  [browser] waiting for page navigation...");
+                var response = page.navigate(url, new Page.NavigateOptions()
                         .setTimeout(PAGE_TIMEOUT_MS).setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+                System.out.println("  [milk] HTTP " + (response == null ? "unknown" : response.status())
+                        + "; URL " + page.url() + "; title: " + page.title());
+                System.out.println("  [browser] page loaded; waiting for network activity...");
                 try {                                                             // wait until the network goes quiet...
                     page.waitForLoadState(LoadState.NETWORKIDLE, new Page.WaitForLoadStateOptions().setTimeout(15_000));
                 } catch (TimeoutError ignored) { /* ...but some sites never go quiet; carry on anyway */ }
+                System.out.println("  [browser] scrolling the page...");
                 scrollDown(page);                                                 // many menus load more items as you scroll
                 page.waitForTimeout(EXTRA_WAIT_MS);
+                System.out.println("  [browser] " + (CLICK_THROUGH ? "checking menu controls..." : "skipping menu controls for this run"));
                 String clickedHtml = CLICK_THROUGH ? clickThrough(page) : "";
 
 
@@ -143,6 +152,126 @@ public final class BrowserLoader implements AutoCloseable {
         } catch (PlaywrightException e) {
             String msg = e.getMessage() == null ? e.toString() : e.getMessage().split("\\R")[0];
             throw new IOException("browser error: " + msg, e);
+        }
+    }
+
+
+    /** Opt-in Chowbus pass: open one product at a time and read only its milk group. */
+    int enrichChowbusMilk(String url, List<Drink> drinks) throws IOException {
+        try {
+            start();
+            Page page = context.newPage();
+            int updated = 0;
+            try {
+                page.navigate(url, new Page.NavigateOptions()
+                        .setTimeout(PAGE_TIMEOUT_MS).setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+                page.locator("h3").first().waitFor(new Locator.WaitForOptions().setTimeout(15000));
+                // Chowbus sometimes opens with a pickup-time chooser over the menu.
+                Locator pickup = page.getByRole(AriaRole.HEADING,
+                        new Page.GetByRoleOptions().setName("Pickup Order"));
+                if (pickup.count() > 0 && pickup.first().isVisible()) {
+                    Locator close = page.getByRole(AriaRole.BUTTON,
+                            new Page.GetByRoleOptions().setName("Close"));
+                    if (close.count() > 0) close.first().click();
+                }
+                for (Drink drink : drinks) {
+                    String name = drink.name.trim();
+                    if (name.isEmpty()) continue;
+                    // Use text matching here: Playwright runs selectors in JavaScript,
+                    // which cannot parse Java's (?i) and \Q...\E regex syntax.
+                    Locator card = page.getByRole(AriaRole.BUTTON,
+                            new Page.GetByRoleOptions().setName(name));
+                    if (card.count() != 1) continue; // ambiguous products cannot be matched safely
+                    try {
+                        card.click(new Locator.ClickOptions().setTimeout(3000));
+                        Locator title = page.locator("h2").filter(new Locator.FilterOptions()
+                                .setHasText(name));
+                        title.last().waitFor(new Locator.WaitForOptions().setTimeout(3000));
+                        String openedName = title.last().innerText().trim()
+                                .replaceFirst("^\\(\\d+\\)\\s*", "");
+                        if (!openedName.equalsIgnoreCase(name)) continue;
+                        int before = drink.milkTypes.size();
+                        MilkOptions.extract(Jsoup.parse(page.content()).body(), drink);
+                        if (drink.milkTypes.size() > before) updated++;
+                    } catch (PlaywrightException e) {
+                        System.out.println("  could not read options for " + name + ": " + e.getMessage().split("\\R")[0]);
+                    } finally {
+                        Locator close = page.getByRole(AriaRole.BUTTON,
+                                new Page.GetByRoleOptions().setName("Close"));
+                        if (close.count() > 0 && close.first().isVisible()) {
+                            try { close.first().click(new Locator.ClickOptions().setTimeout(2000)); }
+                            catch (PlaywrightException ignored) { page.keyboard().press("Escape"); }
+                        } else page.keyboard().press("Escape");
+                    }
+                }
+                return updated;
+            } finally {
+                page.close();
+            }
+        } catch (PlaywrightException e) {
+            throw new IOException("could not open Chowbus drink details: " + e.getMessage(), e);
+        }
+    }
+
+    /** Open catalog cards for details omitted from the listing, one drink at a time. */
+    int enrichCatalogDetails(String url, List<Drink> drinks) throws IOException {
+        try {
+            start();
+            Page page = context.newPage();
+            int updated = 0;
+            try {
+                page.navigate(url, new Page.NavigateOptions()
+                        .setTimeout(PAGE_TIMEOUT_MS).setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+                Locator titles = page.locator("[data-testid='MenuCard.Title']");
+                titles.first().waitFor(new Locator.WaitForOptions().setTimeout(20_000));
+                List<String> names = titles.allTextContents();
+                String onlyDrink = System.getenv().getOrDefault("SCRAPER_DETAIL_DRINK", "").trim();
+                for (Drink drink : drinks) {
+                    if (!onlyDrink.isEmpty() && !drink.name.equalsIgnoreCase(onlyDrink)) continue;
+                    int selected = -1;
+                    for (int i = 0; i < names.size(); i++) {
+                        if (!names.get(i).trim().equalsIgnoreCase(drink.name.trim())) continue;
+                        Locator group = titles.nth(i).locator(
+                                "xpath=ancestor::*[@data-testid='CatalogGroup.GroupsContainer'][1]");
+                        String category = group.getAttribute("aria-label");
+                        if (category != null && category.equalsIgnoreCase(drink.category)) selected = i;
+                    }
+                    if (selected < 0) {
+                        System.out.println("  no exact card in category for " + drink.category + ": " + drink.name);
+                        continue;
+                    }
+                    try {
+                        titles.nth(selected).locator("xpath=ancestor::*[@data-testid='MenuCard'][1]")
+                                .click(new Locator.ClickOptions().setTimeout(5_000));
+                        Locator dialog = page.locator("[role='dialog']");
+                        dialog.last().waitFor(new Locator.WaitForOptions().setTimeout(5_000));
+                        org.jsoup.nodes.Element panel = Jsoup.parse(page.content(), page.url())
+                                .selectFirst("[role=dialog]");
+                        org.jsoup.nodes.Element heading = panel == null ? null
+                                : panel.selectFirst("[data-testid=CatalogModal.ItemDetail.Title]");
+                        if (heading == null || !heading.text().trim().equalsIgnoreCase(drink.name.trim())) {
+                            System.out.println("  detail title mismatch for " + drink.name + "; skipped");
+                            continue;
+                        }
+                        CatalogDetailOptions.extract(panel, drink);
+                        updated++;
+                    } catch (PlaywrightException e) {
+                        System.out.println("  could not open details for " + drink.name + ": "
+                                + e.getMessage().split("\\R")[0]);
+                    } finally {
+                        Locator close = page.locator("[data-testid='CustomDialog.Close']");
+                        if (close.count() > 0 && close.last().isVisible()) {
+                            try { close.last().click(new Locator.ClickOptions().setTimeout(2_000)); }
+                            catch (PlaywrightException ignored) { page.keyboard().press("Escape"); }
+                        }
+                    }
+                }
+                return updated;
+            } finally {
+                page.close();
+            }
+        } catch (PlaywrightException e) {
+            throw new IOException("could not read catalog item details: " + e.getMessage(), e);
         }
     }
 

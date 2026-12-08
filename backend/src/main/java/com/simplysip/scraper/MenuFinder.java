@@ -1,4 +1,4 @@
-package simplysip;
+package com.simplysip.scraper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jsoup.nodes.Document;
@@ -36,6 +36,10 @@ public final class MenuFinder {
         d = fromToGoOrder(doc);
         if (!d.isEmpty())
             return new Found(d, "ToGoOrder menu");
+
+        d = fromCatalogCards(doc);
+        if (!d.isEmpty())
+            return new Found(d, "catalog menu cards (including items without a listed price)");
 
         d = fromPrices(doc);
         if (!d.isEmpty())
@@ -103,7 +107,9 @@ public final class MenuFinder {
         if (offers.isArray()) offers.forEach(offerList::add);
         else if (offers.isObject()) offerList.add(offers);
         for (JsonNode o : offerList) {
-            String price = o.hasNonNull("price") ? o.get("price").asText() : o.path("lowPrice").asText("");
+            String rawPrice = o.hasNonNull("price") ? o.get("price").asText() : o.path("lowPrice").asText("");
+            String price = rawPrice.trim().replaceFirst("^(?:US\\s*)?\\$\\s*", "");
+            if (!price.matches("\\d+(?:\\.\\d{1,2})?")) price = "";
             d.sizes.add(new Drink.Size(o.path("name").asText("Standard"), "", price, new LinkedHashMap<>()));
         }
         if (d.sizes.isEmpty()) d.sizes.add(new Drink.Size("Standard", "", "", new LinkedHashMap<>()));
@@ -145,10 +151,10 @@ public final class MenuFinder {
         String name = n.path("name").isTextual() ? n.get("name").asText().trim() : "";
         String price = name.isEmpty() ? "" : findPrice(n);
         if (!name.isEmpty() && !price.isEmpty()) {                      // looks like a menu item
-            if (seen.add(name.toLowerCase(Locale.ROOT))) {
-                Drink d = new Drink();
-                d.category = category;
-                d.name = clean(name);
+            Drink d = new Drink();
+            d.category = category;
+            d.name = clean(name);
+            if (seen.add(d.identityKey())) {
                 String desc = n.path("description").isTextual() ? n.get("description").asText() : "";
                 d.description = desc.replaceAll("<[^>]+>", " ").replaceAll("\\s+", " ").trim();
                 d.sizes.add(new Drink.Size("Standard", "", price, new LinkedHashMap<>()));
@@ -223,9 +229,6 @@ public final class MenuFinder {
             if (name.isBlank())
                 continue;
 
-            if (!seen.add(name.toLowerCase(Locale.ROOT)))
-                continue;
-
             Drink d = new Drink();
 
             d.name = name;
@@ -248,6 +251,9 @@ public final class MenuFinder {
                 if (kind == DrinkFilter.Kind.FOOD)
                     continue;
             }
+
+            if (!seen.add(d.identityKey()))
+                continue;
 
             Element priceEl =
                     item.selectFirst(".item-price");
@@ -282,6 +288,42 @@ public final class MenuFinder {
             out.add(d);
         }
 
+        return out;
+    }
+
+    // ------------------------------------------------------------------
+    // Ordering menus with a named card for every product. Some cards omit
+    // prices until an item is opened, so the price-driven fallback misses them.
+    // ------------------------------------------------------------------
+    static List<Drink> fromCatalogCards(Document doc) {
+        List<Drink> out = new ArrayList<>();
+        List<Element> groups = doc.select("[data-testid=CatalogGroup.GroupsContainer]");
+        if (groups.isEmpty()) return out;
+        Set<String> seen = new HashSet<>();
+        for (Element group : groups) {
+            String category = group.attr("aria-label").trim();
+            if (category.isEmpty()) {
+                Element heading = group.selectFirst("h2");
+                if (heading != null) category = heading.text().trim();
+            }
+            if (category.equalsIgnoreCase("Top 20") && groups.size() > 1) continue;
+            for (Element card : group.select("[data-testid=MenuCard]")) {
+                Element title = card.selectFirst("[data-testid=MenuCard.Title]");
+                if (title == null || title.text().isBlank()) continue;
+                Drink d = new Drink();
+                d.name = title.text().trim();
+                d.category = category.isEmpty() ? "Menu" : category;
+                if (!seen.add(d.identityKey())) continue;
+                Element description = card.selectFirst("[data-testid=MenuCard.Description]");
+                if (description != null) d.description = description.text().trim();
+                d.imageUrl = findImage(card);
+                Extractors.parse(card, d);
+                // An unpriced card can still have a calorie label. Do not invent
+                // a price or a size that the menu does not provide.
+                if (d.sizes.isEmpty()) d.sizes.add(new Drink.Size("Standard", "", "", new LinkedHashMap<>()));
+                out.add(d);
+            }
+        }
         return out;
     }
 
@@ -331,7 +373,7 @@ public final class MenuFinder {
                     || lower.contains("1/2 n 1/2"))
                 continue;
             d.imageUrl = findImage(item);
-            if (d.name.isEmpty() || !seen.add(d.name.toLowerCase())) continue;
+            if (d.name.isEmpty()) continue;
             int idx = order.get(item);
 
 
@@ -347,6 +389,7 @@ public final class MenuFinder {
             }
             Element link = item.selectFirst("a[href]");
             if (link != null && !link.absUrl("href").contains("#")) d.url = link.absUrl("href");
+            if (!seen.add(d.identityKey())) continue;
             Extractors.parse(item, d);
             if (d.description.isEmpty()) d.description = fallbackDescription(item, d.name);
             out.add(d);
@@ -491,7 +534,6 @@ public final class MenuFinder {
         for (Map<String, Element> g : groups.values()) if (g.size() > best.size()) best = g;
         List<Drink> out = new ArrayList<>();
         if (best.size() < 4) return out;
-        Set<String> seen = new HashSet<>();
         for (Map.Entry<String, Element> e : best.entrySet()) {
             Element a = e.getValue();
             String name = clean(a.text());
@@ -499,7 +541,8 @@ public final class MenuFinder {
                 Element img = a.selectFirst("img[alt]");
                 if (img != null) name = clean(img.attr("alt").replaceFirst("^A Photo of an? ", ""));
             }
-            if (name.isEmpty() || !seen.add(name.toLowerCase())) continue;
+            // The map is already unique by URL. Identical names can be different products.
+            if (name.isEmpty()) continue;
             Drink d = new Drink();
 
             d.name = name;
@@ -509,7 +552,42 @@ public final class MenuFinder {
 
             out.add(d);
         }
+        assignQwenchSections(doc, out);
         return out;
+    }
+
+    /** Qwench uses /menu/<product> links beneath headings instead of category pages. */
+    private static void assignQwenchSections(Document doc, List<Drink> drinks) {
+        if (!"qwenchjuice.com".equalsIgnoreCase(host(pageUrl(doc)))) return;
+
+        Map<String, String> sectionsByUrl = new HashMap<>();
+        String section = "";
+        for (Element element : doc.body().getAllElements()) {
+            if (element.normalName().matches("h[1-6]")) {
+                String heading = element.text().trim();
+                if (Set.of("Blends", "Juices", "Bowls", "Food").stream()
+                        .anyMatch(s -> s.equalsIgnoreCase(heading))) {
+                    section = heading;
+                }
+            }
+            if (!element.normalName().equals("a") || section.isEmpty()
+                    || element.closest("nav, header, footer") != null) continue;
+            String url = element.absUrl("href");
+            try {
+                URI target = new URI(url);
+                if ("qwenchjuice.com".equalsIgnoreCase(host(url))
+                        && target.getPath() != null
+                        && target.getPath().matches("/menu/[^/]+/?")) {
+                    sectionsByUrl.putIfAbsent(url, section);
+                }
+            } catch (Exception ignored) {
+                // Ignore invalid links rather than misclassifying the drink.
+            }
+        }
+        for (Drink drink : drinks) {
+            String category = sectionsByUrl.get(drink.url);
+            if (category != null) drink.category = category;
+        }
     }
 
 
@@ -574,6 +652,9 @@ public final class MenuFinder {
      */
     static Map<String, String> pathCategoryLinks(Document doc) {
         Map<String, String> out = new LinkedHashMap<>();
+        // A repeated set of links to product detail pages is not a set of category pages.
+        Set<String> productUrls = fromLinkCards(doc).stream()
+                .map(d -> d.url).collect(Collectors.toSet());
         String host = host(pageUrl(doc));
         String base = URI.create(pageUrl(doc)).getPath();
         if (base == null || base.isEmpty()) return out;
@@ -588,9 +669,12 @@ public final class MenuFinder {
             }
             if (u.getHost() == null || !u.getHost().equals(host) || u.getPath() == null) continue;
             String p = u.getPath();
-            if (!p.startsWith(base + "/") || p.contains("/product/") || p.matches(".*/\\d+(/.*)?")) continue;
+            if (!p.startsWith(base + "/") || p.contains("/product/") || p.contains("/item-")
+                    || p.matches(".*/\\d+(/.*)?") || productUrls.contains(href)) continue;
             String label = a.text().trim();
             if (label.isEmpty() || label.length() > 40) continue;
+            // A link labeled "Menu" points to the whole menu, not a category.
+            if (cleanCategory(label).equals("Menu")) continue;
             String clean = href.replaceAll("[?#].*$", "");
             if (DrinkFilter.categoryKind(p.replace('-', ' ').replace('/', ' ')) == DrinkFilter.Kind.FOOD) continue;
             out.putIfAbsent(clean, label);

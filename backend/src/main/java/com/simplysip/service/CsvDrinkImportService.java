@@ -363,6 +363,10 @@ public class CsvDrinkImportService {
         if (!importedMilk.isEmpty()) {
             drink.setMilkTypes(importedMilk);
         }
+        Set<String> importedSyrups = parseList(record.syrupTypes);
+        if (!importedSyrups.isEmpty()) {
+            drink.setSyrupTypes(importedSyrups);
+        }
 
         drink = drinkRepository.save(drink);
 
@@ -876,6 +880,7 @@ public class CsvDrinkImportService {
         final String description;
         String tags;
         String milkTypes;
+        String syrupTypes;
         final String url;
         final String imageUrl;
         final String drinkImageUrl;
@@ -948,6 +953,7 @@ public class CsvDrinkImportService {
 
             row.tags = get(record, headerAliases, "tags");
             row.milkTypes = get(record, headerAliases, "milk_types");
+            row.syrupTypes = get(record, headerAliases, "syrup_types");
             return row;
         }
 
