@@ -6,11 +6,15 @@ import {
   Pressable,
   ScrollView,
   TextInput,
+  ActivityIndicator,
+  Alert,
 } from "react-native";
 import { Feather, FontAwesome5 } from "@expo/vector-icons";
 import { useTheme, type Theme } from "../theme/ThemeProvider";
 import { useNavigation } from "@react-navigation/native";
 import GoogleLogo from "../components/GoogleLogo";
+
+import { useAuth } from "../auth/AuthContext";
 
 const RegisterPage = () => {
   const navigation = useNavigation();
@@ -25,6 +29,48 @@ const RegisterPage = () => {
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const { register } = useAuth();
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleRegister = async () => {
+    if (submitting) return;
+
+    setError(null);
+
+    if (!fullName.trim() || !email.trim() || !password || !confirmPassword) {
+      setError("Please fill in all fields.");
+      return;
+    }
+
+    if (!/\S+@\S+\.\S+/.test(email.trim())) {
+      setError("Enter a valid email address.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      await register(fullName, email, password);
+
+      Alert.alert(
+        "Account created",
+        "Your account has been created successfully.",
+        [{ text: "Continue", onPress: () => navigation.goBack() }],
+      );
+    } catch (e: any) {
+      setError(e.message || "Unable to create account.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <ScrollView
@@ -119,11 +165,17 @@ const RegisterPage = () => {
             </View>
           </View>
           {/* Create Account Button */}
+          {error && <Text style={{ color: "red", fontSize: 14 }}>{error}</Text>}
           <Pressable
-            style={styles.createAccountButton}
-            onPress={() => console.log("Create Account pressed")}
+            style={[styles.createAccountButton, submitting && { opacity: 0.6 }]}
+            onPress={handleRegister}
+            disabled={submitting}
           >
-            <Text style={styles.createAccountText}>Create Account</Text>
+            {submitting ? (
+              <ActivityIndicator color={theme.buttonText} />
+            ) : (
+              <Text style={styles.createAccountText}>Create Account</Text>
+            )}
           </Pressable>
         </View>
         {/* Divider */}

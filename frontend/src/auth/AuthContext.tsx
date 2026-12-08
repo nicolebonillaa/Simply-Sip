@@ -39,6 +39,7 @@ type AuthContextValue = {
   user: AuthUser | null;
   token: string | null;
   login: (email: string, password: string) => Promise<void>;
+  register: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -104,10 +105,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const startingGeneration = generation.current;
 
     const work = (async () => {
-      const response = await api.post<SessionResponse>(
-        "/api/auth/refresh",
-        { refreshToken: oldRefresh }
-      );
+      const response = await api.post<SessionResponse>("/api/auth/refresh", {
+        refreshToken: oldRefresh,
+      });
 
       if (generation.current !== startingGeneration) {
         throw new Error("Session changed during refresh");
@@ -181,10 +181,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!accessRef.current) {
           throw new Error("You are signed out.");
         }
-        config.headers.set(
-          "Authorization",
-          `Bearer ${accessRef.current}`
-        );
+        config.headers.set("Authorization", `Bearer ${accessRef.current}`);
       }
       return config;
     });
@@ -220,7 +217,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           }
           return Promise.reject(refreshError);
         }
-      }
+      },
     );
 
     return () => {
@@ -231,10 +228,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (email: string, password: string) => {
     try {
-      const response = await api.post<SessionResponse>(
-        "/api/auth/login",
-        { email: email.trim(), password }
-      );
+      const response = await api.post<SessionResponse>("/api/auth/login", {
+        email: email.trim(),
+        password,
+      });
       generation.current += 1;
       await saveSession(response.data);
     } catch (error) {
@@ -242,13 +239,41 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (error.response) {
           throw new Error(
             (error.response.data as { message?: string })?.message ??
-            "Unable to log in."
+              "Unable to log in.",
           );
         }
         throw new Error(
-          "Can't reach the server. Check your connection and try again."
+          "Can't reach the server. Check your connection and try again.",
         );
       }
+      throw error;
+    }
+  };
+
+  const register = async (name: string, email: string, password: string) => {
+    try {
+      const response = await api.post<SessionResponse>("/api/auth/register", {
+        name: name.trim(),
+        email: email.trim(),
+        password,
+      });
+
+      generation.current += 1;
+      await saveSession(response.data);
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        if (error.response) {
+          throw new Error(
+            (error.response.data as { message?: string })?.message ??
+              "Unable to create account.",
+          );
+        }
+
+        throw new Error(
+          "Can't reach the server. Check your connection and try again.",
+        );
+      }
+
       throw error;
     }
   };
@@ -269,7 +294,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ status, user, token, login, signOut }}>
+    <AuthContext.Provider
+      value={{ status, user, token, login, register, signOut }}
+    >
       {children}
     </AuthContext.Provider>
   );
