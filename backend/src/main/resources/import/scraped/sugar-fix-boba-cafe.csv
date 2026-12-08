@@ -1,175 +1,174 @@
 cafe,category,drink,size,ounces,price_usd, image_url,calories,total_fat_g,cholesterol_mg,sodium_mg,carbs_g,sugars_g,protein_g,caffeine_mg,allergens,description,url
-"Sugar Fix Boba Cafe","Slush","Mango Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Mango Dragon Fruit Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Red Guava Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Mango Pineapple Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Lychee Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Yogert Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Cantalope Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Rose Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Dragon Fruit Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Kiwi Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Passion Fruit Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Honey Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Green Apple Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Blueberry Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","White Peach Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Grape Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Orange Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Kumquat Lemon Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Red Plum Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Peach Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Peach Yogert Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Watermelon Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Pineapple Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Slush","Grape Fruit Slush","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Brown Sugar Espresso","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Iced Americanno","Standard","","5.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Iced Mocha","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Ice Cream Americano","Standard","","5.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Espresso","Regular","","3.50","","","","","","","","","","","Two shots. regular.",""
-"Sugar Fix Boba Cafe","Coffee Series","Ice Caffee Latte","Standard","","6.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Espresso Orea Smoothie","Standard","","7.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Thai Tea Espresso","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Espresso Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Coffee Series","Caramel Macchiato","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Mocha Smoothie","Standard","","7.65","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Strawberry Taro Smoothie","Standard","","7.65","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Red Bean Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Powder Taro Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Kiwi Smothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Cookie Taro Smoothie","Standard","","7.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Milk Tea Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Coconut Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Cookie & Cream Smoothie","Standard","","7.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Blueberry Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Passion Fruit Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Grape Fruit Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Lychee Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Pineapple Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Passion Fruit Mango Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Brown Sugar Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Mango Dragon Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Green Apple Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Red Guava Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Thai Tea Smoothie","Standard","","7.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Starburst Smoothie","Standard","","7.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Dragon Fruit Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Mango Pinapple Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Caramel Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Watermelon Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Grape Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Pina Colada Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Banana Smoothie","Standard","","7.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Fresh Taro Smoothie","Standard","","7.65","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Mango Yogurt Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Avacado Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Rose Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Chocolate Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Chocolate Vanilla Smoothie","Standard","","7.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Peanutbutter Brown Sugar Smoothie","Standard","","7.65","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Almond Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Passion Fruit Yogurt Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Mango Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Peanutbutter Chocolate Chips Smoothie","Standard","","7.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Peanutbutter Smoothie","Standard","","7.65","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Peanutbutter Banana Smoothie","Standard","","7.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Cantalope Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Peach Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Smoothie","Honeydew Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Caramel Milk","Standard","","6.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Red Bean Milk","Standard","","6.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Ovaltine Latte","Standard","","7.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Strawberry Banana Milk","Standard","","7.45","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Fresh Taro Milk","Standard","","7.00","","","","","","","","","","","No taro powder .",""
-"Sugar Fix Boba Cafe","Fresh Milk","Wintermelon Milk","Standard","","6.65","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Strawberry Milk","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Vanilla Milk","Standard","","6.45","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Banana Milk","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Milk","Brown Sugar Milk","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Fresh Taro Milk Tea","Standard","","7.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Earl Grey Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Egg Pudding Milk Tea","Standard","","6.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Honeydew Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Caramel Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Jasmine Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Vanilla Milk Tea","Standard","","6.65","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Coconut Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Almond Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Powder Taro Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Ginger Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Grass Jelly Milk Tea","Standard","","6.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Chocolate Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Thai Milk Tea","Standard","","6.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Formosa Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Wintermelon Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Rose Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Honey Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Assame Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Okinawa Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Hokkaido Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Milk Tea","Oolong Milk Tea","Standard","","6.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Matcha Series","Red Bean Matcha Latte","Standard","","7.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Matcha Series","Ice Cream Matcha Latte","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Matcha Series","Strawberry Matcha Latte","Standard","","7.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Matcha Series","Matcha Oreo Smoothie","Standard","","7.85","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Matcha Series","Matcha Milk Tea","Standard","","7.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Matcha Series","Matcha Latte","Standard","","6.65","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Matcha Series","Espresso Matcha Latte","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Matcha Series","Matcha Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Gradient Series","The Secret Of Provence","Standard","","7.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Gradient Series","Love Hashira","Standard","","7.25","","","","","","","","","","","Strawberry & Kiwi Smoothie",""
-"Sugar Fix Boba Cafe","Gradient Series","Sunset Blvd","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Gradient Series","Lost In Morocco","Standard","","7.00","","","","","","","","","","","Mango oolong, butterfly pea, and crystal boba.",""
-"Sugar Fix Boba Cafe","Gradient Series","Sound Hashira","Standard","","7.25","","","","","","","","","","","Yogurt & Dragon fruit Slush",""
-"Sugar Fix Boba Cafe","Gradient Series","Flame Hashira","Standard","","6.25","","","","","","","","","","","Mango Slush with Chamoy",""
-"Sugar Fix Boba Cafe","Gradient Series","A Lovely Night","Standard","","6.95","","","","","","","","","","","Lemon honey, butterfly pea, and crystal boba.",""
-"Sugar Fix Boba Cafe","Gradient Series","Wizard Of OZ","Standard","","7.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Gradient Series","Mist Hashira","Standard","","7.25","","","","","","","","","","","Lychee & Green Apple Slush",""
-"Sugar Fix Boba Cafe","Sparkling","Blueberry Strawberry Sparkling","Standard","","6.45","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Passion Fruit Mango Sparkling","Standard","","6.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Passion Fruit Sparkling","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Ｍango Sparkling","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Passion Fruit Yogurt Sparkling","Standard","","6.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Graperuit Sparkling","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","White Peach Sparkling","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Peach Lemon Sparkling","Standard","","6.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Strawberry Sparkling","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Honey Lemon Sparkling","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Sparkling","Kiwi Lemon Sparkling","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Strawberry Series","Strawberry Banana Smoothie","Standard","","7.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Strawberry Series","Strawberry Mango Smoothie","Standard","","7.75","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Strawberry Series","Fresh Strawberry Jasmine Milk Tea","Standard","","7.00","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Strawberry Series","Strawberry Yogurt Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Strawberry Series","Strawberry Blueberry Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Strawberry Series","Strawberry Juice","Standard","","6.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Strawberry Series","Strawberry Smoothie","Standard","","7.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Mango Pinapple","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Passion Fruit","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Wintermelon","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Grape","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","White Peach","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Green Apple","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Lychee","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Ginger","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Cantalope","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Honey Lemon","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Grape Fruit","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Pineapple","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Blueberry","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Peach Lemon","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Red Plum","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Mango","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Rose","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Watermelon Juice","Standard","","6.50","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Watermelon","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Orange","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Red Guava","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Mango Dragon","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Peach","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Dragon Fruit","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Honey","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe",Fresh Tea ,"Fresh Tea","Regular","","4.55","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Kumquat","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Passion Fruit Mango","Standard","","6.25","","","","","","","","","","","",""
-"Sugar Fix Boba Cafe","Fresh Tea","Kiwi Lemon","Standard","","6.25","","","","","","","","","","","",""
+Sugar Fix Boba Cafe,Slush,Mango Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Mango Dragon Fruit Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Red Guava Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Mango Pineapple Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Lychee Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Yogert Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Cantalope Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Rose Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Dragon Fruit Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Kiwi Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Passion Fruit Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Honey Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Green Apple Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Blueberry Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,White Peach Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Grape Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Orange Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Kumquat Lemon Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Red Plum Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Peach Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Peach Yogert Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Watermelon Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Pineapple Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Slush,Grape Fruit Slush,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Brown Sugar Espresso,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Iced Americanno,Standard,,5.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Iced Mocha,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Ice Cream Americano,Standard,,5.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Espresso,Regular,,3.5,,,,,,,,,,,Two shots. regular.,
+Sugar Fix Boba Cafe,Coffee Series,Ice Caffee Latte,Standard,,6,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Espresso Orea Smoothie,Standard,,7.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Thai Tea Espresso,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Espresso Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Caramel Macchiato,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Mocha Smoothie,Standard,,7.65,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Strawberry Taro Smoothie,Standard,,7.65,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Red Bean Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Powder Taro Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Kiwi Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Cookie Taro Smoothie,Standard,,7.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Milk Tea Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Coconut Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Cookie & Cream Smoothie,Standard,,7.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Blueberry Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Passion Fruit Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Grape Fruit Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Lychee Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Pineapple Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Passion Fruit Mango Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Brown Sugar Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Mango Dragon Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Green Apple Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Red Guava Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Thai Tea Smoothie,Standard,,7.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Starburst Smoothie,Standard,,7.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Dragon Fruit Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Mango Pinapple Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Caramel Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Watermelon Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Grape Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Pina Colada Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Banana Smoothie,Standard,,7.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Fresh Taro Smoothie,Standard,,7.65,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Mango Yogurt Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Avacado Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Rose Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Chocolate Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Chocolate Vanilla Smoothie,Standard,,7.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Peanutbutter Brown Sugar Smoothie,Standard,,7.65,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Almond Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Passion Fruit Yogurt Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Mango Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Peanutbutter Chocolate Chips Smoothie,Standard,,7.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Peanutbutter Smoothie,Standard,,7.65,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Peanutbutter Banana Smoothie,Standard,,7.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Cantalope Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Peach Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Smoothie,Honeydew Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Milk,Caramel Milk,Standard,,6.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Milk,Red Bean Milk,Standard,,6.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Coffee Series,Ovaltine Latte,Standard,,7,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Milk,Strawberry Banana Milk,Standard,,7.45,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Milk,Fresh Taro Milk,Standard,,7,,,,,,,,,,,No taro powder .,
+Sugar Fix Boba Cafe,Fresh Milk,Wintermelon Milk,Standard,,6.65,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Milk,Strawberry Milk,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Milk,Vanilla Milk,Standard,,6.45,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Milk,Banana Milk,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Milk,Brown Sugar Milk,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Fresh Taro Milk Tea,Standard,,7,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Earl Grey Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Egg Pudding Milk Tea,Standard,,6.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Honeydew Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Caramel Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Jasmine Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Vanilla Milk Tea,Standard,,6.65,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Coconut Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Almond Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Powder Taro Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Ginger Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Grass Jelly Milk Tea,Standard,,6.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Chocolate Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Thai Milk Tea,Standard,,6.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Formosa Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Wintermelon Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Rose Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Honey Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Assame Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Okinawa Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Hokkaido Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Milk Tea,Oolong Milk Tea,Standard,,6.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Matcha Series,Red Bean Matcha Latte,Standard,,7,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Matcha Series,Ice Cream Matcha Latte,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Matcha Series,Strawberry Matcha Latte,Standard,,7.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Matcha Series,Matcha Oreo Smoothie,Standard,,7.85,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Matcha Series,Matcha Milk Tea,Standard,,7,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Matcha Series,Matcha Latte,Standard,,6.65,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Matcha Series,Espresso Matcha Latte,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Matcha Series,Matcha Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Gradient Series,The Secret Of Provence ,Standard,,7,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Gradient Series,Love Hashira,Standard,,7.25,,,,,,,,,,,Strawberry & Kiwi Smoothie,
+Sugar Fix Boba Cafe,Gradient Series,Sunset Blvd Gradient,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Gradient Series,Lost In Morocco Gradient,Standard,,7,,,,,,,,,,,"Mango oolong, butterfly pea, and crystal boba.",
+Sugar Fix Boba Cafe,Gradient Series,Sound Hashira Slush,Standard,,7.25,,,,,,,,,,,Yogurt & Dragon fruit Slush,
+Sugar Fix Boba Cafe,Gradient Series,Flame Hashira Slush,Standard,,6.25,,,,,,,,,,,Mango Slush with Chamoy,
+Sugar Fix Boba Cafe,Gradient Series,A Lovely Night,Standard,,6.95,,,,,,,,,,,"Lemon honey, butterfly pea, and crystal boba.",
+Sugar Fix Boba Cafe,Gradient Series,Wizard Of OZ Gradient,Standard,,7,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Gradient Series,Mist Hashira Slush,Standard,,7.25,,,,,,,,,,,Lychee & Green Apple Slush,
+Sugar Fix Boba Cafe,Sparkling,Blueberry Strawberry Sparkling,Standard,,6.45,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Passion Fruit Mango Sparkling,Standard,,6,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Passion Fruit Sparkling,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Mango Sparkling,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Passion Fruit Yogurt Sparkling,Standard,,6,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Graperuit Sparkling,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,White Peach Sparkling,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Peach Lemon Sparkling,Standard,,6,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Strawberry Sparkling,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Honey Lemon Sparkling,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Sparkling,Kiwi Lemon Sparkling,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Strawberry Series,Strawberry Banana Smoothie,Standard,,7.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Strawberry Series,Strawberry Mango Smoothie,Standard,,7.75,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Strawberry Series,Fresh Strawberry Jasmine Milk Tea,Standard,,7,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Strawberry Series,Strawberry Yogurt Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Strawberry Series,Strawberry Blueberry Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Strawberry Series,Strawberry Juice,Standard,,6.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Strawberry Series,Strawberry Smoothie,Standard,,7.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Mango Pinapple Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Passion Fruit Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Wintermelon Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Grape Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,White Peach Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Green Apple Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Lychee Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Ginger Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Cantalope Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Honey Lemon Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Grape Fruit Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Pineapple Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Blueberry Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Peach Lemon Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Red Plum Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Mango Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Rose Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Watermelon Juice Tea,Standard,,6.5,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Watermelon Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Orange Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Red Guava Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Mango Dragon Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Peach Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Dragon Fruit Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Honey Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Kumquat Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Passion Fruit Mango Tea,Standard,,6.25,,,,,,,,,,,,
+Sugar Fix Boba Cafe,Fresh Tea,Kiwi Lemon Tea,Standard,,6.25,,,,,,,,,,,,

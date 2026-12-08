@@ -361,6 +361,21 @@ export default function DrinkDetails() {
                             </Text>
                         )}
 
+                        <Text style={styles.nutritionTitle}>Syrup choices</Text>
+                        {pressedDrink.syrupTypes?.length ? (
+                            <View style={styles.optionsRow}>
+                                {pressedDrink.syrupTypes.map(syrup => (
+                                    <View key={syrup} style={styles.option}>
+                                        <Text style={styles.optionText}>{syrup}</Text>
+                                    </View>
+                                ))}
+                            </View>
+                        ) : (
+                            <Text style={styles.ingredientsList}>
+                                Syrup choices not provided.
+                            </Text>
+                        )}
+
                         <Text style={styles.nutritionTitle}>
                             Nutrition
                         </Text>
@@ -483,6 +498,15 @@ export default function DrinkDetails() {
                                     </Text>
                                 </Text>
                             </View>
+                        ) : pressedDrink.allergensKnown ? (
+                            <View style={styles.allergenMissing}>
+                                <Text style={styles.allergenMissingText}>
+                                    Source lists no allergens for the default recipe.
+                                </Text>
+                                <Text style={styles.allergenMissingText}>
+                                    Confirm ingredients and cross-contact with the café before ordering.
+                                </Text>
+                            </View>
                         ) : (
                             <View style={styles.allergenMissing}>
                                 <Text style={styles.allergenMissingText}>
@@ -493,6 +517,11 @@ export default function DrinkDetails() {
                                     with the café before ordering.
                                 </Text>
                             </View>
+                        )}
+                        {pressedDrink.allergensKnown && (
+                            <Text style={styles.allergenMissingText}>
+                                Milk or syrup choices may change ingredients and allergens. Confirm with the café.
+                            </Text>
                         )}
 
                         <Text style={styles.recipeTitle}>Ingredients</Text>

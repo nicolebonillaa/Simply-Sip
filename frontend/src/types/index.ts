@@ -11,6 +11,7 @@ export interface Drink {
   tags: string | null;
   price?: number | null;
   milkTypes?: string[];
+  syrupTypes?: string[];
   allergens?: string[];
   location: Location | null;
   nutritionFacts: NutritionFacts | null;

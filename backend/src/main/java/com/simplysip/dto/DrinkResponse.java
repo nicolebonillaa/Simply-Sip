@@ -24,6 +24,7 @@ public class DrinkResponse {
     private final List<String> allergens;
     private final List<String> tags;
     private final List<String> milkTypes;
+    private final List<String> syrupTypes;
     private final LocationResponse location;
     private final List<DrinkSizeView> sizes;
     private final LocalDateTime createdAt;
@@ -48,6 +49,8 @@ public class DrinkResponse {
         this.milkTypes = drink.getMilkTypes() == null 
                 ? List.of() :
                  drink.getMilkTypes().stream().sorted().toList();
+        this.syrupTypes = drink.getSyrupTypes() == null
+                ? List.of() : drink.getSyrupTypes().stream().sorted().toList();
         this.location = drink.getLocation() == null ? null : new LocationResponse(drink.getLocation());
         this.sizes = drink.getSizes() == null
                 ? List.of()
