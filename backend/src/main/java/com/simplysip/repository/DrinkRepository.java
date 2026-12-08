@@ -21,28 +21,21 @@ public interface DrinkRepository extends JpaRepository<Drink, Long> {
             WHERE (:category IS NULL OR LOWER(d.category) = LOWER(:category))
               AND (:locationId IS NULL OR l.id = :locationId)
               AND (:q IS NULL OR LOWER(d.name) LIKE LOWER(CONCAT('%', :q, '%')))
-              AND (:maxCalories IS NULL OR EXISTS (
-                    SELECT 1 FROM DrinkSize s2
-                    JOIN s2.nutritionFacts n2
-                    WHERE s2.drink = d AND n2.calories IS NOT NULL AND n2.calories <= :maxCalories
-              ))
-              AND (:maxSugar IS NULL OR EXISTS (
-                    SELECT 1 FROM DrinkSize s3
-                    JOIN s3.nutritionFacts n3
-                    WHERE s3.drink = d AND n3.sugarsG IS NOT NULL AND n3.sugarsG <= :maxSugar
-              ))
-              AND (:maxCaffeine IS NULL OR EXISTS (
-                    SELECT 1 FROM DrinkSize s4
-                    JOIN s4.nutritionFacts n4
-                    WHERE s4.drink = d AND n4.caffeineMg IS NOT NULL AND n4.caffeineMg <= :maxCaffeine
-              ))
-              AND (:minPrice IS NULL OR EXISTS (
-                    SELECT 1 FROM DrinkSize s5
-                    WHERE s5.drink = d AND s5.price IS NOT NULL AND s5.price >= :minPrice
-              ))
-              AND (:maxPrice IS NULL OR EXISTS (
-                    SELECT 1 FROM DrinkSize s6
-                    WHERE s6.drink = d AND s6.price IS NOT NULL AND s6.price <= :maxPrice
+              AND ((:maxCalories IS NULL AND :maxSugar IS NULL AND :maxCaffeine IS NULL
+                    AND :minPrice IS NULL AND :maxPrice IS NULL) OR EXISTS (
+                    SELECT 1 FROM DrinkSize matchingSize
+                    LEFT JOIN matchingSize.nutritionFacts matchingNutrition
+                    WHERE matchingSize.drink = d
+                      AND (:maxCalories IS NULL OR (matchingNutrition.calories IS NOT NULL
+                          AND matchingNutrition.calories <= :maxCalories))
+                      AND (:maxSugar IS NULL OR (matchingNutrition.sugarsG IS NOT NULL
+                          AND matchingNutrition.sugarsG <= :maxSugar))
+                      AND (:maxCaffeine IS NULL OR (matchingNutrition.caffeineMg IS NOT NULL
+                          AND matchingNutrition.caffeineMg <= :maxCaffeine))
+                      AND (:minPrice IS NULL OR (matchingSize.price IS NOT NULL
+                          AND matchingSize.price >= :minPrice))
+                      AND (:maxPrice IS NULL OR (matchingSize.price IS NOT NULL
+                          AND matchingSize.price <= :maxPrice))
               ))
               AND (:applyExclude = false OR (
                     (d.allergensKnown = true OR :includeUnknownAllergens = true)

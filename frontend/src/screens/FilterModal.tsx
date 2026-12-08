@@ -25,6 +25,7 @@ import {
 interface FiltersProps {
   visible: boolean;
   initialFilters?: Filters;
+  distanceOriginName?: string;
   onClose: () => void;
   onApply: (filters: Filters) => void;
 }
@@ -156,6 +157,7 @@ function NavRow({
 export default function FilterModal({
   visible,
   initialFilters = DEFAULT_FILTERS,
+  distanceOriginName = "CSUN",
   onClose,
   onApply,
 }: FiltersProps) {
@@ -461,7 +463,7 @@ export default function FilterModal({
       />
 
       <NavRow
-        label="Distance from CSUN"
+        label={`Distance from ${distanceOriginName}`}
         value={
           maxDistance < L.distance.max
             ? `≤ ${maxDistance} mi`
@@ -559,17 +561,21 @@ export default function FilterModal({
           );
         }
 
-        return allergenOptions.map((allergen) => (
-          <Checkbox
-            key={allergen}
-            label={
-              allergen.charAt(0).toUpperCase() +
-              allergen.slice(1)
-            }
-            checked={allergens.includes(allergen)}
-            onPress={() => toggleAllergen(allergen)}
-          />
-        ));
+        return (
+          <>
+            <Text style={[styles.infoNote, { color: t.subtext }]}>
+              Drinks without published allergen information are excluded when you avoid an allergen.
+            </Text>
+            {allergenOptions.map((allergen) => (
+              <Checkbox
+                key={allergen}
+                label={allergen.charAt(0).toUpperCase() + allergen.slice(1)}
+                checked={allergens.includes(allergen)}
+                onPress={() => toggleAllergen(allergen)}
+              />
+            ))}
+          </>
+        );
 
       case "milk":
         return MILK_OPTIONS.map((milk) => (
@@ -582,7 +588,7 @@ export default function FilterModal({
         ));
 
       case "calories":
-        return renderSlider(
+        return <>{renderSlider(
           maxCalories >= L.calories.max
             ? "Any"
             : `Up to ${maxCalories} cal`,
@@ -595,10 +601,10 @@ export default function FilterModal({
             labels={["Maximum calories"]}
             onChange={([value]) => setMaxCalories(value)}
           />,
-        );
+        )}<Text style={[styles.infoNote, { color: t.subtext }]}>Drinks without published calorie information are excluded when you set a limit.</Text></>;
 
       case "sugar":
-        return renderSlider(
+        return <>{renderSlider(
           maxSugar >= L.sugar.max
             ? "Any"
             : `Up to ${maxSugar} g`,
@@ -611,7 +617,7 @@ export default function FilterModal({
             labels={["Maximum sugar"]}
             onChange={([value]) => setMaxSugar(value)}
           />,
-        );
+        )}<Text style={[styles.infoNote, { color: t.subtext }]}>Drinks without published sugar information are excluded when you set a limit.</Text></>;
 
       case "price":
         return renderSlider(
@@ -633,7 +639,7 @@ export default function FilterModal({
       case "distance":
         return renderSlider(
           maxDistance >= L.distance.max
-            ? "Within 2 mi of CSUN"
+            ? `Within 2 mi of ${distanceOriginName}`
             : `Within ${maxDistance} mi`,
           "0.25 mi",
           "2 mi",
@@ -739,6 +745,12 @@ export default function FilterModal({
 }
 
 const styles = StyleSheet.create({
+  infoNote: {
+    fontSize: 14,
+    lineHeight: 20,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+  },
   overlay: {
     flex: 1,
     justifyContent: "flex-end",

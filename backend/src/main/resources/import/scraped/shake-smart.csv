@@ -1,455 +1,455 @@
-cafe,category,drink,size,ounces,price_usd, image_url,calories,total_fat_g,cholesterol_mg,sodium_mg,carbs_g,sugars_g,protein_g,caffeine_mg,allergens,description,url
-shake smart ,shakes,chocolate frosty,Regular,,7.75,,281,2,,,36,32,29,,,low fat milk with agave,
-shake smart ,shakes,chocolate Frosty,Regular,,7.75,,261,1,,,34,31,30,,,non fat milk with agave ,
-shake smart ,shakes,chocolate frosty,Regular,,8.25,,246,2,,,32,29,25,,,almond milk with agave ,
-shake smart ,shakes,chocolate frosty,Regular,,8.25,,276,3,,,36,28,27,,,oat milk with agave ,
-shake smart ,shakes,chocolate frosty,Regular,,7.75,,233,2,,,24,20,29,,,low fat with half agave ,
-shake smart ,shakes,chocolate frosty,Regular,,7.75,,213,1,,,22,19,30,,,non fat milk with half agave ,
-shake smart ,shakes,chocolate frosty,Regular,,8.25,,198,2,,,20,17,25,,,almond milk with half agave ,
-shake smart ,shakes,chocolate frosty,Regular,,8.25,,228,3,,,24,16,27,,,oat milk with half agave ,
-shake smart ,shakes,chocolate frosty,Large,,9.25,,412,3,,,53,48,44,,,low fat milk with agave,
-shake smart ,shakes,chocolate frosty,Large,,9.25,,340,3,,,34,30,44,,,low fat milk with half agave ,
-shake smart ,shakes,chocolate frosty,Large,,9.25,,392,2,,,51,47,45,,,non fat milk with agave ,
-shake smart ,shakes,chocolate frosty,Large,,9.25,,320,2,,,32,29,45,,,non fat milk with half agave ,
-shake smart ,shakes,chocolate frosty,Large,,9.75,,377,3,,,49,45,40,,,almond milk with agave ,
-shake smart ,shakes,chocolate frosty,Large,,9.75,,305,3,,,30,27,40,,,almond milk with half agave ,
-shake smart ,shakes,chocolate frosty,Large,,9.75,,407,4,,,53,44,42,,,oat milk with agave ,
-shake smart ,shakes,chocolate frosty,Large,,9.75,,335,4,,,34,26,42,,,oat milk with half agave ,
-shake smart ,shakes,vanilla thrilla,Regular,,7.75,,251,1,,,33,32,30,,,non fat milk with agave ,
-shake smart ,shakes,vanilla thrilla,Regular,,7.75,,203,1,,,21,20,30,,,non fat milk with half agave,
-shake smart ,shakes,vanilla thrilla,Regular,,7.75,,271,2,,,35,33,29,,,low fat milk with agave,
-shake smart ,shakes,vanilla thrilla,Regular,,7.75,,223,2,,,23,21,29,,,low fat milk with half agave ,
-shake smart ,shakes,vanilla thrilla,Regular,,8.25,,236,2,,,31,30,25,,,almond milk with agave ,
-shake smart ,shakes,vanilla thrilla,Regular,,8.25,,188,2,,,19,28,25,,,almond milk with half agave ,
-shake smart ,shakes,vanilla thrilla,Regular,,8.25,,266,3,,,35,29,27,,,oat milk with agave ,
-shake smart ,shakes,vanilla thrilla,Regular ,,8.25,,218,3,,,23,17,27,,,oat milk with half agave ,
-shake smart ,shakes,vanilla thrilla,Large,,9.25,,377,2,,,50,48,45,,,non fat milk with agave ,
-shake smart ,shakes,vanilla thrilla,Large,,9.25,,305,2,,,31,30,45,,,non fat milk with half agave ,
-shake smart ,shakes,vanilla thrilla,Large ,,9.25,,3971,3,,,52,49,44,,,low-fat milk with agave ,
-shake smart ,shakes,vanilla thrilla,Large ,,9.25,,325,3,,,33,31,44,,,low-fat milk with half agave ,
-shake smart ,shakes,vanilla thrilla,Large ,,9.75,,362,3,,,48,46,40,,,almond milk with agave ,
-shake smart ,shakes,vanilla thrilla,Large ,,9.75,,290,3,,,29,28,40,,,almond milk with half agave ,
-shake smart ,shakes,vanilla thrilla,Large ,,9.75,,392,4,,,52,45,42,,,oat milk with agave ,
-shake smart ,shakes,vanilla thrilla,Large ,,9.75,,320,4,,,33,27,42,,,oat milk with half agave ,
-shake smart ,shakes,cookies n' cream,Regular ,,7.75,,271,1,,,35,33,30,,,non fat milk with agave ,
-shake smart ,shakes,cookies n' cream,Regular,,7.75,,223,1,,,23,21,30,,,non fat milk with half agave ,
-shake smart ,shakes,cookies n' cream,Regular,,7.75,,291,2,,,37,34,29,,,low-fat milk with agave ,
-shake smart ,shakes,cookies n' cream,Regular,,7.75,,243,2,,,25,22,29,,,low-fat milk with half agave ,
-shake smart ,shakes,cookies n' cream,Regular,,7.75,,256,2,,,32,31,25,,,almond milk with agave ,
-shake smart ,shakes,cookies n' cream,Regular,,7.75,,208,2,,,21,19,25,,,almond milk with half agave ,
-shake smart ,shakes,cookies n' cream,Regular,,7.75,,286,3,,,37,30,27,,,oat milk with agave ,
-shake smart ,shakes,cookies n' cream,Regular,,7.75,,238,3,,,25,18,27,,,oat milk with half agave ,
-shake smart ,shakes,cookies n' cream,Large ,,9.25,,407,2,,,53,50,45,,,non fat milk with agave ,
-shake smart ,shakes,cookies n' cream,Large ,,9.25,,335,2,,,34,32,45,,,non fat milk with half agave ,
-shake smart ,shakes,cookies n' cream,Large ,,9.25,,427,3,,,55,51,44,,,low-fat milk with agave ,
-shake smart ,shakes,cookies n' cream,Large ,,9.25,,355,3,,,36,33,44,,,low-fat milk with half agave ,
-shake smart ,shakes,cookies n' cream,Large ,,9.75,,392,3,,,51,48,40,,,almond milk with agave ,
-shake smart ,shakes,cookies n' cream,Large ,,9.75,,320,3,,,32,30,40,,,almond milk with half agave ,
-shake smart ,shakes,cookies n' cream,Large ,,9.75,,422,4,,,55,47,42,,,oat milk with agave ,
-shake smart ,shakes,cookies n' cream,Large ,,9.75,,350,4,,,36,29,42,,,oat milk with half agave ,
-shake smart ,shakes,shake your coffee,Regular ,,8,,211,1,,,28,26,24,,,no pb with cinnamon and agave,
-shake smart ,shakes,shake your coffee,Regular ,,8,,163,1,,,16,14,24,,,no pb with cinnamon and half agave,
-shake smart ,shakes,shake your coffee,Regular ,,8.5,,263,8,,,32,27,28,,,regular pb with cinnamon and agave ,
-shake smart ,shakes,shake your coffee,Regular ,,8.5,,311,8,,,20,15,28,,,regular pb with cinnamon and half agave,
-shake smart ,shakes,shake your coffee,Regular ,,9,,216,3,,,27,25,23,,,almond pb with cinnamon and agave ,
-shake smart ,shakes,shake your coffee,Regular ,,9,,168,3,,,15,13,23,,,almond pb with cinnamon and half agave ,
-shake smart ,shakes,shake your coffee,Large,,9.5,,317,1,,,42,39,36,,,no pb with cinnamon and agave,
-shake smart ,shakes,shake your coffee,Large,,9.5,,245,1,,,23,21,36,,,no pb with cinnamon and agave ,
-shake smart ,shakes,shake your coffee,Large,,10,,467,2,,,45,41,42,,,regular pb with cinnamon and agave ,
-shake smart ,shakes,shake your coffee,Large,,10,,395,2,,,30,23,42,,,regular pb with cinnamon and half agave ,
-shake smart ,shakes,shake your coffee,Large,,10.5,,322,3,,,41,38,35,,,almond pb with cinnamon and agave ,
-shake smart ,shakes,shake your coffee,Large,,10.5,,250,3,,,22,20,35,,,almond pb with cinnamon and half agave ,
-shake smart ,shakes,shake your coffee,Regular ,,7.75,,211,1,,,28,26,24,,,no pb with agave,
-shake smart ,shakes,shake your coffee,Regular ,,7.75,,163,1,,,16,14,24,,,no pb with half agave,
-shake smart ,shakes,shake your coffee,Regular ,,8.25,,263,8,,,32,27,28,,,regular pb with agave ,
-shake smart ,shakes,shake your coffee,Regular ,,8.25,,311,8,,,20,15,28,,,regular pb with half agave,
-shake smart ,shakes,shake your coffee,Regular ,,8.75,,216,3,,,27,25,23,,,almond pb with agave ,
-shake smart ,shakes,shake your coffee,Regular ,,8.75,,168,3,,,15,13,23,,,almond pb with half agave ,
-shake smart ,shakes,shake your coffee,Large,,9.25,,317,1,,,42,39,36,,,no pb with agave,
-shake smart ,shakes,shake your coffee,Large,,9.25,,245,1,,,23,21,36,,,no pb with half agave ,
-shake smart ,shakes,shake your coffee,Large,,9.75,,467,2,,,45,41,42,,,regular pb with agave ,
-shake smart ,shakes,shake your coffee,Large,,9.75,,395,2,,,30,23,42,,,regular pb with half agave ,
-shake smart ,shakes,shake your coffee,Large,,10.25,,322,3,,,41,38,35,,,almond pb with agave ,
-shake smart ,shakes,shake your coffee,Large,,10.25,,250,3,,,22,20,35,,,almond pb with half agave ,
-shake smart ,shakes,strawberry fields,Regular,,8.75,,234,1,,,32,30,27,,,non fat milk with agave ,
-shake smart ,shakes,strawberry fields,Regular,,8.75,,192,1,,,21,19,27,,,non fat milk with half agave ,
-shake smart ,shakes,strawberry fields,Regular,,8.75,,254,2,,,34,31,26,,,low-fat milk with agave ,
-shake smart ,shakes,strawberry fields,Regular,,8.75,,212,2,,,23,20,26,,,low-fat milk with half agave ,
-shake smart ,shakes,strawberry fields,Regular,,9.25,,219,2,,,30,28,22,,,almond milk with agave ,
-shake smart ,shakes,strawberry fields,Regular,,9.25,,177,2,,,19,17,22,,,almond milk with half agave ,
-shake smart ,shakes,strawberry fields,Regular,,9.25,,249,3,,,34,27,24,,,oat milk with agave ,
-shake smart ,shakes,strawberry fields,Regular,,9.25,,207,3,,,23,16,24,,,oat milk with half agave ,
-shake smart ,shakes,strawberry fields,Regular,,8.75,,150,1,,,11,9,27,,,non fat milk with no agave ,
-shake smart ,shakes,strawberry fields,Regular,,8.75,,170,2,,,13,10,26,,,low-fat milk with no agave,
-shake smart ,shakes,strawberry fields,Regular,,9.25,,135,2,,,9,7,22,,,almond milk with no agave ,
-shake smart ,shakes,strawberry fields,Regular,,9.25,,165,3,,,13,6,24,,,oat milk with no agave ,
-shake smart ,shakes,strawberry fields,Large,,10.25,,350,1,,,49,45,40,,,non fat milk with agave ,
-shake smart ,shakes,strawberry fields,Large,,10.25,,287,1,,,32,29,40,,,non fat milk with half agave ,
-shake smart ,shakes,strawberry fields,Large,,10.25,,370,2,,,51,46,39,,,low-fat milk with agave ,
-shake smart ,shakes,strawberry fields,Large,,10.25,,307,2,,,34,30,39,,,low-fat milk with half agave ,
-shake smart ,shakes,strawberry fields,Large,,10.75,,335,2,,,47,43,35,,,almond milk with agave ,
-shake smart ,shakes,strawberry fields,Large,,10.75,,272,2,,,30,27,35,,,almond milk with half agave ,
-shake smart ,shakes,strawberry fields,Large,,10.75,,365,3,,,51,42,37,,,oat milk with agave ,
-shake smart ,shakes,strawberry fields,Large,,10.75,,302,3,,,34,26,37,,,oat milk with half agave ,
-shake smart ,shakes,strawberry fields,Large,,10.25,,224,1,,,16,13,40,,,non fat milk with no agave ,
-shake smart ,shakes,strawberry fields,Large,,10.25,,244,2,,,18,14,39,,,low-fat milk with no agave,
-shake smart ,shakes,strawberry fields,Large,,10.75,,209,2,,,14,11,35,,,almond milk with no agave ,
-shake smart ,shakes,strawberry fields,Large,,10.75,,239,3,,,18,10,37,,,oat milk with no agave ,
-shake smart ,shakes,banana split,Regular,,8.75,,269,1,,,39,32,27,,,non fat milk with agave ,
-shake smart ,shakes,banana split,Regular,,8.75,,227,1,,,28,21,27,,,non fat milk with half agave ,
-shake smart ,shakes,banana split,Regular,,8.75,,289,2,,,41,33,26,,,low-fat milk with agave ,
-shake smart ,shakes,banana split,Regular,,8.75,,247,2,,,30,22,26,,,low-fat milk with half agave ,
-shake smart ,shakes,banana split,Regular,,9.25,,254,2,,,37,30,22,,,almond milk with agave ,
-shake smart ,shakes,banana split,Regular,,9.25,,212,2,,,26,19,22,,,almond milk with half agave ,
-shake smart ,shakes,banana split,Regular,,9.25,,284,3,,,41,29,24,,,oat milk with agave ,
-shake smart ,shakes,banana split,Regular,,9.25,,242,3,,,30,18,24,,,oat milk with half agave ,
-shake smart ,shakes,banana split,Regular,,8.75,,185,1,,,18,11,27,,,non fat milk with no agave ,
-shake smart ,shakes,banana split,Regular,,8.75,,205,2,,,20,12,26,,,low-fat milk with no agave,
-shake smart ,shakes,banana split,Regular,,9.25,,170,2,,,16,9,22,,,almond milk with no agave ,
-shake smart ,shakes,banana split,Regular ,,9.25,,200,3,,,20,8,24,,,oat milk with no agave ,
-shake smart ,shakes,banana split,Large,,10.25,,403,1,,,59,47,41,,,non fat milk with agave ,
-shake smart ,shakes,banana split,Large,,10.25,,340,1,,,43,32,41,,,non fat milk with half agave ,
-shake smart ,shakes,banana split,Large,,10.25,,423,2,,,61,48,40,,,low-fat milk with agave ,
-shake smart ,shakes,banana split,Large,,10.25,,360,2,,,45,33,40,,,low-fat milk with half agave ,
-shake smart ,shakes,banana split,Large,,10.75,,388,2,,,57,45,36,,,almond milk with agave ,
-shake smart ,shakes,banana split,Large,,10.75,,325,2,,,41,30,36,,,almond milk with half agave ,
-shake smart ,shakes,banana split,Large,,10.75,,418,3,,,61,44,38,,,oat milk with agave ,
-shake smart ,shakes,banana split,Large,,10.75,,355,3,,,45,29,38,,,oat milk with half agave ,
-shake smart ,shakes,banana split,Large,,10.25,,277,1,,,26,16,41,,,non fat milk with no agave ,
-shake smart ,shakes,banana split,Large,,10.25,,297,2,,,28,17,40,,,low-fat milk with no agave,
-shake smart ,shakes,banana split,Large,,10.75,,262,2,,,24,14,36,,,almond milk with no agave ,
-shake smart ,shakes,banana split,Large,,10.75,,292,3,,,28,13,38,,,oat milk with no agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,342,7,,,39,31,31,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,300,7,,,28,20,31,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,262,8,,,41,32,30,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,320,8,,,30,21,30,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,327,8,,,37,29,26,,,almond milk with regular pb and agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,285,8,,,26,18,26,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,357,9,,,41,28,28,,,oat milk with regular pb and agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,315,9,,,30,17,28,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,258,7,,,18,10,31,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,278,8,,,20,11,30,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,p-b squared,Regular,,9.25,,243,8,,,16,8,26,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,273,9,,,20,7,28,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,347,9,,,38,31,30,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,305,9,,,27,20,30,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,367,10,,,40,31,29,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,325,10,,,29,20,29,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,332,10,,,36,28,25,,,almond milk with almond pb and agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,290,10,,,25,17,25,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,362,11,,,40,27,27,,,oat milk with almond pb and agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,320,11,,,19,16,27,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,263,9,,,17,10,30,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,p-b squared,Regular,,8.75,,283,10,,,19,10,29,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,p-b squared,Regular,,9.25,,248,10,,,15,7,25,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,p-b squared,Regular,,9.25,,248,11,,,19,6,27,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,513,11,,,59,46,47,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,450,11,,,43,30,47,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,533,12,,,61,47,46,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,470,12,,,45,31,46,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,498,12,,,57,44,42,,,almond milk with regular pb and agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,435,12,,,41,28,42,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,528,13,,,61,43,44,,,oat milk with regular pb and agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,465,13,,,45,27,44,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,387,11,,,26,14,47,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,407,12,,,28,15,46,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,p-b squared,Large,,10.75,,372,12,,,24,12,42,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,402,13,,,28,11,44,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,518,13,,,58,45,46,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,455,13,,,42,29,46,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,538,14,,,60,46,45,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,475,14,,,44,30,45,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,503,14,,,56,43,41,,,almond milk with almond pb and agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,440,14,,,40,27,41,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,533,15,,,60,42,43,,,oat milk with almond pb and agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,470,15,,,44,26,43,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,392,13,,,25,13,46,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,p-b squared,Large,,10.25,,412,14,,,27,14,45,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,p-b squared,Large,,10.75,,277,14,,,23,11,41,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,p-b squared,Large,,10.75,,407,15,,,27,10,43,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,matcha mentality,Regular,,8.75,,251,1,,,33,48,30,,,non fat milk with agave ,
-shake smart ,shakes,matcha mentality,Regular,,8.75,,203,1,,,21,32,30,,,non fat milk with half agave ,
-shake smart ,shakes,matcha mentality,Regular,,8.75,,271,2,,,35,20,29,,,low-fat milk with agave ,
-shake smart ,shakes,matcha mentality,Regular,,8.75,,223,2,,,23,33,29,,,low-fat milk with half agave ,
-shake smart ,shakes,matcha mentality,Regular,,9.25,,236,2,,,31,21,25,,,almond milk with agave ,
-shake smart ,shakes,matcha mentality,Regular,,9.25,,188,2,,,19,30,25,,,almond milk with half agave ,
-shake smart ,shakes,matcha mentality,Regular,,9.25,,266,3,,,35,18,27,,,oat milk with agave ,
-shake smart ,shakes,matcha mentality,Regular,,9.25,,218,3,,,23,29,27,,,oat milk with half agave ,
-shake smart ,shakes,matcha mentality,Large,,10.25,,377,2,,,50,27,45,,,non fat milk with agave ,
-shake smart ,shakes,matcha mentality,Large,,10.25,,305,2,,,31,48,45,,,non fat milk with half agave ,
-shake smart ,shakes,matcha mentality,Large,,10.25,,397,3,,,52,30,44,,,low-fat milk with agave ,
-shake smart ,shakes,matcha mentality,Large,,10.25,,325,3,,,33,49,44,,,low-fat milk with half agave ,
-shake smart ,shakes,matcha mentality,Large,,10.75,,362,3,,,48,31,40,,,almond milk with agave ,
-shake smart ,shakes,matcha mentality,Large,,10.75,,290,3,,,29,46,40,,,almond milk with half agave ,
-shake smart ,shakes,matcha mentality,Large,,10.75,,392,4,,,52,28,42,,,oat milk with agave ,
-shake smart ,shakes,matcha mentality,Large,,10.75,,320,4,,,33,29,42,,,oat milk with half agave ,
-shake smart ,shakes,greens to go,Regular ,,9.25,,236,0,,,47,38,13,,,agave,
-shake smart ,shakes,greens to go,Regular ,,9.25,,194,0,,,36,27,13,,,half agave,
-shake smart ,shakes,greens to go,Regular ,,9.25,,152,0,,,25,17,13,,,no agave,
-shake smart ,shakes,greens to go,Large,,10.75,,354,0,,,71,56,20,,,agave,
-shake smart ,shakes,greens to go,Large,,10.75,,291,0,,,54,41,20,,,half agave,
-shake smart ,shakes,greens to go,Large,,10.75,,228,0,,,38,25,20,,,no agave,
-shake smart ,shakes ,carrot cake,Regular,,9.25,,237,1,,,36,31,22,,,agave,
-shake smart ,shakes ,carrot cake,Regular,,9.25,,195,1,,,25,20,22,,,half agave,
-shake smart ,shakes ,carrot cake,Regular,,9.25,,153,1,,,14,10,22,,,no agave,
-shake smart ,shakes,carrot cake,Large,,10.75,,356,1,,,54,46,33,,,agave,
-shake smart ,shakes,carrot cake,Large,,10.75,,293,1,,,37,30,33,,,half agave,
-shake smart ,shakes,carrot cake,Large,,10.75,,230,1,,,21,14,33,,,no agave,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,313,2,,,49,38,28,,,non fat milk with agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,271,2,,,38,27,28,,,non fat milk with half agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,333,3,,,51,39,27,,,low-fat milk with agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,291,3,,,40,28,27,,,low-fat milk with half agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,298,3,,,47,36,23,,,almond milk with agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,256,3,,,36,25,23,,,almond milk with half agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,328,4,,,51,35,25,,,oat milk with agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,286,4,,,40,24,25,,,oat milk with half agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,229,2,,,27,17,28,,,non fat milk with no agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,249,3,,,29,18,27,,,low-fat milk with no agave,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,214,3,,,25,15,23,,,almond milk with no agave ,
-shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,244,4,,,29,14,25,,,oat milk with no agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,470,3,,,74,56,41,,,non fat milk with agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,407,3,,,57,41,41,,,non fat milk with half agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,490,4,,,76,57,40,,,low-fat milk with agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,427,4,,,59,42,40,,,low-fat milk with half agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,455,4,,,72,54,36,,,almond milk with agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,392,4,,,55,39,36,,,almond milk with half agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,485,5,,,76,53,38,,,oat milk with agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,422,5,,,59,38,38,,,oat milk with half agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,344,3,,,41,25,41,,,non fat milk with no agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,364,4,,,43,26,40,,,low-fat milk with no agave,
-shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,329,4,,,39,23,36,,,almond milk with no agave ,
-shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,359,5,,,43,22,38,,,oat milk with no agave ,
-shake smart ,shakes,breakfast to go ,Regular,,9.25,,283,2,,,48,39,22,,,agave,
-shake smart ,shakes,breakfast to go ,Regular,,9.25,,241,2,,,37,29,22,,,half agave,
-shake smart ,shakes,breakfast to go ,Regular,,9.25,,199,2,,,26,18,22,,,no agave,
-shake smart ,shakes,breakfast to go ,Large,,10.75,,424,3,,,72,59,32,,,agave,
-shake smart ,shakes,breakfast to go ,Large,,10.75,,361,3,,,56,43,32,,,half agave,
-shake smart ,shakes,breakfast to go ,Large,,10.75,,298,3,,,39,28,32,,,no agave,
-shake smart ,shakes,fruitopia,Regular,,9.25,,287,1,,,59,45,13,,,agave,
-shake smart ,shakes,fruitopia,Regular,,9.25,,245,1,,,48,34,13,,,half agave,
-shake smart ,shakes,fruitopia,Regular,,9.25,,203,1,,,37,24,13,,,no agave,
-shake smart ,shakes,fruitopia,Large,,10.75,,431,2,,,88,67,19,,,agave,
-shake smart ,shakes,fruitopia,Large,,10.75,,368,2,,,72,51,19,,,half agave,
-shake smart ,shakes,fruitopia,Large,,10.75,,305,2,,,55,35,19,,,no agave,
-shake smart ,shakes,mea aloha ,Regular,,9.25,,298,1,,,62,48,13,,,agave,
-shake smart ,shakes,mea aloha ,Regular,,9.25,,256,1,,,51,38,13,,,half agave,
-shake smart ,shakes,mea aloha ,Regular,,9.25,,214,1,,,40,27,13,,,no agave,
-shake smart ,shakes,mea aloha ,Large,,10.75,,446,2,,,93,72,19,,,agave,
-shake smart ,shakes,mea aloha ,Large,,10.75,,383,2,,,77,56,19,,,half agave,
-shake smart ,shakes,mea aloha ,Large,,10.75,,320,2,,,60,41,19,,,no agave,
-shake smart ,shakes,pink cadillac ,Regular,,9.25,,281,1,,,48,40,22,,,agave,
-shake smart ,shakes,pink cadillac ,Regular,,9.25,,239,1,,,37,30,22,,,half agave,
-shake smart ,shakes,pink cadillac ,Regular,,9.25,,197,1,,,26,19,22,,,no agave,
-shake smart ,shakes,pink cadillac ,Large,,10.75,,421,1,,,71,60,33,,,agave,
-shake smart ,shakes,pink cadillac ,Large,,10.75,,358,1,,,56,45,33,,,half agave,
-shake smart ,shakes,pink cadillac ,Large,,10.75,,295,1,,,39,29,33,,,no agave,
-shake smart ,shakes,shake your smoothie,Regular,,8.75,,263,1,,,54,47,10,,,agave,
-shake smart ,shakes,shake your smoothie,Regular,,8.75,,219,1,,,43,36,10,,,half agave,
-shake smart ,shakes,shake your smoothie,Regular,,8.75,,175,1,,,32,25,10,,,no agave,
-shake smart ,shakes,shake your smoothie,Large,,10.25,,394.5,1.5,,,81,70,15,,,agave,
-shake smart ,shakes,shake your smoothie,Large,,10.25,,328.5,1.5,,,64,54,15,,,half agave,
-shake smart ,shakes,shake your smoothie,Large,,10.25,,262.5,1.5,,,48,37,15,,,no agave,
-shake smart ,shakes,shake of the month ,Regular,,9.25,,,,,,,,,,,,
-shake smart ,shakes ,shake of the month ,Large,,10.75,,,,,,,,,,,,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,371,8,,,39,34,35,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,323,8,,,27,22,35,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,391,9,,,41,35,34,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,343,9,,,29,23,34,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,356,9,,,37,32,30,,,almond milk with regular pb and agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,308,9,,,25,20,30,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,386,10,,,41,31,32,,,oat milk with regular pb and agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,338,10,,,29,19,32,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,275,8,,,14,10,35,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,295,9,,,16,11,34,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,260,9,,,12,8,30,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,290,10,,,16,7,32,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,376,10,,,38,33,34,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,328,10,,,26,21,34,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,396,11,,,40,34,33,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,348,11,,,28,22,33,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,361,11,,,36,31,29,,,almond milk with almond pb and agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,313,11,,,24,19,29,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,391,12,,,40,30,31,,,oat milk with almond pb and agave ,
-shake smart ,shakes,grammy's goods,Regular ,,9.25,,343,12,,,28,18,31,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,280,10,,,13,9,34,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,grammy's goods,Regular ,,8.75,,300,11,,,15,10,33,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,grammy's goods,Regular,,9.25,,265,11,,,11,7,29,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,grammy's goods,Regular,,9.25,,295,12,,,15,6,31,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,557,12,,,59,51,53,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,485,12,,,40,33,53,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,577,13,,,61,52,52,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,505,13,,,42,34,52,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,542,13,,,57,49,48,,,almond milk with regular pb and agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,470,13,,,38,31,48,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,572,14,,,61,48,50,,,oat milk with regular pb and agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,500,14,,,42,30,50,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,413,12,,,21,15,53,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,433,13,,,23,16,52,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,grammy's goods,Large,,10.75,,398,13,,,19,13,48,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,428,14,,,23,12,50,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,562,14,,,38,50,52,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,490,14,,,26,32,52,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,582,15,,,40,51,51,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,510,15,,,28,33,51,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,547,15,,,36,48,47,,,almond milk with almond pb and agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,475,15,,,24,30,47,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,577,16,,,40,47,49,,,oat milk with almond pb and agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,505,16,,,28,29,49,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,418,14,,,13,14,52,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,grammy's goods,Large,,10.25,,438,15,,,15,15,51,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,grammy's goods,Large,,10.75,,403,15,,,11,12,47,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,grammy's goods,Large,,10.75,,433,16,,,15,11,49,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,342,7,,,40,32,32,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,300,7,,,29,21,32,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,362,8,,,42,33,31,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,320,8,,,31,22,31,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,327,8,,,38,30,27,,,almond milk with regular pb and agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,285,8,,,27,19,27,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,357,9,,,42,29,29,,,oat milk with regular pb and agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,315,9,,,31,18,29,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,258,7,,,18,11,32,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,278,8,,,20,12,31,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,organic supershake,Regular,,9.75,,243,8,,,16,9,27,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,273,9,,,20,8,29,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,347,9,,,39,31,31,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,305,9,,,28,20,31,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,367,10,,,41,32,30,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,325,10,,,30,21,30,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,332,10,,,37,29,26,,,almond milk with almond pb and agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,290,10,,,26,18,26,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,362,11,,,41,28,28,,,oat milk with almond pb and agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,320,11,,,30,17,28,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,263,9,,,17,10,31,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,organic supershake,Regular,,9.25,,283,10,,,19,11,30,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,organic supershake,Regular,,9.75,,248,10,,,15,8,26,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,organic supershake,Regular,,9.75,,278,11,,,19,7,28,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,513,11,,,60,48,47,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,450,11,,,43,32,47,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,533,12,,,62,49,46,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,470,12,,,45,33,46,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,498,12,,,58,46,42,,,almond milk with regular pb and agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,435,12,,,41,30,42,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,528,13,,,62,45,44,,,oat milk with regular pb and agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,465,13,,,45,29,44,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,387,11,,,27,16,47,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,407,12,,,29,17,46,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,organic supershake,Large,,11.25,,372,12,,,25,14,42,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,402,13,,,29,13,44,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,518,13,,,59,47,46,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,455,13,,,42,31,46,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,538,14,,,61,48,45,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,475,14,,,44,32,45,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,503,14,,,57,45,41,,,almond milk with almond pb and agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,440,14,,,40,29,41,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,533,15,,,61,44,43,,,oat milk with almond pb and agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,470,15,,,44,28,43,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,392,13,,,26,15,46,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,organic supershake,Large,,10.75,,412,14,,,28,16,45,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,organic supershake,Large,,11.25,,377,14,,,24,13,41,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,organic supershake,Large,,11.25,,407,15,,,28,12,43,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,360,7,,,45,36,32,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,318,7,,,34,25,32,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,380,8,,,47,37,31,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,338,8,,,36,26,31,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,345,8,,,43,34,27,,,almond milk with regular pb and agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,303,8,,,32,23,27,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,375,9,,,47,33,29,,,oat milk with regular pb and agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,333,9,,,36,22,29,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,276,7,,,23,15,32,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,298,8,,,25,16,31,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,261,8,,,21,13,27,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,291,9,,,25,12,29,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,365,9,,,44,35,31,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,323,9,,,33,24,31,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,385,10,,,46,36,30,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,343,10,,,35,25,30,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,350,10,,,42,33,26,,,almond milk with almond pb and agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,308,10,,,31,22,26,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,380,11,,,46,32,28,,,oat milk with almond pb and agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,338,11,,,35,21,28,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,281,9,,,22,14,31,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.25,,301,10,,,24,15,30,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,266,10,,,20,12,26,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,a perfect 10,Regular,,9.75,,296,11,,,24,11,28,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,539,11,,,67,54,47,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,476,11,,,51,38,47,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,559,12,,,69,55,46,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,496,12,,,53,39,46,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,524,12,,,65,52,42,,,almond milk with regular pb and agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,461,12,,,49,36,42,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,554,13,,,69,51,44,,,oat milk with regular pb and agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,491,13,,,53,35,44,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,413,11,,,34,22,47,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,433,12,,,36,23,46,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,a perfect 10,Large,,11.25,,398,12,,,32,20,42,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,428,13,,,36,19,44,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,544,13,,,66,53,46,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,481,13,,,50,37,46,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,564,14,,,68,54,45,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,501,14,,,52,38,45,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,529,14,,,64,51,41,,,almond milk with almond pb and agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,466,14,,,48,35,41,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,559,15,,,68,50,43,,,oat milk with almond pb and agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,496,15,,,52,34,43,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,418,13,,,33,21,46,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,a perfect 10,Large,,10.75,,438,14,,,35,22,45,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,a perfect 10,Large,,11.25,,403,14,,,31,19,41,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,a perfect 10,Large,,11.25,,433,15,,,35,18,43,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,346,4,,,52,40,30,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,304,4,,,41,29,30,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,366,5,,,54,41,29,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,324,5,,,43,30,29,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,331,5,,,50,38,25,,,almond milk with regular pb and agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,289,5,,,39,27,25,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,361,6,,,54,37,27,,,oat milk with regular pb and agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,319,6,,,43,26,27,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,262,4,,,30,19,30,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,282,5,,,32,20,29,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,acai energy ,Regular,,9.75,,247,5,,,28,17,25,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,277,6,,,32,16,27,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,351,6,,,51,39,29,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,309,6,,,40,28,29,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,371,7,,,53,40,28,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,329,7,,,42,29,28,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,336,7,,,49,37,24,,,almond milk with almond pb and agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,294,7,,,38,26,24,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,366,8,,,53,36,26,,,oat milk with almond pb and agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,324,8,,,42,25,26,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,267,6,,,29,18,29,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,acai energy ,Regular,,9.25,,309,7,,,31,19,28,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,acai energy ,Regular,,9.75,,252,7,,,27,16,24,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,acai energy ,Regular,,9.75,,282,8,,,31,15,26,,,oat milk with almond pb and no agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,518,6,,,77,60,45,,,non fat milk with regular pb and agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,455,6,,,61,44,45,,,non fat milk with regular pb and half agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,538,7,,,79,61,44,,,low-fat milk with regular pb and agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,475,7,,,63,45,44,,,low-fat milk with regular pb and half agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,503,7,,,75,58,40,,,almond milk with regular pb and agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,440,7,,,59,42,40,,,almond milk with regular pb and half agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,533,8,,,79,57,42,,,oat milk with regular pb and agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,470,8,,,63,41,42,,,oat milk with regular pb and half agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,392,6,,,45,28,45,,,non fat milk with regular pb and no agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,412,7,,,47,29,44,,,low-fat milk with regular pb and no agave,
-shake smart ,shakes,acai energy ,Large,,11.25,,377,7,,,43,26,40,,,almond milk with regular pb and no agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,407,8,,,47,25,42,,,oat milk with regular pb and no agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,523,8,,,76,59,44,,,non fat milk with almond pb and agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,460,8,,,60,43,44,,,non fat milk with almond pb and half agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,543,9,,,78,60,43,,,low-fat milk with almond pb and agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,480,9,,,62,44,43,,,low-fat milk with almond pb and half agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,508,9,,,74,57,39,,,almond milk with almond pb and agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,445,9,,,58,41,39,,,almond milk with almond pb and half agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,538,10,,,78,56,41,,,oat milk with almond pb and agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,475,10,,,62,40,41,,,oat milk with almond pb and half agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,397,8,,,44,27,44,,,non fat milk with almond pb and no agave ,
-shake smart ,shakes,acai energy ,Large,,10.75,,417,9,,,46,28,43,,,low-fat milk with almond pb and no agave,
-shake smart ,shakes,acai energy ,Large,,11.25,,382,9,,,42,25,39,,,almond milk with almond pb and no agave ,
-shake smart ,shakes,acai energy ,Large,,11.25,,412,10,,,46,24,41,,,oat milk with almond pb and no agave ,
-shake smart ,pour overs,cold brew coffee,Regular,,4.95,,78,0,,,17.5,14,3,,,with agave,
-shake smart ,pour overs,cold brew coffee,Regular,,4.95,,30,0,,,4.5,2,3,,,no agave ,
-shake smart ,pour overs,salted pistachio cold brew,Regular,,6.95,,126,2,,,16,14,11,,,with agave,
-shake smart ,matcha,green tea matcha,Regular,,5.75,,150,0,,,24.5,23.5,10,,,,
-shake smart ,juice,apple juice,Regular,,3.95,,,,,,,,,,,,
-shake smart ,juice,carrot juice,Regular,,4.95,,,,,,,,,,,,
-shake smart ,juice,orange juice,Regular,,3.95,,,,,,,,,,,,
-shake smart ,sports drink,gatorade,,,3.95,,,,,,,,,,,,
-shake smart ,water,proud source,,25,4.99,,,,,,,,,,,,
-shake smart ,water,aluminum aquafina,,16,3.95,,,,,,,,,,,,
+cafe,category,drink,size,ounces,price_usd, image_url,calories,total_fat_g,cholesterol_mg,sodium_mg,carbs_g,sugars_g,protein_g,caffeine_mg,allergens,description,url,milk_types
+shake smart ,shakes,chocolate frosty,Regular,,7.75,,281,2,,,36,32,29,,,low fat milk with agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate Frosty,Regular,,7.75,,261,1,,,34,31,30,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Regular,,8.25,,246,2,,,32,29,25,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Regular,,8.25,,276,3,,,36,28,27,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Regular,,7.75,,233,2,,,24,20,29,,,low fat with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Regular,,7.75,,213,1,,,22,19,30,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Regular,,8.25,,198,2,,,20,17,25,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Regular,,8.25,,228,3,,,24,16,27,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Large,,9.25,,412,3,,,53,48,44,,,low fat milk with agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Large,,9.25,,340,3,,,34,30,44,,,low fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Large,,9.25,,392,2,,,51,47,45,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Large,,9.25,,320,2,,,32,29,45,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Large,,9.75,,377,3,,,49,45,40,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Large,,9.75,,305,3,,,30,27,40,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Large,,9.75,,407,4,,,53,44,42,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate frosty,Large,,9.75,,335,4,,,34,26,42,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Regular,,7.75,,251,1,,,33,32,30,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Regular,,7.75,,203,1,,,21,20,30,,,non fat milk with half agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Regular,,7.75,,271,2,,,35,33,29,,,low fat milk with agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Regular,,7.75,,223,2,,,23,21,29,,,low fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Regular,,8.25,,236,2,,,31,30,25,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Regular,,8.25,,188,2,,,19,28,25,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Regular,,8.25,,266,3,,,35,29,27,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Regular ,,8.25,,218,3,,,23,17,27,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Large,,9.25,,377,2,,,50,48,45,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Large,,9.25,,305,2,,,31,30,45,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Large ,,9.25,,3971,3,,,52,49,44,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Large ,,9.25,,325,3,,,33,31,44,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Large ,,9.75,,362,3,,,48,46,40,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Large ,,9.75,,290,3,,,29,28,40,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Large ,,9.75,,392,4,,,52,45,42,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,vanilla thrilla,Large ,,9.75,,320,4,,,33,27,42,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Regular ,,7.75,,271,1,,,35,33,30,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Regular,,7.75,,223,1,,,23,21,30,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Regular,,7.75,,291,2,,,37,34,29,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Regular,,7.75,,243,2,,,25,22,29,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Regular,,7.75,,256,2,,,32,31,25,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Regular,,7.75,,208,2,,,21,19,25,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Regular,,7.75,,286,3,,,37,30,27,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Regular,,7.75,,238,3,,,25,18,27,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Large ,,9.25,,407,2,,,53,50,45,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Large ,,9.25,,335,2,,,34,32,45,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Large ,,9.25,,427,3,,,55,51,44,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Large ,,9.25,,355,3,,,36,33,44,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Large ,,9.75,,392,3,,,51,48,40,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Large ,,9.75,,320,3,,,32,30,40,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Large ,,9.75,,422,4,,,55,47,42,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,cookies n' cream,Large ,,9.75,,350,4,,,36,29,42,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,shake your coffee,Regular ,,8,,211,1,,,28,26,24,,,no pb with cinnamon and agave,,
+shake smart ,shakes,shake your coffee,Regular ,,8,,163,1,,,16,14,24,,,no pb with cinnamon and half agave,,
+shake smart ,shakes,shake your coffee,Regular ,,8.5,,263,8,,,32,27,28,,,regular pb with cinnamon and agave ,,
+shake smart ,shakes,shake your coffee,Regular ,,8.5,,311,8,,,20,15,28,,,regular pb with cinnamon and half agave,,
+shake smart ,shakes,shake your coffee,Regular ,,9,,216,3,,,27,25,23,,,almond pb with cinnamon and agave ,,
+shake smart ,shakes,shake your coffee,Regular ,,9,,168,3,,,15,13,23,,,almond pb with cinnamon and half agave ,,
+shake smart ,shakes,shake your coffee,Large,,9.5,,317,1,,,42,39,36,,,no pb with cinnamon and agave,,
+shake smart ,shakes,shake your coffee,Large,,9.5,,245,1,,,23,21,36,,,no pb with cinnamon and agave ,,
+shake smart ,shakes,shake your coffee,Large,,10,,467,2,,,45,41,42,,,regular pb with cinnamon and agave ,,
+shake smart ,shakes,shake your coffee,Large,,10,,395,2,,,30,23,42,,,regular pb with cinnamon and half agave ,,
+shake smart ,shakes,shake your coffee,Large,,10.5,,322,3,,,41,38,35,,,almond pb with cinnamon and agave ,,
+shake smart ,shakes,shake your coffee,Large,,10.5,,250,3,,,22,20,35,,,almond pb with cinnamon and half agave ,,
+shake smart ,shakes,shake your coffee,Regular ,,7.75,,211,1,,,28,26,24,,,no pb with agave,,
+shake smart ,shakes,shake your coffee,Regular ,,7.75,,163,1,,,16,14,24,,,no pb with half agave,,
+shake smart ,shakes,shake your coffee,Regular ,,8.25,,263,8,,,32,27,28,,,regular pb with agave ,,
+shake smart ,shakes,shake your coffee,Regular ,,8.25,,311,8,,,20,15,28,,,regular pb with half agave,,
+shake smart ,shakes,shake your coffee,Regular ,,8.75,,216,3,,,27,25,23,,,almond pb with agave ,,
+shake smart ,shakes,shake your coffee,Regular ,,8.75,,168,3,,,15,13,23,,,almond pb with half agave ,,
+shake smart ,shakes,shake your coffee,Large,,9.25,,317,1,,,42,39,36,,,no pb with agave,,
+shake smart ,shakes,shake your coffee,Large,,9.25,,245,1,,,23,21,36,,,no pb with half agave ,,
+shake smart ,shakes,shake your coffee,Large,,9.75,,467,2,,,45,41,42,,,regular pb with agave ,,
+shake smart ,shakes,shake your coffee,Large,,9.75,,395,2,,,30,23,42,,,regular pb with half agave ,,
+shake smart ,shakes,shake your coffee,Large,,10.25,,322,3,,,41,38,35,,,almond pb with agave ,,
+shake smart ,shakes,shake your coffee,Large,,10.25,,250,3,,,22,20,35,,,almond pb with half agave ,,
+shake smart ,shakes,strawberry fields,Regular,,8.75,,234,1,,,32,30,27,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,8.75,,192,1,,,21,19,27,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,8.75,,254,2,,,34,31,26,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,8.75,,212,2,,,23,20,26,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,9.25,,219,2,,,30,28,22,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,9.25,,177,2,,,19,17,22,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,9.25,,249,3,,,34,27,24,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,9.25,,207,3,,,23,16,24,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,8.75,,150,1,,,11,9,27,,,non fat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,8.75,,170,2,,,13,10,26,,,low-fat milk with no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,9.25,,135,2,,,9,7,22,,,almond milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Regular,,9.25,,165,3,,,13,6,24,,,oat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.25,,350,1,,,49,45,40,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.25,,287,1,,,32,29,40,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.25,,370,2,,,51,46,39,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.25,,307,2,,,34,30,39,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.75,,335,2,,,47,43,35,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.75,,272,2,,,30,27,35,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.75,,365,3,,,51,42,37,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.75,,302,3,,,34,26,37,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.25,,224,1,,,16,13,40,,,non fat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.25,,244,2,,,18,14,39,,,low-fat milk with no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.75,,209,2,,,14,11,35,,,almond milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,strawberry fields,Large,,10.75,,239,3,,,18,10,37,,,oat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,8.75,,269,1,,,39,32,27,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,8.75,,227,1,,,28,21,27,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,8.75,,289,2,,,41,33,26,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,8.75,,247,2,,,30,22,26,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,9.25,,254,2,,,37,30,22,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,9.25,,212,2,,,26,19,22,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,9.25,,284,3,,,41,29,24,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,9.25,,242,3,,,30,18,24,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,8.75,,185,1,,,18,11,27,,,non fat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,8.75,,205,2,,,20,12,26,,,low-fat milk with no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular,,9.25,,170,2,,,16,9,22,,,almond milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Regular ,,9.25,,200,3,,,20,8,24,,,oat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.25,,403,1,,,59,47,41,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.25,,340,1,,,43,32,41,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.25,,423,2,,,61,48,40,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.25,,360,2,,,45,33,40,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.75,,388,2,,,57,45,36,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.75,,325,2,,,41,30,36,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.75,,418,3,,,61,44,38,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.75,,355,3,,,45,29,38,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.25,,277,1,,,26,16,41,,,non fat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.25,,297,2,,,28,17,40,,,low-fat milk with no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.75,,262,2,,,24,14,36,,,almond milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,banana split,Large,,10.75,,292,3,,,28,13,38,,,oat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,342,7,,,39,31,31,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,300,7,,,28,20,31,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,262,8,,,41,32,30,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,320,8,,,30,21,30,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,327,8,,,37,29,26,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,285,8,,,26,18,26,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,357,9,,,41,28,28,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,315,9,,,30,17,28,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,258,7,,,18,10,31,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,278,8,,,20,11,30,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,243,8,,,16,8,26,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,273,9,,,20,7,28,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,347,9,,,38,31,30,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,305,9,,,27,20,30,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,367,10,,,40,31,29,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,325,10,,,29,20,29,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,332,10,,,36,28,25,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,290,10,,,25,17,25,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,362,11,,,40,27,27,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,320,11,,,19,16,27,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,263,9,,,17,10,30,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,8.75,,283,10,,,19,10,29,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,248,10,,,15,7,25,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Regular,,9.25,,248,11,,,19,6,27,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,513,11,,,59,46,47,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,450,11,,,43,30,47,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,533,12,,,61,47,46,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,470,12,,,45,31,46,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,498,12,,,57,44,42,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,435,12,,,41,28,42,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,528,13,,,61,43,44,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,465,13,,,45,27,44,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,387,11,,,26,14,47,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,407,12,,,28,15,46,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,372,12,,,24,12,42,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,402,13,,,28,11,44,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,518,13,,,58,45,46,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,455,13,,,42,29,46,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,538,14,,,60,46,45,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,475,14,,,44,30,45,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,503,14,,,56,43,41,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,440,14,,,40,27,41,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,533,15,,,60,42,43,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,470,15,,,44,26,43,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,392,13,,,25,13,46,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.25,,412,14,,,27,14,45,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,277,14,,,23,11,41,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,p-b squared,Large,,10.75,,407,15,,,27,10,43,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Regular,,8.75,,251,1,,,33,48,30,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Regular,,8.75,,203,1,,,21,32,30,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Regular,,8.75,,271,2,,,35,20,29,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Regular,,8.75,,223,2,,,23,33,29,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Regular,,9.25,,236,2,,,31,21,25,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Regular,,9.25,,188,2,,,19,30,25,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Regular,,9.25,,266,3,,,35,18,27,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Regular,,9.25,,218,3,,,23,29,27,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Large,,10.25,,377,2,,,50,27,45,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Large,,10.25,,305,2,,,31,48,45,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Large,,10.25,,397,3,,,52,30,44,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Large,,10.25,,325,3,,,33,49,44,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Large,,10.75,,362,3,,,48,31,40,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Large,,10.75,,290,3,,,29,46,40,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Large,,10.75,,392,4,,,52,28,42,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,matcha mentality,Large,,10.75,,320,4,,,33,29,42,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,greens to go,Regular ,,9.25,,236,0,,,47,38,13,,,agave,,
+shake smart ,shakes,greens to go,Regular ,,9.25,,194,0,,,36,27,13,,,half agave,,
+shake smart ,shakes,greens to go,Regular ,,9.25,,152,0,,,25,17,13,,,no agave,,
+shake smart ,shakes,greens to go,Large,,10.75,,354,0,,,71,56,20,,,agave,,
+shake smart ,shakes,greens to go,Large,,10.75,,291,0,,,54,41,20,,,half agave,,
+shake smart ,shakes,greens to go,Large,,10.75,,228,0,,,38,25,20,,,no agave,,
+shake smart ,shakes ,carrot cake,Regular,,9.25,,237,1,,,36,31,22,,,agave,,
+shake smart ,shakes ,carrot cake,Regular,,9.25,,195,1,,,25,20,22,,,half agave,,
+shake smart ,shakes ,carrot cake,Regular,,9.25,,153,1,,,14,10,22,,,no agave,,
+shake smart ,shakes,carrot cake,Large,,10.75,,356,1,,,54,46,33,,,agave,,
+shake smart ,shakes,carrot cake,Large,,10.75,,293,1,,,37,30,33,,,half agave,,
+shake smart ,shakes,carrot cake,Large,,10.75,,230,1,,,21,14,33,,,no agave,,
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,313,2,,,49,38,28,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,271,2,,,38,27,28,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,333,3,,,51,39,27,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,291,3,,,40,28,27,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,298,3,,,47,36,23,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,256,3,,,36,25,23,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,328,4,,,51,35,25,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,286,4,,,40,24,25,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,229,2,,,27,17,28,,,non fat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.25,,249,3,,,29,18,27,,,low-fat milk with no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,214,3,,,25,15,23,,,almond milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Regular,,9.75,,244,4,,,29,14,25,,,oat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,470,3,,,74,56,41,,,non fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,407,3,,,57,41,41,,,non fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,490,4,,,76,57,40,,,low-fat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,427,4,,,59,42,40,,,low-fat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,455,4,,,72,54,36,,,almond milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,392,4,,,55,39,36,,,almond milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,485,5,,,76,53,38,,,oat milk with agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,422,5,,,59,38,38,,,oat milk with half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,344,3,,,41,25,41,,,non fat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,10.75,,364,4,,,43,26,40,,,low-fat milk with no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,329,4,,,39,23,36,,,almond milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,chocolate covered strawberry,Large,,11.25,,359,5,,,43,22,38,,,oat milk with no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,breakfast to go ,Regular,,9.25,,283,2,,,48,39,22,,,agave,,
+shake smart ,shakes,breakfast to go ,Regular,,9.25,,241,2,,,37,29,22,,,half agave,,
+shake smart ,shakes,breakfast to go ,Regular,,9.25,,199,2,,,26,18,22,,,no agave,,
+shake smart ,shakes,breakfast to go ,Large,,10.75,,424,3,,,72,59,32,,,agave,,
+shake smart ,shakes,breakfast to go ,Large,,10.75,,361,3,,,56,43,32,,,half agave,,
+shake smart ,shakes,breakfast to go ,Large,,10.75,,298,3,,,39,28,32,,,no agave,,
+shake smart ,shakes,fruitopia,Regular,,9.25,,287,1,,,59,45,13,,,agave,,
+shake smart ,shakes,fruitopia,Regular,,9.25,,245,1,,,48,34,13,,,half agave,,
+shake smart ,shakes,fruitopia,Regular,,9.25,,203,1,,,37,24,13,,,no agave,,
+shake smart ,shakes,fruitopia,Large,,10.75,,431,2,,,88,67,19,,,agave,,
+shake smart ,shakes,fruitopia,Large,,10.75,,368,2,,,72,51,19,,,half agave,,
+shake smart ,shakes,fruitopia,Large,,10.75,,305,2,,,55,35,19,,,no agave,,
+shake smart ,shakes,mea aloha ,Regular,,9.25,,298,1,,,62,48,13,,,agave,,
+shake smart ,shakes,mea aloha ,Regular,,9.25,,256,1,,,51,38,13,,,half agave,,
+shake smart ,shakes,mea aloha ,Regular,,9.25,,214,1,,,40,27,13,,,no agave,,
+shake smart ,shakes,mea aloha ,Large,,10.75,,446,2,,,93,72,19,,,agave,,
+shake smart ,shakes,mea aloha ,Large,,10.75,,383,2,,,77,56,19,,,half agave,,
+shake smart ,shakes,mea aloha ,Large,,10.75,,320,2,,,60,41,19,,,no agave,,
+shake smart ,shakes,pink cadillac ,Regular,,9.25,,281,1,,,48,40,22,,,agave,,
+shake smart ,shakes,pink cadillac ,Regular,,9.25,,239,1,,,37,30,22,,,half agave,,
+shake smart ,shakes,pink cadillac ,Regular,,9.25,,197,1,,,26,19,22,,,no agave,,
+shake smart ,shakes,pink cadillac ,Large,,10.75,,421,1,,,71,60,33,,,agave,,
+shake smart ,shakes,pink cadillac ,Large,,10.75,,358,1,,,56,45,33,,,half agave,,
+shake smart ,shakes,pink cadillac ,Large,,10.75,,295,1,,,39,29,33,,,no agave,,
+shake smart ,shakes,shake your smoothie,Regular,,8.75,,263,1,,,54,47,10,,,agave,,
+shake smart ,shakes,shake your smoothie,Regular,,8.75,,219,1,,,43,36,10,,,half agave,,
+shake smart ,shakes,shake your smoothie,Regular,,8.75,,175,1,,,32,25,10,,,no agave,,
+shake smart ,shakes,shake your smoothie,Large,,10.25,,394.5,1.5,,,81,70,15,,,agave,,
+shake smart ,shakes,shake your smoothie,Large,,10.25,,328.5,1.5,,,64,54,15,,,half agave,,
+shake smart ,shakes,shake your smoothie,Large,,10.25,,262.5,1.5,,,48,37,15,,,no agave,,
+shake smart ,shakes,shake of the month ,Regular,,9.25,,,,,,,,,,,,,
+shake smart ,shakes ,shake of the month ,Large,,10.75,,,,,,,,,,,,,
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,371,8,,,39,34,35,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,323,8,,,27,22,35,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,391,9,,,41,35,34,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,343,9,,,29,23,34,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,356,9,,,37,32,30,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,308,9,,,25,20,30,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,386,10,,,41,31,32,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,338,10,,,29,19,32,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,275,8,,,14,10,35,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,295,9,,,16,11,34,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,260,9,,,12,8,30,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,290,10,,,16,7,32,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,376,10,,,38,33,34,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,328,10,,,26,21,34,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,396,11,,,40,34,33,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,348,11,,,28,22,33,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,361,11,,,36,31,29,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,313,11,,,24,19,29,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,391,12,,,40,30,31,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,9.25,,343,12,,,28,18,31,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,280,10,,,13,9,34,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular ,,8.75,,300,11,,,15,10,33,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular,,9.25,,265,11,,,11,7,29,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Regular,,9.25,,295,12,,,15,6,31,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,557,12,,,59,51,53,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,485,12,,,40,33,53,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,577,13,,,61,52,52,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,505,13,,,42,34,52,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,542,13,,,57,49,48,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,470,13,,,38,31,48,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,572,14,,,61,48,50,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,500,14,,,42,30,50,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,413,12,,,21,15,53,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,433,13,,,23,16,52,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,398,13,,,19,13,48,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,428,14,,,23,12,50,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,562,14,,,38,50,52,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,490,14,,,26,32,52,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,582,15,,,40,51,51,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,510,15,,,28,33,51,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,547,15,,,36,48,47,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,475,15,,,24,30,47,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,577,16,,,40,47,49,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,505,16,,,28,29,49,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,418,14,,,13,14,52,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.25,,438,15,,,15,15,51,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,403,15,,,11,12,47,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,grammy's goods,Large,,10.75,,433,16,,,15,11,49,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,342,7,,,40,32,32,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,300,7,,,29,21,32,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,362,8,,,42,33,31,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,320,8,,,31,22,31,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,327,8,,,38,30,27,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,285,8,,,27,19,27,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,357,9,,,42,29,29,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,315,9,,,31,18,29,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,258,7,,,18,11,32,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,278,8,,,20,12,31,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,243,8,,,16,9,27,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,273,9,,,20,8,29,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,347,9,,,39,31,31,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,305,9,,,28,20,31,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,367,10,,,41,32,30,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,325,10,,,30,21,30,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,332,10,,,37,29,26,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,290,10,,,26,18,26,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,362,11,,,41,28,28,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,320,11,,,30,17,28,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,263,9,,,17,10,31,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.25,,283,10,,,19,11,30,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,248,10,,,15,8,26,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Regular,,9.75,,278,11,,,19,7,28,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,513,11,,,60,48,47,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,450,11,,,43,32,47,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,533,12,,,62,49,46,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,470,12,,,45,33,46,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,498,12,,,58,46,42,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,435,12,,,41,30,42,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,528,13,,,62,45,44,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,465,13,,,45,29,44,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,387,11,,,27,16,47,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,407,12,,,29,17,46,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,372,12,,,25,14,42,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,402,13,,,29,13,44,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,518,13,,,59,47,46,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,455,13,,,42,31,46,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,538,14,,,61,48,45,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,475,14,,,44,32,45,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,503,14,,,57,45,41,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,440,14,,,40,29,41,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,533,15,,,61,44,43,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,470,15,,,44,28,43,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,392,13,,,26,15,46,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,10.75,,412,14,,,28,16,45,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,377,14,,,24,13,41,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,organic supershake,Large,,11.25,,407,15,,,28,12,43,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,360,7,,,45,36,32,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,318,7,,,34,25,32,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,380,8,,,47,37,31,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,338,8,,,36,26,31,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,345,8,,,43,34,27,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,303,8,,,32,23,27,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,375,9,,,47,33,29,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,333,9,,,36,22,29,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,276,7,,,23,15,32,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,298,8,,,25,16,31,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,261,8,,,21,13,27,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,291,9,,,25,12,29,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,365,9,,,44,35,31,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,323,9,,,33,24,31,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,385,10,,,46,36,30,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,343,10,,,35,25,30,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,350,10,,,42,33,26,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,308,10,,,31,22,26,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,380,11,,,46,32,28,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,338,11,,,35,21,28,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,281,9,,,22,14,31,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.25,,301,10,,,24,15,30,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,266,10,,,20,12,26,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Regular,,9.75,,296,11,,,24,11,28,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,539,11,,,67,54,47,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,476,11,,,51,38,47,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,559,12,,,69,55,46,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,496,12,,,53,39,46,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,524,12,,,65,52,42,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,461,12,,,49,36,42,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,554,13,,,69,51,44,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,491,13,,,53,35,44,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,413,11,,,34,22,47,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,433,12,,,36,23,46,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,398,12,,,32,20,42,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,428,13,,,36,19,44,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,544,13,,,66,53,46,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,481,13,,,50,37,46,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,564,14,,,68,54,45,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,501,14,,,52,38,45,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,529,14,,,64,51,41,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,466,14,,,48,35,41,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,559,15,,,68,50,43,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,496,15,,,52,34,43,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,418,13,,,33,21,46,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,10.75,,438,14,,,35,22,45,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,403,14,,,31,19,41,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,a perfect 10,Large,,11.25,,433,15,,,35,18,43,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,346,4,,,52,40,30,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,304,4,,,41,29,30,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,366,5,,,54,41,29,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,324,5,,,43,30,29,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,331,5,,,50,38,25,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,289,5,,,39,27,25,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,361,6,,,54,37,27,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,319,6,,,43,26,27,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,262,4,,,30,19,30,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,282,5,,,32,20,29,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,247,5,,,28,17,25,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,277,6,,,32,16,27,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,351,6,,,51,39,29,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,309,6,,,40,28,29,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,371,7,,,53,40,28,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,329,7,,,42,29,28,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,336,7,,,49,37,24,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,294,7,,,38,26,24,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,366,8,,,53,36,26,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,324,8,,,42,25,26,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,267,6,,,29,18,29,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.25,,309,7,,,31,19,28,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,252,7,,,27,16,24,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Regular,,9.75,,282,8,,,31,15,26,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,518,6,,,77,60,45,,,non fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,455,6,,,61,44,45,,,non fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,538,7,,,79,61,44,,,low-fat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,475,7,,,63,45,44,,,low-fat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,503,7,,,75,58,40,,,almond milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,440,7,,,59,42,40,,,almond milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,533,8,,,79,57,42,,,oat milk with regular pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,470,8,,,63,41,42,,,oat milk with regular pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,392,6,,,45,28,45,,,non fat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,412,7,,,47,29,44,,,low-fat milk with regular pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,377,7,,,43,26,40,,,almond milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,407,8,,,47,25,42,,,oat milk with regular pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,523,8,,,76,59,44,,,non fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,460,8,,,60,43,44,,,non fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,543,9,,,78,60,43,,,low-fat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,480,9,,,62,44,43,,,low-fat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,508,9,,,74,57,39,,,almond milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,445,9,,,58,41,39,,,almond milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,538,10,,,78,56,41,,,oat milk with almond pb and agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,475,10,,,62,40,41,,,oat milk with almond pb and half agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,397,8,,,44,27,44,,,non fat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,10.75,,417,9,,,46,28,43,,,low-fat milk with almond pb and no agave,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,382,9,,,42,25,39,,,almond milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,shakes,acai energy ,Large,,11.25,,412,10,,,46,24,41,,,oat milk with almond pb and no agave ,https://shakesmart.com/menu/,Skim; Almond; Oat
+shake smart ,pour overs,cold brew coffee,Regular,,4.95,,78,0,,,17.5,14,3,,,with agave,,
+shake smart ,pour overs,cold brew coffee,Regular,,4.95,,30,0,,,4.5,2,3,,,no agave ,,
+shake smart ,pour overs,salted pistachio cold brew,Regular,,6.95,,126,2,,,16,14,11,,,with agave,,
+shake smart ,matcha,green tea matcha,Regular,,5.75,,150,0,,,24.5,23.5,10,,,,,
+shake smart ,juice,apple juice,Regular,,3.95,,,,,,,,,,,,,
+shake smart ,juice,carrot juice,Regular,,4.95,,,,,,,,,,,,,
+shake smart ,juice,orange juice,Regular,,3.95,,,,,,,,,,,,,
+shake smart ,sports drink,gatorade,,,3.95,,,,,,,,,,,,,
+shake smart ,water,proud source,,25,4.99,,,,,,,,,,,,,
+shake smart ,water,aluminum aquafina,,16,3.95,,,,,,,,,,,,,

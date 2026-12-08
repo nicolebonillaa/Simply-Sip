@@ -1,4 +1,5 @@
-import type { DrinkParams, Filters, SortKey } from "../types";
+import type { Drink, DrinkParams, DrinkSize, Filters, SortKey } from "../types";
+import { CSUN } from "../data/mapData";
 
 export const FILTER_LIMITS = {
   calories: { min: 0, max: 600, step: 10 },
@@ -151,6 +152,41 @@ const toNumber = (value: unknown): number | null => {
   return null;
 };
 
+// A size must meet every selected limit. Reuse this for filtering and display.
+export function sizeMatchesFilters(size: DrinkSize, filters: Filters): boolean {
+  const calories = toNumber(size.nutritionFacts?.calories);
+  const sugar = toNumber(size.nutritionFacts?.sugar);
+  const price = toNumber(size.price);
+  return (
+    (filters.maxCalories === null || (calories !== null && calories <= filters.maxCalories)) &&
+    (filters.maxSugar === null || (sugar !== null && sugar <= filters.maxSugar)) &&
+    (filters.minPrice === null || (price !== null && price >= filters.minPrice)) &&
+    (filters.maxPrice === null || (price !== null && price <= filters.maxPrice))
+  );
+}
+
+const hasSizeLimits = (filters: Filters) =>
+  filters.maxCalories !== null || filters.maxSugar !== null ||
+  filters.minPrice !== null || filters.maxPrice !== null;
+
+const sizeValue = (size: DrinkSize, sort: SortKey): number => {
+  const raw = sort === "calories" ? size.nutritionFacts?.calories
+    : sort === "sugar" ? size.nutritionFacts?.sugar : size.price;
+  return toNumber(raw) ?? Number.POSITIVE_INFINITY;
+};
+
+export function selectDisplaySize(drink: Drink, filters: Filters): DrinkSize | null {
+  const matching = drink.sizes.filter((size) => sizeMatchesFilters(size, filters));
+  if (!matching.length) return null;
+  const firstSizeSort = SORT_OPTIONS.find((option) =>
+    filters.sort.includes(option.key) &&
+    (option.key === "calories" || option.key === "sugar" || option.key === "price"),
+  )?.key;
+  if (!firstSizeSort) return matching[0];
+  return matching.reduce((best, size) =>
+    sizeValue(size, firstSizeSort) < sizeValue(best, firstSizeSort) ? size : best);
+}
+
 const normalize = (value: string) =>
   value.trim().toLowerCase().replace(/[\s_-]+/g, "");
 
@@ -220,10 +256,9 @@ export function getSpotFacts(
     sugar: toNumber(nutrition.sugar ?? spot.sugar),
     price: toNumber(spot.price),
     distance:
-      toNumber(spot.distance) ??
-      (userLocation && hasCoords
+      userLocation && hasCoords
         ? milesBetween(userLocation, location)
-        : null),
+        : toNumber(spot.distance),
     rating: toNumber(spot.rating),
     dietary: parseTags(spot.tags ?? spot.dietary),
     // Unknown allergens must not be treated as an allergen-free drink.
@@ -255,45 +290,13 @@ export function applyFilters<T extends AnySpot>(
         ? spot.sizes
         : [spot];
 
-    const hasNumericFilters =
-      filters.maxCalories !== null ||
-      filters.maxSugar !== null ||
-      filters.minPrice !== null ||
-      filters.maxPrice !== null;
-
-    // One size must satisfy all selected nutrition and price limits.
-    if (
-      hasNumericFilters &&
-      !variants.some((size) => {
-        const calories = toNumber(
-          size.nutritionFacts?.calories,
-        );
-        const sugar = toNumber(size.nutritionFacts?.sugar);
-        const price = toNumber(size.price);
-
-        return (
-          (filters.maxCalories === null ||
-            (calories !== null &&
-              calories <= filters.maxCalories)) &&
-          (filters.maxSugar === null ||
-            (sugar !== null &&
-              sugar <= filters.maxSugar)) &&
-          (filters.minPrice === null ||
-            (price !== null &&
-              price >= filters.minPrice)) &&
-          (filters.maxPrice === null ||
-            (price !== null &&
-              price <= filters.maxPrice))
-        );
-      })
-    ) {
+    if (hasSizeLimits(filters) && !variants.some((size) => sizeMatchesFilters(size as DrinkSize, filters))) {
       return false;
     }
 
     if (
-      filters.maxDistance !== null &&
-      (facts.distance === null ||
-        facts.distance > filters.maxDistance)
+      facts.distance === null ||
+      facts.distance > (filters.maxDistance ?? FILTER_LIMITS.distance.max)
     ) {
       return false;
     }
@@ -343,20 +346,15 @@ export function applyFilters<T extends AnySpot>(
   const value = (spot: AnySpot, key: SortKey): number => {
     const facts = getSpotFacts(spot, userLocation);
 
-    const result =
-      key === "calories"
-        ? facts.calories
-        : key === "sugar"
-          ? facts.sugar
-          : key === "price"
-            ? facts.price
-            : key === "distance"
-              ? facts.distance
-              : facts.rating !== null
-                ? -facts.rating
-                : null;
+    const selectedSize = Array.isArray(spot.sizes) && spot.sizes.length
+      ? selectDisplaySize(spot as Drink, filters) : null;
+    const result = key === "calories" ? (selectedSize ? selectedSize.nutritionFacts?.calories : facts.calories)
+      : key === "sugar" ? (selectedSize ? selectedSize.nutritionFacts?.sugar : facts.sugar)
+      : key === "price" ? (selectedSize ? selectedSize.price : facts.price)
+      : key === "distance" ? facts.distance
+      : facts.rating !== null ? -facts.rating : null;
 
-    return result === null
+    return result == null
       ? Number.POSITIVE_INFINITY
       : result;
   };
@@ -390,9 +388,13 @@ export function supportedFilters(filters: Filters): Filters {
 export function toDrinkParams(
   query: string,
   filters: Filters,
+  origin: LatLng = CSUN,
 ): DrinkParams {
   return {
     q: query.trim() || undefined,
+    lat: origin.latitude,
+    lng: origin.longitude,
+    maxDistance: filters.maxDistance ?? FILTER_LIMITS.distance.max,
     maxCalories: filters.maxCalories ?? undefined,
     maxSugar: filters.maxSugar ?? undefined,
     minPrice: filters.minPrice ?? undefined,

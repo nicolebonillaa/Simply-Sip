@@ -31,6 +31,9 @@ export interface DrinkSize {
 
 export interface DrinkParams {
   q?: string;
+  lat?: number;
+  lng?: number;
+  maxDistance?: number;
   category?: string;
   locationId?: number;
   maxCalories?: number;

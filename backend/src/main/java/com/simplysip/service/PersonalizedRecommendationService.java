@@ -8,7 +8,7 @@ import com.simplysip.dto.HomeRecommendationResponse;
 import com.simplysip.dto.LocationResponse;
 import com.simplysip.dto.ScoredDrinkResponse;
 import com.simplysip.exception.NotFoundException;
-import com.simplysip.model.Allergen;
+import com.simplysip.util.AllergenNames;
 import com.simplysip.model.Drink;
 import com.simplysip.model.DrinkSize;
 import com.simplysip.model.Favorite;
@@ -291,14 +291,11 @@ public class PersonalizedRecommendationService implements RecommendationService 
     public static boolean passesRestrictions(Drink drink, TasteProfile profile) {
         Set<String> restricted = profile.getAllergenRestrictions();
         if (!restricted.isEmpty()) {
-            if (!drink.isAllergensKnown()) {
-                return false;
-            }
-            for (Allergen allergen : drink.getAllergens()) {
-                if (restricted.contains(allergen.getName().toLowerCase(Locale.ROOT))) {
-                    return false;
-                }
-            }
+            Set<String> canonical = restricted.stream()
+                    .map(AllergenNames::canonical)
+                    .collect(java.util.stream.Collectors.toSet());
+            if (canonical.contains(null)
+                    || !AllergenNames.matchesAvoidance(drink, canonical, false)) return false;
         }
 
         NutritionSnapshot nutrition = representativeNutrition(drink);
