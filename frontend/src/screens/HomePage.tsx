@@ -145,10 +145,13 @@ export default function HomePage() {
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.welcomeRow}>
-          <Image
-            style={styles.tinyLogo}
-            source={require("../../assets/simply sip logo/app-logo.png")}
-          />
+          <View style={styles.tinyLogoFrame}>
+            <Image
+              style={styles.tinyLogo}
+              source={require("../../assets/simply sip logo/app-logo.png")}
+              accessibilityLabel="Simply Sip iced drink logo"
+            />
+          </View>
 
           <Text style={styles.welcomeTitle}>
             Welcome, {welcomeName}!
@@ -270,17 +273,17 @@ export default function HomePage() {
                     label={`${item.drink.name} photo`}
                   />
 
-                  <Text style={styles.name}>
+                  <Text style={styles.name} numberOfLines={2} ellipsizeMode="tail">
                     {item.drink.name}
                   </Text>
 
-                  <Text style={styles.place}>
+                  <Text style={styles.place} numberOfLines={2} ellipsizeMode="tail">
                     {item.drink.location?.name ??
                       "Café unavailable"}
                   </Text>
 
                   {item.reasons.length > 0 && (
-                    <Text style={styles.reason}>
+                    <Text style={styles.reason} numberOfLines={2} ellipsizeMode="tail">
                       {item.reasons[0]}
                     </Text>
                   )}
@@ -324,7 +327,7 @@ export default function HomePage() {
                     label={`${item.name} café photo`}
                   />
 
-                  <Text style={styles.name}>
+                  <Text style={styles.name} numberOfLines={2} ellipsizeMode="tail">
                     {item.name}
                   </Text>
                 </Pressable>
@@ -368,9 +371,17 @@ const makeStyles = (theme: Theme) =>
       paddingHorizontal: 15,
       marginBottom: 10,
     },
-    tinyLogo: {
+    tinyLogoFrame: {
       width: 70,
       height: 70,
+      overflow: "hidden",
+    },
+    tinyLogo: {
+      position: "absolute",
+      width: 160,
+      height: 160,
+      left: -45,
+      top: -45,
     },
     welcomeTitle: {
       fontSize: 22,
