@@ -9,6 +9,9 @@ import com.simplysip.model.User;
 import com.simplysip.security.JwtService;
 import com.simplysip.service.AuthService;
 import com.simplysip.service.RefreshTokenService;
+import com.simplysip.service.PasswordResetService;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
@@ -24,15 +27,18 @@ public class AuthController {
     private final AuthService authService;
     private final RefreshTokenService refreshTokens;
     private final JwtService jwtService;
+    private final PasswordResetService passwordResetService;
 
     public AuthController(
             AuthService authService,
             RefreshTokenService refreshTokens,
-            JwtService jwtService
+            JwtService jwtService,
+            PasswordResetService passwordResetService
     ) {
         this.authService = authService;
         this.refreshTokens = refreshTokens;
         this.jwtService = jwtService;
+        this.passwordResetService = passwordResetService;
     }
 
     @PostMapping("/register")
@@ -117,6 +123,29 @@ public class AuthController {
         refreshTokens.revoke(request.refreshToken());
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/password/forgot")
+    public ResponseEntity<Void> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        passwordResetService.requestCode(request.email());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/password/reset")
+    public ResponseEntity<?> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        if (!passwordResetService.resetPassword(
+                request.email(), request.code(), request.newPassword())) {
+            return ResponseEntity.badRequest()
+                    .body(new ApiError(400, "Invalid or expired reset code."));
+        }
+        return ResponseEntity.noContent().build();
+    }
+
+    public record ForgotPasswordRequest(@NotBlank @Email String email) {}
+
+    public record ResetPasswordRequest(
+            @NotBlank @Email String email,
+            @NotBlank String code,
+            @NotBlank @Size(min = 8, max = 100) String newPassword) {}
 
     private SessionResponse withRefreshToken(AuthResponse response) {
         return new SessionResponse(

@@ -7,7 +7,6 @@ import {
   Text,
   View,
 } from "react-native";
-import * as Location from "expo-location";
 import MapView from "react-native-maps";
 import { Feather } from "@expo/vector-icons";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -16,16 +15,15 @@ import DrinkMarker from "../components/DrinkMarker";
 import { getLocations } from "../services/locations";
 import { openDirections } from "../utils/directions";
 import { useTheme, type Theme } from "../theme/ThemeProvider";
+import { useDeviceLocation } from "../location/DeviceLocationContext";
 import {
   CSUN,
   CSUN_REGION,
-  NEAR_CAMPUS_MILES,
   distanceInMiles,
   getNearbySpots,
 } from "../data/mapData";
 import type { MapSpot } from "../data/mapData";
 
-type PermissionState = "checking" | "granted" | "denied" | "unavailable" | "skipped";
 type Coords = { latitude: number; longitude: number };
 type Notice = {
   icon: React.ComponentProps<typeof Feather>["name"];
@@ -46,18 +44,13 @@ export default function MapScreen() {
   const route = useRoute<any>();
   const { theme, isDark } = useTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
+  const { coords: userCoords, status: permission, canAskAgain, refresh: retryLocation } = useDeviceLocation();
   const focusOnSpot = route.params?.focusOnSpot === true;
   const insets = useSafeAreaInsets();
   const mapRef = useRef<MapView>(null);
   const centeredOnUser = useRef(false);
   const lastMarkerPress = useRef(0);
-  const [permission, setPermission] =
-    useState<PermissionState>(focusOnSpot ? "skipped" : "checking");
-  const [canAskAgain, setCanAskAgain] = useState(true);
-  const [locationUnavailable, setLocationUnavailable] = useState(false);
-  const [userCoords, setUserCoords] = useState<Coords | null>(null);
-  // Set only when the user is too far from campus for the pins to be nearby.
-  const [milesAway, setMilesAway] = useState<number | null>(null);
+  const [showCampus, setShowCampus] = useState(false);
   // Search Results passes its applied pins; a direct visit loads locations from the API.
   const passedSpots: MapSpot[] | undefined = Array.isArray(route.params?.spots)
     ? route.params.spots
@@ -66,7 +59,13 @@ export default function MapScreen() {
   const [spotsLoading, setSpotsLoading] = useState(passedSpots === undefined);
   const [spotsError, setSpotsError] = useState(false);
   const [retry, setRetry] = useState(0);
-  const nearbySpots = passedSpots ?? apiSpots;
+  const allSpots = passedSpots ?? apiSpots;
+  const nearbySpots = useMemo(() =>
+    focusOnSpot || !userCoords || showCampus
+      ? allSpots
+      : allSpots.filter((spot) => distanceInMiles(userCoords, spot) <= 2),
+    [focusOnSpot, userCoords, showCampus, allSpots],
+  );
   // Opened from a café's page: show that café's card right away.
   const [selectedId, setSelectedId] = useState<number | null>(
     focusOnSpot && passedSpots?.length === 1 ? passedSpots[0].id : null,
@@ -122,80 +121,21 @@ export default function MapScreen() {
     };
   }, [passedSpots, retry]);
 
-  const requestLocation = async () => {
-    try {
-      const result = await Location.requestForegroundPermissionsAsync();
-      setCanAskAgain(result.canAskAgain);
-
-      if (result.status !== "granted") {
-        setPermission("denied");
-        return;
-      }
-
-      setPermission("granted");
-      try {
-        const currentLocation = await Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced,
-        });
-        const coords: Coords = {
-          latitude: currentLocation.coords.latitude,
-          longitude: currentLocation.coords.longitude,
-        };
-        setUserCoords(coords);
-
-        const miles = distanceInMiles(CSUN, coords);
-        if (miles <= NEAR_CAMPUS_MILES) {
-          // Near campus: follow the user, as before.
-          centeredOnUser.current = true;
-          mapRef.current?.animateToRegion(
-            {
-              ...coords,
-              latitudeDelta: CSUN_REGION.latitudeDelta,
-              longitudeDelta: CSUN_REGION.longitudeDelta,
-            },
-            500,
-          );
-        } else {
-          // Far away: stay on the cafés and explain why.
-          setMilesAway(Math.round(miles));
-        }
-      } catch {
-        setLocationUnavailable(true);
-      }
-    } catch {
-      setPermission("unavailable");
-    }
-  };
-
-  const retryLocation = () => {
-    setPermission("checking");
-    setLocationUnavailable(false);
-    void requestLocation();
-  };
+  useEffect(() => {
+    if (focusOnSpot || !userCoords || distanceInMiles(CSUN, userCoords) > 2) return;
+    centeredOnUser.current = true;
+    mapRef.current?.animateToRegion({
+      ...userCoords,
+      latitudeDelta: CSUN_REGION.latitudeDelta,
+      longitudeDelta: CSUN_REGION.longitudeDelta,
+    }, 500);
+  }, [focusOnSpot, userCoords]);
 
   const retrySpots = () => {
     setSpotsLoading(true);
     setSpotsError(false);
     setApiSpots([]);
     setRetry((value) => value + 1);
-  };
-
-  useEffect(() => {
-    if (!focusOnSpot) void Promise.resolve().then(requestLocation);
-  }, [focusOnSpot]);
-
-  const goToMyLocation = () => {
-    if (!userCoords) return;
-    centeredOnUser.current = true;
-    setMilesAway(null);
-    mapRef.current?.animateToRegion(
-      {
-        ...userCoords,
-        latitudeDelta: CSUN_REGION.latitudeDelta,
-        longitudeDelta: CSUN_REGION.longitudeDelta,
-      },
-      500,
-    );
   };
 
   // Show one actionable notice at a time. Café loading/errors take priority;
@@ -215,6 +155,14 @@ export default function MapScreen() {
           description: "Loading café locations…",
           loading: true,
         }
+      : nearbySpots.length === 0 && userCoords && distanceInMiles(CSUN, userCoords) > 2
+        ? {
+            icon: "map-pin",
+            title: "You're outside our area",
+            description: "Simply Sip currently features cafés around CSUN.",
+            action: "Explore campus cafés",
+            onPress: () => setShowCampus(true),
+          }
       : nearbySpots.length === 0
         ? {
             icon: "coffee",
@@ -222,39 +170,31 @@ export default function MapScreen() {
             description: "No nearby cafés match these results.",
           }
         : permission === "checking"
-          ? {
+          ? !focusOnSpot ? {
               icon: "navigation",
               title: "Checking location",
-              description: "Finding your position near CSUN…",
+              description: "Finding your position…",
               loading: true,
-            }
+            } : null
           : permission === "denied"
             ? {
                 icon: "navigation",
                 title: "Location is off",
                 description: "The map is centered on CSUN. You can still browse cafés.",
                 action: canAskAgain ? "Try location" : "Open Settings",
-                onPress: canAskAgain ? retryLocation : () => { void Linking.openSettings(); },
+                onPress: () => { void (canAskAgain ? retryLocation() : Linking.openSettings()); },
               }
-            : permission === "unavailable" || locationUnavailable
+            : permission === "unavailable"
               ? {
                   icon: "navigation",
                   title: "Location unavailable",
                   description: "The map is centered on CSUN. You can still browse cafés.",
                   action: "Try location",
-                  onPress: retryLocation,
+                  onPress: () => { void retryLocation(); },
                 }
-              : milesAway !== null
-                ? {
-                    icon: "map-pin",
-                    title: "Showing cafés near CSUN",
-                    description: `You're about ${milesAway} mi away.`,
-                    action: "Use my location anyway",
-                    onPress: goToMyLocation,
-                  }
-                : null;
+              : null;
 
-  const spotMiles = selectedSpot ? distanceInMiles(CSUN, selectedSpot) : 0;
+  const spotMiles = selectedSpot && userCoords ? distanceInMiles(userCoords, selectedSpot) : null;
 
   return (
     <View style={styles.screen}>
@@ -332,11 +272,11 @@ export default function MapScreen() {
             )}
           </View>
 
-          <View style={styles.chipRow}>
+          {spotMiles !== null && <View style={styles.chipRow}>
             <View style={styles.chip}>
-              <Text style={styles.chipText}>{`${spotMiles.toFixed(1)} mi from CSUN`}</Text>
+              <Text style={styles.chipText}>{`${spotMiles.toFixed(1)} mi away`}</Text>
             </View>
-          </View>
+          </View>}
 
           <View style={styles.buttonRow}>
             {!focusOnSpot && (

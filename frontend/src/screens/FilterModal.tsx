@@ -26,6 +26,7 @@ interface FiltersProps {
   visible: boolean;
   initialFilters?: Filters;
   distanceOriginName?: string;
+  distanceAvailable?: boolean;
   onClose: () => void;
   onApply: (filters: Filters) => void;
 }
@@ -158,6 +159,7 @@ export default function FilterModal({
   visible,
   initialFilters = DEFAULT_FILTERS,
   distanceOriginName = "CSUN",
+  distanceAvailable = true,
   onClose,
   onApply,
 }: FiltersProps) {
@@ -464,6 +466,7 @@ export default function FilterModal({
 
       <NavRow
         label={`Distance from ${distanceOriginName}`}
+        disabled={!distanceAvailable}
         value={
           maxDistance < L.distance.max
             ? `≤ ${maxDistance} mi`
@@ -477,7 +480,7 @@ export default function FilterModal({
   const renderSub = () => {
     switch (screen) {
       case "featured":
-        return SORT_OPTIONS.map((option) => (
+        return SORT_OPTIONS.filter((option) => distanceAvailable || option.key !== "distance").map((option) => (
           <Checkbox
             key={option.key}
             label={option.label}

@@ -66,6 +66,10 @@ public class User {
     @Column(name = "auth_provider", length = 20)
     private String authProvider;
 
+    // Changed after password recovery so all previously issued JWTs become invalid.
+    @Column(name = "auth_version", length = 36)
+    private String authVersion;
+
     // Google's stable id for this person (the "sub" in their ID token). Null if never linked.
     @Column(name = "google_subject", unique = true)
     private String googleSubject;
@@ -92,6 +96,10 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
     @JsonIgnore
     private List<RefreshToken> refreshTokens = new ArrayList<>();
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private PasswordResetCode resetCode;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE, orphanRemoval = true)
     @JsonIgnore

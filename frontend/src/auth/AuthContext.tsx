@@ -8,6 +8,8 @@ import React, {
 } from "react";
 import * as SecureStore from "expo-secure-store";
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
+import Constants from "expo-constants";
+import { Platform } from "react-native";
 import api from "../services/api";
 
 const TOKEN_KEY = "auth_token";
@@ -40,7 +42,9 @@ type AuthContextValue = {
   token: string | null;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
+  googleLogin: () => Promise<boolean>;
   signOut: () => Promise<void>;
+  updateProfileName: (name: string) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -278,6 +282,52 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const googleLogin = async (): Promise<boolean> => {
+    if (Constants.appOwnership === "expo") {
+      throw new Error("Google sign-in needs a development build. It is unavailable in Expo Go.");
+    }
+    if (Platform.OS === "web") {
+      throw new Error("Google sign-in is currently available in the iOS and Android apps.");
+    }
+
+    const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+    const iosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
+    if (!webClientId || (Platform.OS === "ios" && !iosClientId)) {
+      throw new Error("Google sign-in client IDs are missing from the app configuration.");
+    }
+
+    // Import the native module only when requested, so Expo Go can still run
+    // the email/password screens.
+    const { GoogleSignin, isSuccessResponse } =
+      await import("@react-native-google-signin/google-signin");
+    GoogleSignin.configure({ webClientId, ...(iosClientId ? { iosClientId } : {}) });
+    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    const result = await GoogleSignin.signIn();
+    if (!isSuccessResponse(result)) return false;
+    const idToken = result.data.idToken;
+    if (!idToken) {
+      throw new Error("Google did not return an ID token. Check the Web client ID.");
+    }
+
+    try {
+      const response = await api.post<SessionResponse>("/api/auth/google", { idToken });
+      generation.current += 1;
+      await saveSession(response.data);
+      return true;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        if (error.response) {
+          throw new Error(
+            (error.response.data as { message?: string })?.message ??
+              "Google sign-in failed.",
+          );
+        }
+        throw new Error("Can't reach the server. Check your connection and try again.");
+      }
+      throw error;
+    }
+  };
+
   const signOut = async () => {
     const value = refreshRef.current;
 
@@ -293,9 +343,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const updateProfileName = async (name: string) => {
+    if (!user) return;
+    const nextUser = { ...user, name };
+    await SecureStore.setItemAsync(USER_KEY, JSON.stringify(nextUser));
+    setUser(nextUser);
+  };
+
   return (
     <AuthContext.Provider
-      value={{ status, user, token, login, register, signOut }}
+      value={{ status, user, token, login, register, googleLogin, signOut, updateProfileName }}
     >
       {children}
     </AuthContext.Provider>

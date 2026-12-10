@@ -86,6 +86,7 @@ export default function ChangePassword() {
   const { token } = useAuth();
 
   const [signInMethod, setSignInMethod] = useState<SignInMethod | null>(null);
+  const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [currentPassword, setCurrentPassword] = useState("");
@@ -96,20 +97,20 @@ export default function ChangePassword() {
 
   useEffect(() => {
     if (!token) {
-      // Not signed in: show the form anyway, as with a load failure.
-      setSignInMethod("password");
+      setSignInMethod(null);
       setLoading(false);
       return;
     }
     let active = true;
+    setLoading(true);
+    setLoadError(false);
 
     getAccount(token)
       .then((account) => {
         if (active) setSignInMethod(account.signInMethod);
       })
       .catch(() => {
-        // If the account can't load, show the form anyway.
-        if (active) setSignInMethod("password");
+        if (active) setLoadError(true);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -123,7 +124,12 @@ export default function ChangePassword() {
   const longEnough = newPassword.length >= MIN_LENGTH;
   const matches = newPassword.length > 0 && newPassword === confirmPassword;
   const canSubmit =
-    currentPassword.length > 0 && longEnough && matches && !saving;
+    !!token &&
+    signInMethod === "password" &&
+    currentPassword.length > 0 &&
+    longEnough &&
+    matches &&
+    !saving;
 
   const handleSubmit = async () => {
     if (!canSubmit) return;
@@ -131,7 +137,8 @@ export default function ChangePassword() {
     setSaving(true);
     setError(null);
     try {
-      await changePassword(currentPassword, newPassword);
+      if (!token) throw new Error("Please log in again.");
+      await changePassword(token, currentPassword, newPassword);
       Alert.alert("Password updated", "Your password was changed.", [
         { text: "OK", onPress: () => navigation.goBack() },
       ]);
@@ -176,15 +183,25 @@ export default function ChangePassword() {
         <ActivityIndicator style={styles.loading} color={theme.icon} />
       )}
 
-      {!loading && !usesPassword && (
+      {!loading && !token && (
+        <Text style={styles.description}>Log in to change your password.</Text>
+      )}
+
+      {!loading && !!token && loadError && (
+        <Text style={styles.description}>
+          Couldn't load your account. Reopen this screen to try again.
+        </Text>
+      )}
+
+      {!loading && !!token && !loadError && !usesPassword && (
         <Text style={styles.description}>
           Your account signs in with{" "}
-          {signInMethod === "apple" ? "Apple" : "Google"}, so there is no
+          Google, so there is no
           password to change here.
         </Text>
       )}
 
-      {!loading && usesPassword && (
+      {!loading && !!token && !loadError && usesPassword && (
         <>
           <Text style={styles.description}>
             Enter your current password, then choose a new one.

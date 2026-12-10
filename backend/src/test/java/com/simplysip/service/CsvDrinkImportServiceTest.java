@@ -1,5 +1,9 @@
 package com.simplysip.service;
 
+import com.simplysip.config.ImportProperties;
+import com.simplysip.model.Location;
+import com.simplysip.repository.DrinkRepository;
+import com.simplysip.repository.DrinkSizeRepository;
 import com.simplysip.service.CsvDrinkImportService.FileReport;
 import com.simplysip.service.CsvDrinkImportService.ImportSummary;
 import com.simplysip.service.CsvDrinkImportService.PreparedRow;
@@ -8,12 +12,74 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.nullable;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 class CsvDrinkImportServiceTest {
+
+    @Test
+    @DisplayName("Contradictory nutrition is rejected before drink or size writes")
+    void impossibleNutritionDoesNotWriteToRepositories() {
+        for (RawRow row : List.of(
+                nutritionRow("100", "15", "20", "15"), // fat alone exceeds calories
+                nutritionRow("100", "1", "20", "23"),  // sugar exceeds carbs beyond rounding
+                nutritionRow("100", "-1", "20", "15"))) {
+            DrinkRepository drinks = mock(DrinkRepository.class);
+            DrinkSizeRepository sizes = mock(DrinkSizeRepository.class);
+            CsvDrinkImportService service = new CsvDrinkImportService(
+                    new ImportProperties(), null, drinks, sizes, null, null);
+            ImportSummary summary = new ImportSummary();
+            FileReport report = new FileReport("test.csv");
+            Location location = new Location();
+            location.setLatitude(34.0);
+            location.setLongitude(-118.0);
+
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                    () -> service.importPreparedRow(new PreparedRow(row, null),
+                            Map.of("test cafe", location), Map.of(), Map.of(), summary, report));
+
+            assertTrue(error.getMessage().contains("Matcha"));
+            assertTrue(error.getMessage().contains("Large"));
+            assertEquals(1, summary.qualityFlags);
+            verifyNoInteractions(drinks, sizes);
+        }
+    }
+
+    @Test
+    @DisplayName("A two-gram sugar/carbohydrate rounding difference still imports")
+    void roundedNutritionStillImports() {
+        DrinkRepository drinks = mock(DrinkRepository.class);
+        DrinkSizeRepository sizes = mock(DrinkSizeRepository.class);
+        when(drinks.findByLocationAndNameIgnoreCase(any(), any())).thenReturn(Optional.empty());
+        when(drinks.save(any())).thenAnswer(call -> call.getArgument(0));
+        when(sizes.findByDrinkAndSizeNameAndVariantLabel(any(), any(), nullable(String.class)))
+                .thenReturn(Optional.empty());
+        when(sizes.save(any())).thenAnswer(call -> call.getArgument(0));
+        CsvDrinkImportService service = new CsvDrinkImportService(
+                new ImportProperties(), null, drinks, sizes, null, null);
+        Location location = new Location();
+        location.setLatitude(34.0);
+        location.setLongitude(-118.0);
+        ImportSummary summary = new ImportSummary();
+
+        service.importPreparedRow(new PreparedRow(nutritionRow("100", "1", "20", "22"), null),
+                Map.of("test cafe", location), Map.of(), Map.of(), summary, new FileReport("test.csv"));
+
+        assertEquals(0, summary.qualityFlags);
+        verify(drinks).save(any());
+        verify(sizes).save(any());
+    }
 
     @Test
     @DisplayName("Blank size becomes Standard; single-row size keeps null variantLabel")
@@ -111,6 +177,13 @@ class CsvDrinkImportServiceTest {
 
     private static CsvDrinkImportService newService() {
         return new CsvDrinkImportService(null, null, null, null, null, null);
+    }
+
+    private static RawRow nutritionRow(String calories, String fat, String carbs, String sugar) {
+        return new RawRow(
+                2, "Test Cafe", "Shakes", "Matcha", "Large", "21", "8.25",
+                calories, fat, null, null, carbs, sugar, null, null,
+                "none", "Oat milk", null, null, null);
     }
 
     private static RawRow row(

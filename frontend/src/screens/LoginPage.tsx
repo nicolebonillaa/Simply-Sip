@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
   Alert,
 } from "react-native";
-import { Feather, FontAwesome5 } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
 import { useTheme, type Theme } from "../theme/ThemeProvider";
 import { useNavigation } from "@react-navigation/native";
 import GoogleLogo from "../components/GoogleLogo";
@@ -26,7 +26,7 @@ const LoginPage = () => {
 
   const styles = createStyles(theme);
 
-  const { login } = useAuth();
+  const { login, googleLogin } = useAuth();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{
@@ -52,6 +52,20 @@ const LoginPage = () => {
       navigation.goBack();
     } catch (e: any) {
       setError(e.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    if (submitting) return;
+    setError(null);
+    setSubmitting(true);
+    try {
+      const signedIn = await googleLogin();
+      if (signedIn) navigation.goBack();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Google sign-in failed.");
     } finally {
       setSubmitting(false);
     }
@@ -98,12 +112,7 @@ const LoginPage = () => {
         </View>
 
         <View style={styles.inputGroup}>
-          <View style={styles.passwordHeader}>
-            <Text style={styles.label}>Password</Text>
-            <Pressable onPress={() => console.log("Forgot password pressed")}>
-              <Text style={styles.forgotPassword}>Forgot Password?</Text>
-            </Pressable>
-          </View>
+          <Text style={styles.label}>Password</Text>
 
           <View style={styles.passwordContainer}>
             <TextInput
@@ -130,6 +139,15 @@ const LoginPage = () => {
           {fieldErrors.password && (
             <Text style={styles.errorText}>{fieldErrors.password}</Text>
           )}
+          <Pressable
+            style={styles.forgotPasswordLink}
+            onPress={() => navigation.navigate("ForgotPassword" as never)}
+            accessibilityRole="button"
+            accessibilityLabel="Forgot password"
+            hitSlop={10}
+          >
+            <Text style={styles.forgotPassword}>Forgot Password?</Text>
+          </Pressable>
         </View>
         {error && <Text style={styles.errorText}>{error}</Text>}
         <Pressable
@@ -156,19 +174,15 @@ const LoginPage = () => {
       <View style={styles.socialButtons}>
         <Pressable
           style={styles.socialButton}
-          onPress={() => console.log("Google pressed")}
+          onPress={handleGoogleLogin}
+          disabled={submitting}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: submitting }}
         >
           <GoogleLogo />
           <Text style={styles.socialButtonText}>Continue with Google</Text>
         </Pressable>
 
-        <Pressable
-          style={styles.socialButton}
-          onPress={() => console.log("Apple pressed")}
-        >
-          <FontAwesome5 name="apple" size={22} color={theme.text} />
-          <Text style={styles.socialButtonText}>Continue with Apple</Text>
-        </Pressable>
       </View>
 
       {/* Sign up link */}
@@ -229,10 +243,8 @@ const createStyles = (theme: Theme) =>
       fontSize: 16,
       color: theme.text,
     },
-    passwordHeader: {
-      flexDirection: "row",
-      justifyContent: "space-between",
-      alignItems: "center",
+    forgotPasswordLink: {
+      alignSelf: "flex-end",
     },
     forgotPassword: {
       color: theme.button,

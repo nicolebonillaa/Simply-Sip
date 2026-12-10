@@ -14,7 +14,8 @@ import { useRoute, useNavigation, type RouteProp } from "@react-navigation/nativ
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { isAxiosError } from "axios";
-import { CSUN, distanceInMiles } from "../data/mapData";
+import { distanceInMiles } from "../data/mapData";
+import { useDeviceLocation } from "../location/DeviceLocationContext";
 import { getDrinkById } from "../services/drinks";
 import { createDrinkReview, getDrinkReviews, type DrinkReview } from "../services/reviews";
 import { useAuth } from "../auth/AuthContext";
@@ -41,6 +42,7 @@ type DrinkDetailsRoute = RouteProp<{ DrinkDetails: { drinkId: number } }, "Drink
 
 export default function DrinkDetails() {
     const { theme } = useTheme();
+    const { coords } = useDeviceLocation();
     const styles = useMemo(() => makeStyles(theme), [theme]);
     const { status, token } = useAuth();
     const { drinks: favoriteDrinks, loading: favoritesLoading, error: favoritesError, pendingDrinkIds, toggleDrink } = useFavorites();
@@ -143,7 +145,7 @@ export default function DrinkDetails() {
         Number.isFinite(location.latitude) &&
         Number.isFinite(location.longitude);
     const distance =
-        hasCoordinates && location ? distanceInMiles(CSUN, location) : null;
+        hasCoordinates && location && coords ? distanceInMiles(coords, location) : null;
 
     const average = reviews.length
         ? (reviews.reduce((total, item) => total + item.rating, 0) / reviews.length).toFixed(1)
@@ -259,7 +261,7 @@ export default function DrinkDetails() {
                             <Text style={styles.locationText}>
                                 {location?.name ?? "Café not listed"}
                                 {distance !== null
-                                    ? ` | ${distance.toFixed(1)} mi from CSUN`
+                                    ? ` | ${distance.toFixed(1)} mi away`
                                     : ""}
                             </Text>
                             {selectedSize?.price != null && (

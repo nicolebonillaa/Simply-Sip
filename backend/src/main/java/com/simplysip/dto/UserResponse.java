@@ -11,6 +11,7 @@ public class UserResponse {
     private final Long id;
     private final String name;
     private final String username;
+    private final String signInMethod;
     private final String email;
     private final String photoUrl;
     private final LocalDateTime createdAt;
@@ -20,6 +21,7 @@ public class UserResponse {
         this.id = user.getId();
         this.name = user.getName();
         this.username = user.getUsername();
+        this.signInMethod = "GOOGLE".equalsIgnoreCase(user.getAuthProvider()) ? "google" : "password";
         this.email = user.getEmail();
         this.photoUrl = user.getPhotoUrl();
         this.createdAt = user.getCreatedAt();

@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+
+tool_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+MAVEN_BASEDIR=$(CDPATH= cd -- "$tool_dir/../../backend" && pwd)
+export MAVEN_BASEDIR
+cd "$tool_dir"
+exec "$MAVEN_BASEDIR/mvnw" -f "$tool_dir/pom.xml" "$@"

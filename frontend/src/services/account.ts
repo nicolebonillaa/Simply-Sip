@@ -1,14 +1,14 @@
-// Mock account service for the Account Information and Change Password screens.
 import { isAxiosError } from "axios";
 import api from "./api";
 import { getCurrentUser } from "./users";
 import type { User } from "../types";
-export type SignInMethod = "password" | "google" | "apple";
+
+export type SignInMethod = "password" | "google";
 
 export interface AccountProfile {
   id: number;
   name: string;
-  username: string; // shown on ratings and reviews instead of the full name
+  username: string;
   email: string;
   signInMethod: SignInMethod;
   photoUri: string | null;
@@ -19,31 +19,15 @@ export interface UpdateAccountInput {
   username: string;
 }
 
-const USE_MOCK = true;
-
-// Change this to "google" or "apple" to see how the screens look for those users.
-const MOCK_SIGN_IN_METHOD: SignInMethod = "password";
-
-let mockProfile: AccountProfile = {
-  id: 1,
-  name: "Alex Smith",
-  username: "alexsips",
-  email: "alex@example.com",
-  signInMethod: MOCK_SIGN_IN_METHOD,
-  photoUri: null,
-};
-
-const delay = (ms = 500) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-
 const photoUrlFor = (path: string | null | undefined) =>
   path ? `${api.defaults.baseURL}${path}` : null;
 
-// username and signInMethod come from the mock until the backend supports them.
 const toProfile = (me: User): AccountProfile => ({
-  ...mockProfile,
   id: me.id,
   name: me.name,
+  username: me.username ?? "",
   email: me.email,
+  signInMethod: me.signInMethod ?? "password",
   photoUri: photoUrlFor(me.photoUrl),
 });
 
@@ -54,7 +38,7 @@ function friendlyError(error: unknown, fallback: string): Error {
     }
     return new Error("Can't reach the server. Check your connection and try again.");
   }
-  return new Error(fallback);
+  return error instanceof Error ? error : new Error(fallback);
 }
 
 export async function getAccount(token: string): Promise<AccountProfile> {
@@ -66,21 +50,17 @@ export async function getAccount(token: string): Promise<AccountProfile> {
 }
 
 export async function updateAccount(
+  token: string,
   input: UpdateAccountInput,
 ): Promise<AccountProfile> {
-  if (USE_MOCK) {
-    await delay();
-    mockProfile = {
-      ...mockProfile,
-      name: input.name,
-      username: input.username,
-    };
-    return { ...mockProfile };
+  try {
+    const { data } = await api.put<User>("/api/users/me", input, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return toProfile(data);
+  } catch (error) {
+    throw friendlyError(error, "Couldn't save your account.");
   }
-
-  // TODO real: call updateUser(userId, { name }, token) from services/users.ts, plus
-  // whatever endpoint saves the username.
-  throw new Error("Not connected to the backend yet.");
 }
 
 export async function updatePhoto(
@@ -109,31 +89,25 @@ export async function updatePhoto(
 }
 
 export async function changePassword(
+  token: string,
   currentPassword: string,
   newPassword: string,
 ): Promise<void> {
-  if (USE_MOCK) {
-    await delay();
-    // Type "wrong" as the current password to test the error message.
-    if (currentPassword === "wrong") {
-      throw new Error("Your current password is incorrect.");
-    }
-    return;
+  try {
+    await api.post("/api/users/me/password", { currentPassword, newPassword }, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch (error) {
+    throw friendlyError(error, "Couldn't change your password.");
   }
-
-  // TODO real: ask the backend for a change-password endpoint that checks the
-  // current password before saving the new one.
-  void newPassword;
-  throw new Error("Not connected to the backend yet.");
 }
 
-export async function deleteAccount(): Promise<void> {
-  if (USE_MOCK) {
-    await delay();
-    return;
+export async function deleteAccount(token: string): Promise<void> {
+  try {
+    await api.delete("/api/users/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch (error) {
+    throw friendlyError(error, "Couldn't delete your account.");
   }
-
-  // TODO real: call the backend's delete-account endpoint, then clear the saved
-  // login (token) so the app treats the user as signed out.
-  throw new Error("Not connected to the backend yet.");
 }

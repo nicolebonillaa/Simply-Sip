@@ -1,15 +1,20 @@
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import MapView from "react-native-maps";
-import DrinkMarker from "./DrinkMarker";
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import MapView, { Marker } from "react-native-maps";
+import { Ionicons } from "@expo/vector-icons";
 import { CSUN_REGION, MapSpot } from "../data/mapData";
+import { useTheme } from "../theme/ThemeProvider";
+import { useDeviceLocation } from "../location/DeviceLocationContext";
 
 type Props = {
   spots: MapSpot[];
   onPress: () => void;
+  style?: StyleProp<ViewStyle>;
 };
 
-export default function MapPreview({ spots, onPress }: Props) {
+export default function MapPreview({ spots, onPress, style }: Props) {
+  const { theme } = useTheme();
+  const { coords } = useDeviceLocation();
   const region = spots.length === 1
     ? {
         latitude: spots[0].latitude,
@@ -20,7 +25,7 @@ export default function MapPreview({ spots, onPress }: Props) {
     : CSUN_REGION;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, style]}>
       <MapView
         style={styles.map}
         initialRegion={region}
@@ -29,14 +34,19 @@ export default function MapPreview({ spots, onPress }: Props) {
         rotateEnabled={false}
         pitchEnabled={false}
         pointerEvents="none"
+        showsUserLocation={coords !== null}
       >
         {spots.map((spot) => (
-          <DrinkMarker key={spot.id} spot={spot} />
+          <Marker key={spot.id} coordinate={{ latitude: spot.latitude, longitude: spot.longitude }}>
+            <View style={[styles.previewPin, { backgroundColor: theme.background, borderColor: theme.button }]}>
+              <Ionicons name="cafe" size={15} color={theme.button} />
+            </View>
+          </Marker>
         ))}
       </MapView>
 
       <Pressable style={styles.overlay} onPress={onPress}>
-        <Text style={styles.overlayText}>Tap to open full map</Text>
+        <Text style={styles.overlayText}>View map ↗</Text>
       </Pressable>
     </View>
   );
@@ -62,5 +72,9 @@ const styles = StyleSheet.create({
   },
   overlayText: {
     fontWeight: "600",
+  },
+  previewPin: {
+    width: 31, height: 31, borderRadius: 16, borderWidth: 2,
+    alignItems: "center", justifyContent: "center",
   },
 });

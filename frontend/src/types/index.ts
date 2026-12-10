@@ -75,6 +75,8 @@ export interface NutritionFacts {
 export interface User {
   id: number;
   name: string;
+  username?: string | null;
+  signInMethod?: "password" | "google";
   email: string;
   photoUrl?: string | null;
   createdAt: string;

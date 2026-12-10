@@ -33,6 +33,7 @@ const ProfilePage = () => {
       }
 
       let active = true;
+      setPhotoUri(null);
 
       getAccount(token)
         .then((account) => {
@@ -70,14 +71,13 @@ const ProfilePage = () => {
           <ActivityIndicator color={theme.icon} />
         ) : isSignedIn ? (
           <>
-            <Image
-              source={
-                photoUri
-                  ? { uri: photoUri }
-                  : require("../../assets/images/profile-picture.png")
-              }
-              style={styles.avatar}
-            />
+            {photoUri ? (
+              <Image source={{ uri: photoUri }} style={styles.avatar} />
+            ) : (
+              <View style={styles.avatar} accessibilityLabel="No profile photo">
+                <Feather name="user" size={64} color={theme.icon} />
+              </View>
+            )}
 
             <Text style={styles.name}>{user?.name}</Text>
           </>

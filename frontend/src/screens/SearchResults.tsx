@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Alert,
   FlatList,
+  Linking,
   Pressable,
   StyleSheet,
   Text,
@@ -15,12 +16,12 @@ import {
   useRoute,
 } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
-import * as Location from "expo-location";
 
 import MapPreview from "../components/MapPreview";
 import CafeDrinkImage from "../components/CafeDrinkImage";
 import FilterModal from "./FilterModal";
 import { CSUN, distanceInMiles } from "../data/mapData";
+import { useDeviceLocation } from "../location/DeviceLocationContext";
 import type { MapSpot } from "../data/mapData";
 import { useTheme } from "../theme/ThemeProvider";
 import type { Theme } from "../theme/ThemeProvider";
@@ -36,7 +37,6 @@ import {
   selectDisplaySize,
   supportedFilters,
   toDrinkParams,
-  type LatLng,
 } from "../utils/filters";
 
 export default function SearchResults() {
@@ -80,43 +80,27 @@ function SearchResultsContent({
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
   const [filterVisible, setFilterVisible] = useState(false);
-  const [deviceCoords, setDeviceCoords] = useState<LatLng | null>(null);
-  const [findingLocation, setFindingLocation] = useState(false);
-  const origin = deviceCoords ?? CSUN;
-  const originName = deviceCoords ? "your location" : "CSUN";
-
-  const useMyLocation = async () => {
-    if (deviceCoords) {
-      setDeviceCoords(null);
-      return;
-    }
-    setFindingLocation(true);
-    try {
-      const permission = await Location.requestForegroundPermissionsAsync();
-      if (permission.status !== "granted") {
-        Alert.alert("Location unavailable", "Search is still centered on CSUN. You can allow location in your device settings.");
-        return;
-      }
-      const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-      setDeviceCoords({ latitude: position.coords.latitude, longitude: position.coords.longitude });
-    } catch {
-      Alert.alert("Location unavailable", "Could not get your position. Search is still centered on CSUN.");
-    } finally {
-      setFindingLocation(false);
-    }
-  };
+  const { coords, status: locationStatus, canAskAgain, refresh: refreshLocation } = useDeviceLocation();
+  const origin = coords ?? CSUN; // Campus is used only to bound the catalogue when location is off.
+  const distanceAvailable = coords !== null && locationStatus === "granted";
+  const effectiveFilters = useMemo(() => distanceAvailable ? request.filters : {
+    ...request.filters,
+    maxDistance: null,
+    sort: request.filters.sort.filter((sort) => sort !== "distance"),
+  }, [request.filters, distanceAvailable]);
 
   useEffect(() => {
     let active = true;
 
     async function loadResults() {
+      if (locationStatus === "checking") return;
       setLoading(true);
       setError(null);
       setDrinks([]);
 
       try {
         const items = await getDrinks(
-          toDrinkParams(request.query, request.filters, origin),
+          toDrinkParams(request.query, effectiveFilters, origin),
         );
 
         if (active) setDrinks(items);
@@ -136,7 +120,7 @@ function SearchResultsContent({
     return () => {
       active = false;
     };
-  }, [request, retry, deviceCoords]);
+  }, [request, retry, coords, locationStatus, effectiveFilters]);
 
   useEffect(() => {
     const next = query.trim();
@@ -150,8 +134,9 @@ function SearchResultsContent({
   }, [query, request.query]);
 
   const results = useMemo(
-  () => applyFilters(drinks, request.filters, origin),
-  [drinks, request.filters, deviceCoords],
+  () => applyFilters(drinks.filter((drink) => drink.location &&
+    distanceInMiles(CSUN, drink.location) <= 2), effectiveFilters, origin),
+  [drinks, effectiveFilters, coords],
 );
 
   const mapSpots = useMemo(() => {
@@ -180,8 +165,10 @@ function SearchResultsContent({
     JSON.stringify(filters) !==
     JSON.stringify(request.filters);
 
-  const activeCount = countActiveFilters(filters);
-  const appliedTags = describeFilters(request.filters);
+  const activeCount = countActiveFilters(distanceAvailable ? filters : {
+    ...filters, maxDistance: null, sort: filters.sort.filter((sort) => sort !== "distance"),
+  });
+  const appliedTags = describeFilters(effectiveFilters);
 
   const runSearch = () => {
     setRequest({
@@ -260,29 +247,26 @@ function SearchResultsContent({
         </View>
       </View>
 
-      <View style={styles.chipRow}>
-        <View style={[styles.chip, styles.chipActive]}>
-          <Text
-            style={[
-              styles.chipText,
-              styles.chipTextActive,
-            ]}
-          >
-            Within {request.filters.maxDistance ?? 2} miles of {originName}
-          </Text>
-        </View>
-        <Pressable
-          style={styles.chip}
-          onPress={() => { void useMyLocation(); }}
-          disabled={findingLocation}
-          accessibilityRole="button"
-          accessibilityLabel={deviceCoords ? "Search near CSUN" : "Search near my location"}
-        >
-          <Text style={styles.chipText}>
-            {findingLocation ? "Finding location…" : deviceCoords ? "Use CSUN" : "Use my location"}
-          </Text>
-        </Pressable>
+      <View style={styles.locationRow}>
+        <Ionicons name="location-outline" size={16} color={theme.icon} />
+        <Text style={styles.locationText}>
+          {locationStatus === "checking" ? "Finding your location…" : distanceAvailable ? "Near you" : "Simply Sip area · Northridge"}
+        </Text>
+        <Text style={styles.radiusText}>
+          {distanceAvailable ? `${request.filters.maxDistance ?? 2} mi area` : "Campus cafés"}
+        </Text>
       </View>
+      {!distanceAvailable && locationStatus !== "checking" && (
+        <View style={styles.locationBanner}>
+          <View style={styles.locationBannerCopy}>
+            <Text style={styles.locationBannerTitle}>See what's near you</Text>
+            <Text style={styles.locationBannerMessage}>Allow location to see distances and nearby results.</Text>
+          </View>
+          <Pressable onPress={() => { void (canAskAgain ? refreshLocation() : Linking.openSettings()); }} style={styles.locationBannerButton} accessibilityRole="button" accessibilityLabel={canAskAgain ? "Enable location" : "Open location settings"}>
+            <Text style={styles.locationBannerButtonText}>{canAskAgain ? "Enable" : "Settings"}</Text>
+          </Pressable>
+        </View>
+      )}
 
       {appliedTags.length > 0 && (
         <View style={styles.tagRow}>
@@ -296,6 +280,7 @@ function SearchResultsContent({
 
       {!loading && !error && mapSpots.length > 0 && (
         <MapPreview
+          style={styles.mapPreview}
           spots={mapSpots}
           onPress={() =>
             navigation.navigate("MapScreen", {
@@ -307,7 +292,7 @@ function SearchResultsContent({
 
       <View style={styles.headingRow}>
         <Text style={styles.heading}>
-          Drinks near {originName}
+          {distanceAvailable ? "Drinks near you" : "Explore drinks"}
         </Text>
 
         {!loading && !error && (
@@ -340,7 +325,7 @@ function SearchResultsContent({
                 />
                 <Text style={styles.stateTitle}>Searching for drinks</Text>
                 <Text style={styles.stateMessage}>
-                  Checking drinks near CSUN…
+                  Finding drinks in your area…
                 </Text>
               </>
             ) : error ? (
@@ -371,10 +356,20 @@ function SearchResultsContent({
                 <View style={styles.stateIcon}>
                   <Ionicons name="search-outline" size={38} color={theme.icon} />
                 </View>
-                <Text style={styles.stateTitle}>No drinks found</Text>
-                <Text style={styles.stateMessage}>
-                  Try a different search or remove a filter.
+                <Text style={styles.stateTitle}>
+                  {coords && distanceAvailable && distanceInMiles(CSUN, coords) > 2 ? "You're outside our area" : "No drinks found"}
                 </Text>
+                <Text style={styles.stateMessage}>
+                  {coords && distanceAvailable && distanceInMiles(CSUN, coords) > 2
+                    ? "Simply Sip currently features cafés around CSUN. Explore the map or check back when you're nearby."
+                    : "Try a different search or remove a filter."}
+                </Text>
+                {coords && distanceAvailable && distanceInMiles(CSUN, coords) > 2 && (
+                  <Pressable style={styles.retryButton} onPress={() => navigation.navigate("MapScreen")}
+                    accessibilityRole="button" accessibilityLabel="Explore cafés around CSUN">
+                    <Text style={styles.retryText}>Explore campus cafés</Text>
+                  </Pressable>
+                )}
                 {(request.filters.maxCalories !== null || request.filters.maxSugar !== null || request.filters.allergens.length > 0) && (
                   <Text style={styles.stateMessage}>
                     Drinks without published nutrition or allergen information may be excluded by your filters.
@@ -392,8 +387,8 @@ function SearchResultsContent({
 
           const nutrition = displayedSize?.nutritionFacts;
 
-          const distance = item.location
-            ? distanceInMiles(origin, item.location)
+          const distance = coords && distanceAvailable && item.location
+            ? distanceInMiles(coords, item.location)
             : null;
 
           const nutritionText = [
@@ -414,35 +409,10 @@ function SearchResultsContent({
                 style={styles.photo}
                 label={`${item.name} photo`}
                 fallback={<Ionicons name="cafe-outline" size={34} color={theme.subtext} />}
-              >
-
-                <Pressable
-                  style={styles.saveButton}
-                  onPress={() => { void toggleSaved(item.id); }}
-                  disabled={pendingDrinkIds.includes(item.id) || (status === "signedIn" && favoritesLoading)}
-                  accessibilityRole="button"
-                  accessibilityLabel={
-                    isSaved
-                      ? "Remove drink from favorites"
-                      : "Save drink to favorites"
-                  }
-                  accessibilityState={{
-                    selected: isSaved,
-                  }}
-                >
-                  <Ionicons
-                    name={
-                      isSaved
-                        ? "bookmark"
-                        : "bookmark-outline"
-                    }
-                    size={18}
-                    color={theme.icon}
-                  />
-                </Pressable>
-              </CafeDrinkImage>
+              />
 
               <Pressable
+                style={styles.cardText}
                 onPress={() => navigation.navigate("DrinkDetails", { drinkId: item.id })}
                 accessibilityRole="button"
                 accessibilityLabel={`View ${item.name} details`}
@@ -452,20 +422,25 @@ function SearchResultsContent({
                   {item.location?.name ?? "Café unavailable"}
                 </Text>
                 <Text style={styles.meta}>
-                  {[
-                    item.category,
-                    distance !== null
-                      ? `${distance.toFixed(2)} mi from ${originName}`
-                      : null,
-                  ].filter(Boolean).join(" · ")}
+                  {distance !== null ? `${distance.toFixed(1)} mi away · ` : ""}
+                  {displayedSize?.price != null ? `$${displayedSize.price.toFixed(2)}` : item.category}
                 </Text>
                 <Text style={styles.meta}>
                   {[
                     displayedSize?.sizeName,
-                    displayedSize?.price != null ? `$${displayedSize.price.toFixed(2)}` : null,
                     nutritionText,
-                  ].filter(Boolean).join(" · ") || "Size and nutrition information unavailable"}
+                  ].filter(Boolean).join(" · ") || item.category}
                 </Text>
+              </Pressable>
+              <Pressable
+                style={styles.saveButton}
+                onPress={() => { void toggleSaved(item.id); }}
+                disabled={pendingDrinkIds.includes(item.id) || (status === "signedIn" && favoritesLoading)}
+                accessibilityRole="button"
+                accessibilityLabel={isSaved ? "Remove drink from favorites" : "Save drink to favorites"}
+                accessibilityState={{ selected: isSaved }}
+              >
+                <Ionicons name={isSaved ? "bookmark" : "bookmark-outline"} size={21} color={theme.icon} />
               </Pressable>
             </View>
           );
@@ -477,7 +452,8 @@ function SearchResultsContent({
           <FilterModal
             visible={filterVisible}
             initialFilters={filters}
-            distanceOriginName={originName}
+            distanceOriginName="your location"
+            distanceAvailable={distanceAvailable}
             onClose={() => setFilterVisible(false)}
             onApply={(selectedFilters) => {
               const nextFilters =
@@ -507,6 +483,7 @@ const makeStyles = (t: Theme) =>
       paddingHorizontal: 16,
       paddingBottom: 120,
     },
+    mapPreview: { height: 176, borderRadius: 18 },
     searchRow: {
       marginTop: 8,
     },
@@ -558,31 +535,21 @@ const makeStyles = (t: Theme) =>
       fontSize: 10,
       fontWeight: "700",
     },
-    chipRow: {
-      flexDirection: "row",
-      flexWrap: "wrap",
-      gap: 8,
-      marginTop: 12,
+    locationRow: {
+      flexDirection: "row", alignItems: "center", gap: 7, marginTop: 16, marginHorizontal: 2,
+      marginBottom: 14,
     },
-    chip: {
-      height: 34,
-      paddingHorizontal: 14,
-      borderRadius: 17,
-      backgroundColor: t.chip,
-      alignItems: "center",
-      justifyContent: "center",
+    locationText: { color: t.text, fontSize: 13, fontWeight: "600", flex: 1 },
+    radiusText: { color: t.subtext, fontSize: 12 },
+    locationBanner: {
+      flexDirection: "row", alignItems: "center", gap: 12,
+      backgroundColor: t.band, borderRadius: 14, padding: 13, marginBottom: 14,
     },
-    chipActive: {
-      backgroundColor: t.chipActive,
-    },
-    chipText: {
-      fontSize: 13,
-      fontWeight: "500",
-      color: t.chipText,
-    },
-    chipTextActive: {
-      color: t.chipActiveText,
-    },
+    locationBannerCopy: { flex: 1 },
+    locationBannerTitle: { color: t.text, fontSize: 13, fontWeight: "700" },
+    locationBannerMessage: { color: t.subtext, fontSize: 12, marginTop: 3 },
+    locationBannerButton: { backgroundColor: t.button, borderRadius: 10, paddingVertical: 9, paddingHorizontal: 12 },
+    locationBannerButtonText: { color: t.buttonText, fontWeight: "700", fontSize: 12 },
     tagRow: {
       flexDirection: "row",
       flexWrap: "wrap",
@@ -617,10 +584,12 @@ const makeStyles = (t: Theme) =>
       color: t.subtext,
     },
     card: {
-      marginBottom: 20,
+      flexDirection: "row", alignItems: "center", gap: 14,
+      paddingVertical: 16, borderTopWidth: 1, borderTopColor: t.divider,
     },
     photo: {
-      height: 150,
+      width: 92,
+      height: 96,
       borderRadius: 14,
       backgroundColor: t.band,
       alignItems: "center",
@@ -632,20 +601,17 @@ const makeStyles = (t: Theme) =>
       height: "100%",
     },
     saveButton: {
-      position: "absolute",
-      top: 10,
-      right: 10,
-      width: 36,
-      height: 36,
-      borderRadius: 18,
-      backgroundColor: t.background,
+      width: 30,
+      height: 42,
+      alignSelf: "flex-start",
       alignItems: "center",
       justifyContent: "center",
     },
+    cardText: { flex: 1 },
     name: {
       fontSize: 17,
       fontWeight: "600",
-      marginTop: 10,
+      marginBottom: 5,
       color: t.text,
     },
     metaRow: {

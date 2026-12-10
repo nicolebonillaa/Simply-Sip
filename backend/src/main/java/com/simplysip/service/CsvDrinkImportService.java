@@ -236,7 +236,7 @@ public class CsvDrinkImportService {
         return prepared;
     }
 
-    private void importPreparedRow(
+    void importPreparedRow(
             PreparedRow prepared,
             Map<String, Location> locationsByCafe,
             Map<String, Allergen> allergenCache,
@@ -283,9 +283,10 @@ public class CsvDrinkImportService {
         Double proteinG = parseDouble(record.proteinG);
         Double caffeineMg = parseDouble(record.caffeineMg);
 
-        flagImpossibleValues(
+        rejectImpossibleValues(
                 drinkName,
                 cafe,
+                sizeName,
                 calories,
                 totalFatG,
                 cholesterolMg,
@@ -413,9 +414,10 @@ public class CsvDrinkImportService {
         }
     }
 
-    private void flagImpossibleValues(
+    private void rejectImpossibleValues(
             String drinkName,
             String cafe,
+            String sizeName,
             Integer calories,
             Double totalFatG,
             Double cholesterolMg,
@@ -437,19 +439,27 @@ public class CsvDrinkImportService {
         if (calories != null && totalFatG != null && totalFatG * 9 > calories + 0.5) {
             String fatFlag = String.format(Locale.US, "fat_g*9 (%.1f) > calories (%d)", totalFatG * 9, calories);
             if ("Qwench".equalsIgnoreCase(cafe)) {
-                fatFlag += " (Qwench fat values look like calories from fat — flagged, not changed)";
+                fatFlag += " (Qwench fat values may be calories from fat — check source)";
             }
             flags.add(fatFlag);
             summary.cafeReports.computeIfAbsent(cafe, CafeReport::new).fatExceedsCalories++;
         }
+        // Nutrition labels can round each field independently. A difference of
+        // up to 2 g is kept; larger contradictions need source review.
+        if (carbsG != null && sugarsG != null && sugarsG > carbsG + 2) {
+            flags.add(String.format(Locale.US, "sugars_g (%.1f) > carbs_g (%.1f) by more than 2 g", sugarsG, carbsG));
+        }
         if (flags.isEmpty()) {
             return;
         }
-        String message = "Impossible values for '" + drinkName + "' at '" + cafe + "': " + String.join("; ", flags);
+        String message = "Impossible values for '" + drinkName + "' / size '" + sizeName
+                + "' at '" + cafe + "': " + String.join("; ", flags);
         summary.qualityFlags++;
         fileReport.qualityFlags.add(message);
         summary.cafeReports.computeIfAbsent(cafe, CafeReport::new).qualityFlags++;
-        log.warn(message);
+        // The caller records the row number and skip count. This runs before
+        // any drink, size, or allergen is saved.
+        throw new IllegalArgumentException(message);
     }
 
     private static boolean isNegative(Number value) {
@@ -623,7 +633,7 @@ public class CsvDrinkImportService {
         CafeReport qwench = summary.cafeReports.get("Qwench");
         if (qwench != null && qwench.fatExceedsCalories > 0) {
             log.info(
-                    "  note: Qwench fat_g values look like calories-from-fat (flagged only, not changed); count={}",
+                    "  note: Qwench fat_g values may be calories-from-fat (rows skipped pending review); count={}",
                     qwench.fatExceedsCalories);
         }
     }

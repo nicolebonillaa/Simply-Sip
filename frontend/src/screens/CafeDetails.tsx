@@ -20,7 +20,8 @@ import { useFavorites } from "../favorites/FavoritesContext";
 import MapPreview from "../components/MapPreview";
 import { openDirections } from "../utils/directions";
 import CafeDrinkImage from "../components/CafeDrinkImage";
-import { CSUN, distanceInMiles } from "../data/mapData";
+import { distanceInMiles } from "../data/mapData";
+import { useDeviceLocation } from "../location/DeviceLocationContext";
 import type { MapSpot } from "../data/mapData";
 import { getDrinks } from "../services/drinks";
 import { getLocationById } from "../services/locations";
@@ -33,6 +34,7 @@ export default function CafeDetails() {
     const navigation = useNavigation<any>();
     const route = useRoute<CafeRoute>();
     const { theme } = useTheme();
+    const { coords } = useDeviceLocation();
     const styles = useMemo(() => makeStyles(theme), [theme]);
     const locationId = route.params?.locationId;
     const { status, token } = useAuth();
@@ -112,7 +114,7 @@ export default function CafeDetails() {
         latitude: cafe.latitude,
         longitude: cafe.longitude,
     } : null;
-    const miles = mapSpot ? distanceInMiles(CSUN, mapSpot) : null;
+    const miles = mapSpot && coords ? distanceInMiles(coords, mapSpot) : null;
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -169,7 +171,7 @@ export default function CafeDetails() {
                         </View>
                         <Text style={styles.address}>{cafe.address || "Address not available"}</Text>
                         {miles !== null && (
-                            <Text style={styles.distance}>{miles.toFixed(1)} mi from CSUN</Text>
+                            <Text style={styles.distance}>{miles.toFixed(1)} mi away</Text>
                         )}
 
                         <View style={styles.section}>

@@ -45,3 +45,7 @@ yarn-error.*
 
 # Local frontend settings
 /frontend/.env
+
+# Maven builds and local scraper output
+**/target/
+/tools/scraper/output/

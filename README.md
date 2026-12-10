@@ -8,6 +8,10 @@ A mobile app for CSUN students to discover and filter drinks near campus based o
 - Backend: Java (Spring Boot), MySQL
 - API: REST with JWT authentication
 
+The local menu scraper has its own Maven project in [`tools/scraper/`](tools/scraper/).
+Its generated CSVs stay in `tools/scraper/output/` until reviewed; the API's
+reviewed import CSVs remain in `backend/src/main/resources/import/scraped/`.
+
 ## Team
 
 - Nicole Uribe — Team Lead / Scrum Master, Frontend Lead

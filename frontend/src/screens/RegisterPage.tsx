@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
   Alert,
 } from "react-native";
-import { Feather, FontAwesome5 } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
 import { useTheme, type Theme } from "../theme/ThemeProvider";
 import { useNavigation } from "@react-navigation/native";
 import GoogleLogo from "../components/GoogleLogo";
@@ -30,7 +30,7 @@ const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const { register } = useAuth();
+  const { register, googleLogin } = useAuth();
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -67,6 +67,20 @@ const RegisterPage = () => {
       );
     } catch (e: any) {
       setError(e.message || "Unable to create account.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleRegister = async () => {
+    if (submitting) return;
+    setError(null);
+    setSubmitting(true);
+    try {
+      const signedIn = await googleLogin();
+      if (signedIn) navigation.goBack();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Google sign-in failed.");
     } finally {
       setSubmitting(false);
     }
@@ -188,17 +202,13 @@ const RegisterPage = () => {
         <View style={styles.socialButtons}>
           <Pressable
             style={styles.socialButton}
-            onPress={() => console.log("Google pressed")}
+            onPress={handleGoogleRegister}
+            disabled={submitting}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: submitting }}
           >
             <GoogleLogo />
             <Text style={styles.socialButtonText}>Continue with Google</Text>
-          </Pressable>
-          <Pressable
-            style={styles.socialButton}
-            onPress={() => console.log("Apple pressed")}
-          >
-            <FontAwesome5 name="apple" size={22} color={theme.text} />
-            <Text style={styles.socialButtonText}>Continue with Apple</Text>
           </Pressable>
         </View>
         {/* Login Link */}

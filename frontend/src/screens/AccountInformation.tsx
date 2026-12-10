@@ -42,7 +42,7 @@ export default function AccountInformation() {
   const navigation = useNavigation();
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  const { token } = useAuth();
+  const { token, signOut, updateProfileName } = useAuth();
 
   const [profile, setProfile] = useState<AccountProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -118,13 +118,15 @@ export default function AccountInformation() {
         photoUri = withPhoto.photoUri;
         setNewPhotoUri(null);
       }
-      const updated = await updateAccount({
+      if (!token) throw new Error("Please log in again.");
+      const updated = await updateAccount(token, {
         name: name.trim(),
         username: username.trim(),
       });
       setProfile({ ...updated, photoUri });
       setName(updated.name);
       setUsername(updated.username);
+      await updateProfileName(updated.name);
       Alert.alert("Saved", "Your account information was updated.");
     } catch (error) {
       Alert.alert("Couldn't save", errorMessage(error));
@@ -158,8 +160,9 @@ export default function AccountInformation() {
   const confirmDelete = async () => {
     setDeleting(true);
     try {
-      await deleteAccount();
-      // Mock only: the real version should also clear the saved login.
+      if (!token) throw new Error("Please log in again.");
+      await deleteAccount(token);
+      await signOut();
       navigation.reset({ index: 0, routes: [{ name: "MainTabs" as never }] });
     } catch (error) {
       Alert.alert("Couldn't delete account", errorMessage(error));

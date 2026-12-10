@@ -19,6 +19,7 @@ import DietaryPreferences from "../screens/DietaryPreferences";
 import AboutPage from "../screens/AboutPage";
 import AccountInformation from "../screens/AccountInformation";
 import ChangePassword from "../screens/ChangePassword";
+import ForgotPassword from "../screens/ForgotPassword";
 
 const RootStack = createNativeStackNavigator();
 
@@ -53,6 +54,7 @@ export default function RootNavigator() {
         <RootStack.Screen name="About" component={AboutPage} />
         <RootStack.Screen name="AccountInformation" component={AccountInformation} />
         <RootStack.Screen name="ChangePassword" component={ChangePassword} />
+        <RootStack.Screen name="ForgotPassword" component={ForgotPassword} />
       </RootStack.Navigator>
     </NavigationContainer>
   );
